@@ -13,6 +13,8 @@ dependencies:
   sls_core: any
   sls_layout: any
   sls_printing: any
+  sls_transport_windows: any
+  sls_transport_android: any
   sls_integration: any
   intl: any
   flutter_riverpod: ^3.0.0

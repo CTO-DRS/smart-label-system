@@ -12,16 +12,19 @@ class AppShell extends StatelessWidget {
   final String location;
   final Widget child;
 
-  static const _paths = [Routes.home, Routes.templates, Routes.settings];
+  static const _paths = [Routes.home, Routes.templates, Routes.printers, Routes.settings];
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final index = _paths.indexOf(location).clamp(0, 2);
+    final index = location.startsWith(Routes.printers)
+        ? 2
+        : _paths.indexOf(location).clamp(0, _paths.length - 1);
     void go(int i) => context.go(_paths[i]);
     final items = [
       (Icons.space_dashboard_outlined, Icons.space_dashboard, l.home),
       (Icons.grid_view_outlined, Icons.grid_view, l.templates),
+      (Icons.print_outlined, Icons.print, l.printers),
       (Icons.settings_outlined, Icons.settings, l.settings),
     ];
     final wide = MediaQuery.sizeOf(context).width >= SlsBreakpoints.wide;

@@ -93,6 +93,15 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
             : [
                 AutosaveIndicator(status: _ctrl.autosave.status),
                 IconButton(
+                  key: const Key('print'),
+                  tooltip: l.print,
+                  icon: const Icon(Icons.print_outlined),
+                  onPressed: () async {
+                    await _ctrl.flush();
+                    if (context.mounted) context.go('/print/${widget.designId}');
+                  },
+                ),
+                IconButton(
                   key: const Key('undo'),
                   tooltip: l.undo,
                   icon: const Icon(Icons.undo),

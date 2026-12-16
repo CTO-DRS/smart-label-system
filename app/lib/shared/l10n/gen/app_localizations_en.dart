@@ -386,4 +386,220 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteElement => 'Delete element';
+
+  @override
+  String get printers => 'Printers';
+
+  @override
+  String get printJobs => 'Print jobs';
+
+  @override
+  String get addPrinter => 'Add printer';
+
+  @override
+  String get editPrinter => 'Printer settings';
+
+  @override
+  String get noPrinters => 'No printers yet. Add your Zebra TLP 2844 to start printing.';
+
+  @override
+  String get printerName => 'Name';
+
+  @override
+  String get printerModel => 'Model';
+
+  @override
+  String get printerLanguage => 'Command language';
+
+  @override
+  String get languageRaster => 'EPL2 full image';
+
+  @override
+  String get connection => 'Connection';
+
+  @override
+  String get transportWinspool => 'Windows printer (RAW)';
+
+  @override
+  String get transportUsb => 'USB (Android)';
+
+  @override
+  String get transportTcp => 'Network (TCP 9100)';
+
+  @override
+  String get transportSerial => 'Serial (COM)';
+
+  @override
+  String get windowsPrinter => 'Windows printer name';
+
+  @override
+  String get findPrinters => 'Find printers';
+
+  @override
+  String get noneFound => 'Nothing found';
+
+  @override
+  String get host => 'IP address or host';
+
+  @override
+  String get port => 'Port';
+
+  @override
+  String get comPort => 'COM port';
+
+  @override
+  String get baudRate => 'Baud rate';
+
+  @override
+  String get usbDevice => 'USB device';
+
+  @override
+  String get dpi => 'Resolution (dpi)';
+
+  @override
+  String get maxWidthDots => 'Print head width (dots)';
+
+  @override
+  String get memoryKb => 'Image memory (KB)';
+
+  @override
+  String get mediaProfile => 'Label stock';
+
+  @override
+  String get labelWidthMm => 'Label width (mm)';
+
+  @override
+  String get labelHeightMm => 'Label height (mm)';
+
+  @override
+  String get gapMm => 'Gap / mark (mm)';
+
+  @override
+  String get mediaType => 'Media';
+
+  @override
+  String get mediaGap => 'Gap';
+
+  @override
+  String get mediaBlackMark => 'Black mark';
+
+  @override
+  String get mediaContinuous => 'Continuous';
+
+  @override
+  String get speed => 'Speed';
+
+  @override
+  String get density => 'Darkness (0–15)';
+
+  @override
+  String get direction => 'Direction';
+
+  @override
+  String get directionTop => 'Top first (ZT)';
+
+  @override
+  String get directionBottom => 'Bottom first (ZB)';
+
+  @override
+  String get offsetX => 'Horizontal offset (dots)';
+
+  @override
+  String get offsetY => 'Vertical offset (dots)';
+
+  @override
+  String get setDefault => 'Default printer';
+
+  @override
+  String get testPrint => 'Test print';
+
+  @override
+  String get calibrate => 'Calibrate (AutoSense)';
+
+  @override
+  String get configLabel => 'Print configuration';
+
+  @override
+  String get print => 'Print';
+
+  @override
+  String get printPreview => 'Print preview';
+
+  @override
+  String get copies => 'Copies';
+
+  @override
+  String get printMode => 'Mode';
+
+  @override
+  String get modeAuto => 'Hybrid (recommended)';
+
+  @override
+  String get modeFullRaster => 'Full image';
+
+  @override
+  String get previewNote =>
+      'Black dots are exactly what is sent as bitmaps. Items marked native are drawn by the printer\'s own fonts and bar code generator and can look slightly different.';
+
+  @override
+  String get hardwareWarning =>
+      'Printing has not been verified on a real printer yet. Check the first labels carefully.';
+
+  @override
+  String get noPrinterSelected => 'Add a printer first';
+
+  @override
+  String get reprint => 'Reprint';
+
+  @override
+  String get noJobs => 'No print jobs yet.';
+
+  @override
+  String get statusDone => 'Sent';
+
+  @override
+  String get statusFailed => 'Failed';
+
+  @override
+  String get statusSending => 'Sending';
+
+  @override
+  String get deletePrinter => 'Delete printer';
+
+  @override
+  String get required => 'Required';
+
+  @override
+  String get invalidNumber => 'Invalid number';
+
+  @override
+  String get native => 'native';
+
+  @override
+  String get bitmap => 'bitmap';
+
+  @override
+  String sentBytes(String bytes) {
+    return 'Sent $bytes bytes. Check the label on the printer.';
+  }
+
+  @override
+  String printFailed(String error) {
+    return 'Printing failed: $error';
+  }
+
+  @override
+  String planError(String message) {
+    return 'Cannot print: $message';
+  }
+
+  @override
+  String pathLabel(String path) {
+    return 'Path: $path';
+  }
+
+  @override
+  String payloadInfo(String gw, String buf, String mem) {
+    return 'Bitmap data $gw B · label buffer $buf of $mem B';
+  }
 }

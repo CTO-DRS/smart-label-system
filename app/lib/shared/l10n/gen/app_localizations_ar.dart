@@ -385,4 +385,219 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteElement => 'حذف العنصر';
+
+  @override
+  String get printers => 'الطابعات';
+
+  @override
+  String get printJobs => 'سجل الطباعة';
+
+  @override
+  String get addPrinter => 'إضافة طابعة';
+
+  @override
+  String get editPrinter => 'إعدادات الطابعة';
+
+  @override
+  String get noPrinters => 'لا توجد طابعات بعد. أضف طابعة Zebra TLP 2844 لبدء الطباعة.';
+
+  @override
+  String get printerName => 'الاسم';
+
+  @override
+  String get printerModel => 'الطراز';
+
+  @override
+  String get printerLanguage => 'لغة الأوامر';
+
+  @override
+  String get languageRaster => 'EPL2 صورة كاملة';
+
+  @override
+  String get connection => 'طريقة الاتصال';
+
+  @override
+  String get transportWinspool => 'طابعة ويندوز (RAW)';
+
+  @override
+  String get transportUsb => 'USB (أندرويد)';
+
+  @override
+  String get transportTcp => 'شبكة (TCP 9100)';
+
+  @override
+  String get transportSerial => 'منفذ تسلسلي (COM)';
+
+  @override
+  String get windowsPrinter => 'اسم الطابعة في ويندوز';
+
+  @override
+  String get findPrinters => 'البحث عن الطابعات';
+
+  @override
+  String get noneFound => 'لم يُعثر على شيء';
+
+  @override
+  String get host => 'عنوان IP أو اسم المضيف';
+
+  @override
+  String get port => 'المنفذ';
+
+  @override
+  String get comPort => 'المنفذ التسلسلي';
+
+  @override
+  String get baudRate => 'سرعة المنفذ (Baud)';
+
+  @override
+  String get usbDevice => 'جهاز USB';
+
+  @override
+  String get dpi => 'الدقة (dpi)';
+
+  @override
+  String get maxWidthDots => 'عرض رأس الطباعة (نقطة)';
+
+  @override
+  String get memoryKb => 'ذاكرة الصورة (KB)';
+
+  @override
+  String get mediaProfile => 'خامة الملصق';
+
+  @override
+  String get labelWidthMm => 'عرض الملصق (مم)';
+
+  @override
+  String get labelHeightMm => 'طول الملصق (مم)';
+
+  @override
+  String get gapMm => 'الفجوة / العلامة (مم)';
+
+  @override
+  String get mediaType => 'نوع الخامة';
+
+  @override
+  String get mediaGap => 'فجوة';
+
+  @override
+  String get mediaBlackMark => 'علامة سوداء';
+
+  @override
+  String get mediaContinuous => 'مستمر';
+
+  @override
+  String get speed => 'السرعة';
+
+  @override
+  String get density => 'درجة الغمق (0–15)';
+
+  @override
+  String get direction => 'الاتجاه';
+
+  @override
+  String get directionTop => 'من الأعلى (ZT)';
+
+  @override
+  String get directionBottom => 'من الأسفل (ZB)';
+
+  @override
+  String get offsetX => 'إزاحة أفقية (نقطة)';
+
+  @override
+  String get offsetY => 'إزاحة رأسية (نقطة)';
+
+  @override
+  String get setDefault => 'الطابعة الافتراضية';
+
+  @override
+  String get testPrint => 'طباعة اختبار';
+
+  @override
+  String get calibrate => 'معايرة (AutoSense)';
+
+  @override
+  String get configLabel => 'طباعة الإعدادات';
+
+  @override
+  String get print => 'طباعة';
+
+  @override
+  String get printPreview => 'معاينة الطباعة';
+
+  @override
+  String get copies => 'عدد النسخ';
+
+  @override
+  String get printMode => 'الوضع';
+
+  @override
+  String get modeAuto => 'هجين (موصى به)';
+
+  @override
+  String get modeFullRaster => 'صورة كاملة';
+
+  @override
+  String get previewNote =>
+      'النقاط السوداء هي ما يُرسل كصورة تماماً. العناصر المعلَّمة «أصلي» ترسمها الطابعة بخطوطها ومولّد الباركود الخاص بها وقد تختلف قليلاً.';
+
+  @override
+  String get hardwareWarning => 'لم تُختبر الطباعة على طابعة حقيقية بعد. افحص أول الملصقات بعناية.';
+
+  @override
+  String get noPrinterSelected => 'أضف طابعة أولاً';
+
+  @override
+  String get reprint => 'إعادة الطباعة';
+
+  @override
+  String get noJobs => 'لا توجد مهام طباعة بعد.';
+
+  @override
+  String get statusDone => 'أُرسلت';
+
+  @override
+  String get statusFailed => 'فشلت';
+
+  @override
+  String get statusSending => 'قيد الإرسال';
+
+  @override
+  String get deletePrinter => 'حذف الطابعة';
+
+  @override
+  String get required => 'مطلوب';
+
+  @override
+  String get invalidNumber => 'رقم غير صالح';
+
+  @override
+  String get native => 'أصلي';
+
+  @override
+  String get bitmap => 'صورة';
+
+  @override
+  String sentBytes(String bytes) {
+    return 'أُرسل $bytes بايت. تحقّق من الملصق على الطابعة.';
+  }
+
+  @override
+  String printFailed(String error) {
+    return 'فشلت الطباعة: $error';
+  }
+
+  @override
+  String planError(String message) {
+    return 'تعذّرت الطباعة: $message';
+  }
+
+  @override
+  String pathLabel(String path) {
+    return 'المسار: $path';
+  }
+
+  @override
+  String payloadInfo(String gw, String buf, String mem) {
+    return 'بيانات الصور $gw بايت · ذاكرة الملصق $buf من $mem بايت';
+  }
 }

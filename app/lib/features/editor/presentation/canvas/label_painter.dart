@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,22 @@ import 'package:sls_layout/sls_layout.dart';
 import '../../../../designsystem/tokens.dart';
 import 'element_renderer.dart';
 import 'view_transform.dart';
+
+/// Paints [doc]'s visible elements in document space (1 unit = 1 hmm), in z
+/// order; with [only], other elements are skipped. Shared by the editor and
+/// the print rasterizer so both draw exactly the same thing.
+void paintElements(Canvas canvas, LabelDocument doc, ElementRenderer r, {Set<String>? only}) {
+  for (final e in doc.paintOrder) {
+    if (!e.visible || (only != null && !only.contains(e.id))) continue;
+    final f = e.frame;
+    canvas.save();
+    canvas.translate(f.x + f.width / 2, f.y + f.height / 2);
+    if (f.rotation != 0) canvas.rotate(f.rotation * math.pi / 180);
+    canvas.translate(-f.width / 2, -f.height / 2);
+    r.paint(canvas, e);
+    canvas.restore();
+  }
+}
 
 /// Paints the paper, optional grid, all visible elements and smart guides.
 class LabelPainter extends CustomPainter {
@@ -51,18 +68,7 @@ class LabelPainter extends CustomPainter {
     if (showGrid) _grid(canvas, paper);
     canvas.translate(view.origin.dx, view.origin.dy);
     canvas.scale(view.scale);
-    const renderer = ElementRenderer();
-    final r = images.isEmpty ? renderer : ElementRenderer(images: images);
-    for (final e in document.paintOrder) {
-      if (!e.visible) continue;
-      final f = e.frame;
-      canvas.save();
-      canvas.translate(f.x + f.width / 2, f.y + f.height / 2);
-      if (f.rotation != 0) canvas.rotate(f.rotation * 3.141592653589793 / 180);
-      canvas.translate(-f.width / 2, -f.height / 2);
-      r.paint(canvas, e);
-      canvas.restore();
-    }
+    paintElements(canvas, document, ElementRenderer(images: images));
     canvas.restore();
     _guides(canvas, paper);
   }

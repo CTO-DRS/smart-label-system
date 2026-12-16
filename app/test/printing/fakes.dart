@@ -1,0 +1,60 @@
+import 'dart:typed_data';
+
+import 'package:sls_app/data/repositories/printer_repository.dart';
+import 'package:sls_core/sls_core.dart';
+import 'package:sls_printing/sls_printing.dart';
+
+/// Records what would have gone to the printer.
+class MemoryTransport implements PrinterTransport {
+  MemoryTransport({this.fail = false});
+  final bool fail;
+  final sent = <Uint8List>[];
+  var opened = 0, closed = 0;
+
+  @override
+  String get describe => 'memory://';
+
+  @override
+  Future<void> open() async {
+    opened++;
+    if (fail) throw TransportException('printer offline');
+  }
+
+  @override
+  Future<int> write(Uint8List bytes) async {
+    sent.add(bytes);
+    return bytes.length;
+  }
+
+  @override
+  Future<void> close() async => closed++;
+}
+
+/// Pure rasterizer for non-widget tests: fills element bounds.
+class BoxRasterizer implements LabelRasterizer {
+  @override
+  Future<MonoBitmap> rasterize(LabelDocument d, {required int dpi, Set<String>? only}) async {
+    final bmp = MonoBitmap(hmmToDots(d.canvas.width, dpi), hmmToDots(d.canvas.height, dpi));
+    for (final e in d.elements) {
+      if (only != null && !only.contains(e.id)) continue;
+      final r = frameBounds(e.frame, dpi);
+      bmp.fillRect(r.x, r.y, r.w, r.h);
+    }
+    return bmp;
+  }
+}
+
+PrinterSetup tcpPrinter({String id = 'p1', bool isDefault = true}) => PrinterSetup(
+  PrinterInfo(
+    id: id,
+    displayName: 'Zebra TLP 2844',
+    model: 'TLP 2844',
+    language: PrinterLanguage.epl2,
+    transport: TransportKind.tcp,
+    transportParams: const {'host': '192.168.1.50', 'port': '9100'},
+    dpi: 203,
+    maxWidthDots: 832,
+  ),
+  PrinterProfile(id: 'pr-$id', printerId: id, name: '50x25', widthHmm: 5000, heightHmm: 2500),
+  isDefault: isDefault,
+);

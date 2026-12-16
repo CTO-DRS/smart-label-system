@@ -169,5 +169,114 @@
   },
   "lockedElement": "العنصر مقفل",
   "visible": "ظاهر",
-  "deleteElement": "حذف العنصر"
+  "deleteElement": "حذف العنصر",
+  "printers": "الطابعات",
+  "printJobs": "سجل الطباعة",
+  "addPrinter": "إضافة طابعة",
+  "editPrinter": "إعدادات الطابعة",
+  "noPrinters": "لا توجد طابعات بعد. أضف طابعة Zebra TLP 2844 لبدء الطباعة.",
+  "printerName": "الاسم",
+  "printerModel": "الطراز",
+  "printerLanguage": "لغة الأوامر",
+  "languageRaster": "EPL2 صورة كاملة",
+  "connection": "طريقة الاتصال",
+  "transportWinspool": "طابعة ويندوز (RAW)",
+  "transportUsb": "USB (أندرويد)",
+  "transportTcp": "شبكة (TCP 9100)",
+  "transportSerial": "منفذ تسلسلي (COM)",
+  "windowsPrinter": "اسم الطابعة في ويندوز",
+  "findPrinters": "البحث عن الطابعات",
+  "noneFound": "لم يُعثر على شيء",
+  "host": "عنوان IP أو اسم المضيف",
+  "port": "المنفذ",
+  "comPort": "المنفذ التسلسلي",
+  "baudRate": "سرعة المنفذ (Baud)",
+  "usbDevice": "جهاز USB",
+  "dpi": "الدقة (dpi)",
+  "maxWidthDots": "عرض رأس الطباعة (نقطة)",
+  "memoryKb": "ذاكرة الصورة (KB)",
+  "mediaProfile": "خامة الملصق",
+  "labelWidthMm": "عرض الملصق (مم)",
+  "labelHeightMm": "طول الملصق (مم)",
+  "gapMm": "الفجوة / العلامة (مم)",
+  "mediaType": "نوع الخامة",
+  "mediaGap": "فجوة",
+  "mediaBlackMark": "علامة سوداء",
+  "mediaContinuous": "مستمر",
+  "speed": "السرعة",
+  "density": "درجة الغمق (0–15)",
+  "direction": "الاتجاه",
+  "directionTop": "من الأعلى (ZT)",
+  "directionBottom": "من الأسفل (ZB)",
+  "offsetX": "إزاحة أفقية (نقطة)",
+  "offsetY": "إزاحة رأسية (نقطة)",
+  "setDefault": "الطابعة الافتراضية",
+  "testPrint": "طباعة اختبار",
+  "calibrate": "معايرة (AutoSense)",
+  "configLabel": "طباعة الإعدادات",
+  "print": "طباعة",
+  "printPreview": "معاينة الطباعة",
+  "copies": "عدد النسخ",
+  "printMode": "الوضع",
+  "modeAuto": "هجين (موصى به)",
+  "modeFullRaster": "صورة كاملة",
+  "previewNote": "النقاط السوداء هي ما يُرسل كصورة تماماً. العناصر المعلَّمة «أصلي» ترسمها الطابعة بخطوطها ومولّد الباركود الخاص بها وقد تختلف قليلاً.",
+  "hardwareWarning": "لم تُختبر الطباعة على طابعة حقيقية بعد. افحص أول الملصقات بعناية.",
+  "noPrinterSelected": "أضف طابعة أولاً",
+  "reprint": "إعادة الطباعة",
+  "noJobs": "لا توجد مهام طباعة بعد.",
+  "statusDone": "أُرسلت",
+  "statusFailed": "فشلت",
+  "statusSending": "قيد الإرسال",
+  "deletePrinter": "حذف الطابعة",
+  "required": "مطلوب",
+  "invalidNumber": "رقم غير صالح",
+  "native": "أصلي",
+  "bitmap": "صورة",
+  "sentBytes": "أُرسل {bytes} بايت. تحقّق من الملصق على الطابعة.",
+  "@sentBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "String"
+      }
+    }
+  },
+  "printFailed": "فشلت الطباعة: {error}",
+  "@printFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "planError": "تعذّرت الطباعة: {message}",
+  "@planError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "pathLabel": "المسار: {path}",
+  "@pathLabel": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "payloadInfo": "بيانات الصور {gw} بايت · ذاكرة الملصق {buf} من {mem} بايت",
+  "@payloadInfo": {
+    "placeholders": {
+      "gw": {
+        "type": "String"
+      },
+      "buf": {
+        "type": "String"
+      },
+      "mem": {
+        "type": "String"
+      }
+    }
+  }
 }

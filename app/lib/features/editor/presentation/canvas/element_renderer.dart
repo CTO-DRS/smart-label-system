@@ -3,16 +3,20 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:sls_core/sls_core.dart';
+import 'package:sls_printing/sls_printing.dart';
 
 /// Draws one element in *document* space (canvas already scaled so that
 /// 1 unit = 1 hmm and translated to the element's frame origin).
 ///
-/// Barcodes and QR codes are drawn as clearly approximate previews (bars
-/// derived from the data, QR finder patterns). Real symbol encoding is part
-/// of the Phase 2 rasterizer and is NOT implemented here.
+/// Bar codes and QR codes are real symbols (pure-Dart `barcode`/`qr`
+/// encoders via sls_printing), so the editor preview is scannable. When
+/// [hmmPerDot] is set (printing), module widths are snapped to whole printer
+/// dots and drawn without anti-aliasing so every bar is an exact number of
+/// dots wide.
 class ElementRenderer {
-  const ElementRenderer({this.images = const {}});
+  const ElementRenderer({this.images = const {}, this.hmmPerDot});
   final Map<String, ui.Image> images;
+  final double? hmmPerDot;
 
   static const double hmmPerPt = 2540 / 72;
 
@@ -91,31 +95,46 @@ class ElementRenderer {
     tp.dispose();
   }
 
+  /// Module width in hmm: whole dots when printing, else fill the frame.
+  double _module(int modules, double available) {
+    final d = hmmPerDot;
+    if (d == null) return available / modules;
+    final dots = (available / d).floor() ~/ modules;
+    return (dots < 1 ? 1 : dots) * d;
+  }
+
+  void _invalid(Canvas c, double w, double h) {
+    final p = Paint()
+      ..color = const Color(0xFFD32F2F)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 20;
+    c.drawRect(Rect.fromLTWH(0, 0, w, h), p);
+    c.drawLine(Offset.zero, Offset(w, h), p);
+  }
+
   void _barcode(Canvas c, BarcodeElement e, double w, double h) {
-    final black = Paint()..color = Color(e.style.strokeColor);
+    final LinearSymbol sym;
+    try {
+      sym = encodeLinear(e.symbology, e.data);
+    } on SymbolEncodingException {
+      return _invalid(c, w, h);
+    }
+    final black = Paint()
+      ..color = Color(e.style.strokeColor)
+      ..isAntiAlias = hmmPerDot == null;
     final textH = e.showText ? math.min(h * 0.25, 350.0) : 0.0;
     final barsH = h - textH;
-    // Deterministic pseudo-bars from the data (preview only).
-    final seed = e.data.codeUnits.fold<int>(7, (a, b) => (a * 31 + b) & 0x7fffffff);
-    final rnd = math.Random(seed);
-    final modules = <int>[];
-    var total = 0;
-    while (total < 95) {
-      final m = 1 + rnd.nextInt(3);
-      modules.add(m);
-      total += m;
-    }
-    final unit = w / total;
-    var x = 0.0;
-    for (var i = 0; i < modules.length; i++) {
-      final mw = modules[i] * unit;
-      if (i.isEven) c.drawRect(Rect.fromLTWH(x, 0, mw, barsH), black);
-      x += mw;
+    final m = _module(sym.modules, w);
+    var x = math.max(0.0, (w - m * sym.modules) / 2);
+    for (var i = 0; i < sym.runs.length; i++) {
+      final rw = sym.runs[i] * m;
+      if (i.isEven) c.drawRect(Rect.fromLTWH(x, 0, rw, barsH), black);
+      x += rw;
     }
     if (e.showText && textH > 0) {
       final tp = TextPainter(
         text: TextSpan(
-          text: e.data,
+          text: sym.text,
           style: TextStyle(color: black.color, fontSize: textH * 0.8),
         ),
         textDirection: TextDirection.ltr,
@@ -128,24 +147,21 @@ class ElementRenderer {
   }
 
   void _qr(Canvas c, QrElement e, double w, double h) {
-    final side = math.min(w, h);
-    final black = Paint()..color = Color(e.style.strokeColor);
-    const n = 25;
-    final m = side / n;
-    void finder(double ox, double oy) {
-      c.drawRect(Rect.fromLTWH(ox, oy, 7 * m, 7 * m), black);
-      c.drawRect(Rect.fromLTWH(ox + m, oy + m, 5 * m, 5 * m), Paint()..color = Colors.white);
-      c.drawRect(Rect.fromLTWH(ox + 2 * m, oy + 2 * m, 3 * m, 3 * m), black);
+    final MatrixSymbol sym;
+    try {
+      sym = encodeQr(e.data, e.errorCorrection);
+    } on SymbolEncodingException {
+      return _invalid(c, w, h);
     }
-
-    finder(0, 0);
-    finder((n - 7) * m, 0);
-    finder(0, (n - 7) * m);
-    final rnd = math.Random(e.data.hashCode);
-    for (var y = 0; y < n; y++) {
-      for (var x = 0; x < n; x++) {
-        final inFinder = (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
-        if (!inFinder && rnd.nextBool()) c.drawRect(Rect.fromLTWH(x * m, y * m, m, m), black);
+    final black = Paint()
+      ..color = Color(e.style.strokeColor)
+      ..isAntiAlias = hmmPerDot == null;
+    final side = math.min(w, h);
+    final m = _module(sym.size, side);
+    final ox = (w - m * sym.size) / 2, oy = (h - m * sym.size) / 2;
+    for (var y = 0; y < sym.size; y++) {
+      for (var x = 0; x < sym.size; x++) {
+        if (sym.isDark(x, y)) c.drawRect(Rect.fromLTWH(ox + x * m, oy + y * m, m, m), black);
       }
     }
   }

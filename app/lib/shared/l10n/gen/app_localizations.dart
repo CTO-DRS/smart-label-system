@@ -818,6 +818,414 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حذف العنصر'**
   String get deleteElement;
+
+  /// No description provided for @printers.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطابعات'**
+  String get printers;
+
+  /// No description provided for @printJobs.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الطباعة'**
+  String get printJobs;
+
+  /// No description provided for @addPrinter.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة طابعة'**
+  String get addPrinter;
+
+  /// No description provided for @editPrinter.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الطابعة'**
+  String get editPrinter;
+
+  /// No description provided for @noPrinters.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طابعات بعد. أضف طابعة Zebra TLP 2844 لبدء الطباعة.'**
+  String get noPrinters;
+
+  /// No description provided for @printerName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get printerName;
+
+  /// No description provided for @printerModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطراز'**
+  String get printerModel;
+
+  /// No description provided for @printerLanguage.
+  ///
+  /// In ar, this message translates to:
+  /// **'لغة الأوامر'**
+  String get printerLanguage;
+
+  /// No description provided for @languageRaster.
+  ///
+  /// In ar, this message translates to:
+  /// **'EPL2 صورة كاملة'**
+  String get languageRaster;
+
+  /// No description provided for @connection.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة الاتصال'**
+  String get connection;
+
+  /// No description provided for @transportWinspool.
+  ///
+  /// In ar, this message translates to:
+  /// **'طابعة ويندوز (RAW)'**
+  String get transportWinspool;
+
+  /// No description provided for @transportUsb.
+  ///
+  /// In ar, this message translates to:
+  /// **'USB (أندرويد)'**
+  String get transportUsb;
+
+  /// No description provided for @transportTcp.
+  ///
+  /// In ar, this message translates to:
+  /// **'شبكة (TCP 9100)'**
+  String get transportTcp;
+
+  /// No description provided for @transportSerial.
+  ///
+  /// In ar, this message translates to:
+  /// **'منفذ تسلسلي (COM)'**
+  String get transportSerial;
+
+  /// No description provided for @windowsPrinter.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الطابعة في ويندوز'**
+  String get windowsPrinter;
+
+  /// No description provided for @findPrinters.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث عن الطابعات'**
+  String get findPrinters;
+
+  /// No description provided for @noneFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُعثر على شيء'**
+  String get noneFound;
+
+  /// No description provided for @host.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان IP أو اسم المضيف'**
+  String get host;
+
+  /// No description provided for @port.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنفذ'**
+  String get port;
+
+  /// No description provided for @comPort.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنفذ التسلسلي'**
+  String get comPort;
+
+  /// No description provided for @baudRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'سرعة المنفذ (Baud)'**
+  String get baudRate;
+
+  /// No description provided for @usbDevice.
+  ///
+  /// In ar, this message translates to:
+  /// **'جهاز USB'**
+  String get usbDevice;
+
+  /// No description provided for @dpi.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدقة (dpi)'**
+  String get dpi;
+
+  /// No description provided for @maxWidthDots.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض رأس الطباعة (نقطة)'**
+  String get maxWidthDots;
+
+  /// No description provided for @memoryKb.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذاكرة الصورة (KB)'**
+  String get memoryKb;
+
+  /// No description provided for @mediaProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'خامة الملصق'**
+  String get mediaProfile;
+
+  /// No description provided for @labelWidthMm.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الملصق (مم)'**
+  String get labelWidthMm;
+
+  /// No description provided for @labelHeightMm.
+  ///
+  /// In ar, this message translates to:
+  /// **'طول الملصق (مم)'**
+  String get labelHeightMm;
+
+  /// No description provided for @gapMm.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفجوة / العلامة (مم)'**
+  String get gapMm;
+
+  /// No description provided for @mediaType.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الخامة'**
+  String get mediaType;
+
+  /// No description provided for @mediaGap.
+  ///
+  /// In ar, this message translates to:
+  /// **'فجوة'**
+  String get mediaGap;
+
+  /// No description provided for @mediaBlackMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'علامة سوداء'**
+  String get mediaBlackMark;
+
+  /// No description provided for @mediaContinuous.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستمر'**
+  String get mediaContinuous;
+
+  /// No description provided for @speed.
+  ///
+  /// In ar, this message translates to:
+  /// **'السرعة'**
+  String get speed;
+
+  /// No description provided for @density.
+  ///
+  /// In ar, this message translates to:
+  /// **'درجة الغمق (0–15)'**
+  String get density;
+
+  /// No description provided for @direction.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتجاه'**
+  String get direction;
+
+  /// No description provided for @directionTop.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الأعلى (ZT)'**
+  String get directionTop;
+
+  /// No description provided for @directionBottom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الأسفل (ZB)'**
+  String get directionBottom;
+
+  /// No description provided for @offsetX.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزاحة أفقية (نقطة)'**
+  String get offsetX;
+
+  /// No description provided for @offsetY.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزاحة رأسية (نقطة)'**
+  String get offsetY;
+
+  /// No description provided for @setDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطابعة الافتراضية'**
+  String get setDefault;
+
+  /// No description provided for @testPrint.
+  ///
+  /// In ar, this message translates to:
+  /// **'طباعة اختبار'**
+  String get testPrint;
+
+  /// No description provided for @calibrate.
+  ///
+  /// In ar, this message translates to:
+  /// **'معايرة (AutoSense)'**
+  String get calibrate;
+
+  /// No description provided for @configLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'طباعة الإعدادات'**
+  String get configLabel;
+
+  /// No description provided for @print.
+  ///
+  /// In ar, this message translates to:
+  /// **'طباعة'**
+  String get print;
+
+  /// No description provided for @printPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة الطباعة'**
+  String get printPreview;
+
+  /// No description provided for @copies.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد النسخ'**
+  String get copies;
+
+  /// No description provided for @printMode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوضع'**
+  String get printMode;
+
+  /// No description provided for @modeAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'هجين (موصى به)'**
+  String get modeAuto;
+
+  /// No description provided for @modeFullRaster.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة كاملة'**
+  String get modeFullRaster;
+
+  /// No description provided for @previewNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'النقاط السوداء هي ما يُرسل كصورة تماماً. العناصر المعلَّمة «أصلي» ترسمها الطابعة بخطوطها ومولّد الباركود الخاص بها وقد تختلف قليلاً.'**
+  String get previewNote;
+
+  /// No description provided for @hardwareWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُختبر الطباعة على طابعة حقيقية بعد. افحص أول الملصقات بعناية.'**
+  String get hardwareWarning;
+
+  /// No description provided for @noPrinterSelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف طابعة أولاً'**
+  String get noPrinterSelected;
+
+  /// No description provided for @reprint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الطباعة'**
+  String get reprint;
+
+  /// No description provided for @noJobs.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهام طباعة بعد.'**
+  String get noJobs;
+
+  /// No description provided for @statusDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسلت'**
+  String get statusDone;
+
+  /// No description provided for @statusFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'فشلت'**
+  String get statusFailed;
+
+  /// No description provided for @statusSending.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد الإرسال'**
+  String get statusSending;
+
+  /// No description provided for @deletePrinter.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الطابعة'**
+  String get deletePrinter;
+
+  /// No description provided for @required.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب'**
+  String get required;
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم غير صالح'**
+  String get invalidNumber;
+
+  /// No description provided for @native.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصلي'**
+  String get native;
+
+  /// No description provided for @bitmap.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة'**
+  String get bitmap;
+
+  /// No description provided for @sentBytes.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسل {bytes} بايت. تحقّق من الملصق على الطابعة.'**
+  String sentBytes(String bytes);
+
+  /// No description provided for @printFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'فشلت الطباعة: {error}'**
+  String printFailed(String error);
+
+  /// No description provided for @planError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّرت الطباعة: {message}'**
+  String planError(String message);
+
+  /// No description provided for @pathLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسار: {path}'**
+  String pathLabel(String path);
+
+  /// No description provided for @payloadInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الصور {gw} بايت · ذاكرة الملصق {buf} من {mem} بايت'**
+  String payloadInfo(String gw, String buf, String mem);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
