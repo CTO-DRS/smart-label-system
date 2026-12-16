@@ -1,7 +1,8 @@
 import 'package:meta/meta.dart';
 
-/// Printer command language. Only the enum exists in Phase 1; encoders
-/// arrive in Phase 2.
+import '../raster/memory.dart';
+
+/// Printer command language (`raster` = whole label as an EPL2 `GW` image).
 enum PrinterLanguage { epl2, zpl, raster }
 
 /// How bytes reach the printer.
@@ -25,6 +26,7 @@ class PrinterInfo {
     this.transportParams = const {},
     required this.dpi,
     required this.maxWidthDots,
+    this.imageMemoryBytes = MemoryEstimate.tlp2844SramBytes,
   }) {
     if (id.isEmpty || displayName.trim().isEmpty) {
       throw ArgumentError('id/name');
@@ -33,6 +35,7 @@ class PrinterInfo {
     if (maxWidthDots < 8 || maxWidthDots > 10000) {
       throw RangeError.range(maxWidthDots, 8, 10000, 'maxWidthDots');
     }
+    if (imageMemoryBytes < 16 * 1024) throw RangeError.value(imageMemoryBytes, 'imageMemoryBytes');
   }
 
   final String id;
@@ -43,6 +46,9 @@ class PrinterInfo {
   final Map<String, String> transportParams;
   final int dpi;
   final int maxWidthDots;
+
+  /// Image memory the planner checks the label buffer against.
+  final int imageMemoryBytes;
 
   /// Maximum printable width in hmm.
   int get maxWidthHmm => (maxWidthDots * 2540 / dpi).floor();

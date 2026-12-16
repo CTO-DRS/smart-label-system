@@ -1,0 +1,58 @@
+import 'dart:typed_data';
+
+import 'package:sls_core/sls_core.dart';
+
+import '../model/printer_profile.dart';
+import '../planner/plan.dart';
+import '../zpl/zpl_builder.dart';
+
+/// Turns plans into ZPL II formats (one `^XA … ^XZ` per plan). Basic: for
+/// future ZPL printers; native text maps the EPL2 font cell height to the
+/// scalable font `^A0`.
+Uint8List encodeZpl(List<PrintPlan> plans, PrinterProfile profile, {int copies = 1}) {
+  if (plans.isEmpty) throw ArgumentError('no labels');
+  final z = ZplBuilder()..darkness((profile.density * 2).clamp(0, 30));
+  for (final plan in plans) {
+    z
+      ..start()
+      ..labelSize(plan.widthDots, plan.heightDots)
+      ..media(switch (profile.media) {
+        MediaType.gap => ZplMedia.gap,
+        MediaType.blackMark => ZplMedia.mark,
+        MediaType.continuous => ZplMedia.continuous,
+      })
+      ..speed(profile.speed.clamp(1, 14));
+    for (final item in plan.items) {
+      switch (item) {
+        case NativeText():
+          final h = item.font.cellHeight(plan.dpi) * item.multiplier;
+          z.text(item.x, item.y, item.text, heightDots: h < 10 ? 10 : h);
+        case NativeBarcode():
+          z.barcode(
+            item.x,
+            item.y,
+            switch (item.symbology) {
+              BarcodeSymbology.code128 => ZplBarcode.code128,
+              BarcodeSymbology.code39 => ZplBarcode.code39,
+              BarcodeSymbology.ean13 => ZplBarcode.ean13,
+              BarcodeSymbology.ean8 => ZplBarcode.ean8,
+              BarcodeSymbology.upca => ZplBarcode.upcA,
+            },
+            item.data,
+            module: item.moduleDots,
+            height: item.heightDots,
+            humanReadable: item.humanReadable,
+          );
+        case NativeFill():
+          final t = item.width < item.height ? item.width : item.height;
+          z.box(item.x, item.y, item.width, item.height, t);
+        case NativeBox():
+          z.box(item.x, item.y, item.width, item.height, item.thickness);
+        case RasterBlock():
+          z.graphic(item.x, item.y, item.bitmap);
+      }
+    }
+    z.end(copies: copies);
+  }
+  return z.takeBytes();
+}
