@@ -1,4 +1,17 @@
-/// Arabic assistant (Phase 1 stub: normalizer only).
+/// Offline Arabic assistant (pure Dart): design advisor with auto-fixes,
+/// Arabic/English intent parsing, rule-based label generation, and a
+/// pluggable (disabled by default) LLM provider interface.
 library;
 
+export 'src/advisor/design_advisor.dart';
+export 'src/advisor/messages.dart';
+export 'src/advisor/rules_codes.dart' show quietZoneModules, minModuleHmm;
+export 'src/advisor/rules_layout.dart' show fitIntoSafeArea;
+export 'src/advisor/suggestion.dart';
+export 'src/advisor/text_metrics.dart';
 export 'src/arabic_normalizer.dart';
+export 'src/intent/assistant_plan.dart';
+export 'src/intent/design_generator.dart';
+export 'src/intent/intent.dart';
+export 'src/intent/intent_parser.dart';
+export 'src/provider/assistant_provider.dart';

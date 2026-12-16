@@ -1,39 +1,13 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# sls_assistant
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+Offline, rule-based assistant for Smart Label System (Phase 3). No network, no API keys.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
-
-## Features
-
-TODO: List what your package can do. Maybe include images, gifs, or videos.
-
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
-
-## Usage
-
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
-```dart
-const like = 'sample';
-```
-
-## Additional information
-
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+- `DesignAdvisor` — label size sanity, safe margins + auto-fit, text overflow / minimum size /
+  Arabic font fallback, thermal contrast, bar-code module width and quiet zones at the printer
+  dpi, QR module size. Each finding has a stable code, Arabic + English text and, when safe, an auto-fix.
+- `IntentParser` / `AssistantPlanner` — understands Arabic or English requests such as
+  «اطبع 100 ملصق من ملف الإكسل بمقاس 50×25 فيه الاسم والسعر والباركود» and returns a step plan
+  that always ends in a preview the user confirms.
+- `DesignGenerator` — builds a bound label from the request.
+- `AssistantProvider` — pluggable interface; only the local provider is active. A cloud/LLM provider
+  is a disabled placeholder and needs explicit settings + consent.

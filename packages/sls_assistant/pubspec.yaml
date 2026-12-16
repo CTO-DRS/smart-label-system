@@ -1,5 +1,5 @@
 name: sls_assistant
-description: "Arabic assistant (stub for Phase 3)."
+description: "Offline Arabic assistant: design advisor, intent parser, label generator (pure Dart)."
 version: 0.1.0
 publish_to: none
 resolution: workspace
@@ -7,6 +7,9 @@ environment:
   sdk: ^3.9.0
 dependencies:
   meta: ^1.11.0
+  sls_core: any
+  sls_layout: any
+  sls_printing: any
 dev_dependencies:
   lints: ^6.0.0
   test: ^1.25.0
