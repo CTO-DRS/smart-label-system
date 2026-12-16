@@ -1,6 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/assistant/presentation/assistant_page.dart';
+import '../features/batch/presentation/batch_page.dart';
+import '../features/data/presentation/data_source_page.dart';
+import '../features/data/presentation/data_sources_page.dart';
 import '../features/editor/presentation/editor_page.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/printing/presentation/print_jobs_page.dart';
@@ -16,7 +20,11 @@ abstract final class Routes {
   static const templates = '/templates';
   static const settings = '/settings';
   static const printers = '/printers';
+  static const data = '/data';
+  static const assistant = '/assistant';
   static String editor(String id) => '/editor/$id';
+  static String batch(String id) => '/batch/$id';
+  static String dataSource(String id) => '/data/$id';
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -30,6 +38,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: Routes.templates, builder: (_, _) => const TemplatesPage()),
           GoRoute(path: Routes.settings, builder: (_, _) => const SettingsPage()),
           GoRoute(path: Routes.printers, builder: (_, _) => const PrintersPage()),
+          GoRoute(path: Routes.data, builder: (_, _) => const DataSourcesPage()),
+          GoRoute(
+            path: '/data/:id',
+            builder: (_, state) => DataSourcePage(sourceId: state.pathParameters['id']!),
+          ),
           GoRoute(path: '/printers/jobs', builder: (_, _) => const PrintJobsPage()),
           GoRoute(
             path: '/printers/edit/:id',
@@ -38,12 +51,26 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
+        path: Routes.assistant,
+        builder: (_, state) => AssistantPage(initial: state.uri.queryParameters['q']),
+      ),
+      GoRoute(
+        path: '/batch/:id',
+        builder: (_, state) => BatchPage(
+          designId: state.pathParameters['id']!,
+          sourceId: state.uri.queryParameters['source'],
+        ),
+      ),
+      GoRoute(
         path: '/print/:id',
         builder: (_, state) => PrintPage(designId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/editor/:id',
-        builder: (_, state) => EditorPage(designId: state.pathParameters['id']!),
+        builder: (_, state) => EditorPage(
+          designId: state.pathParameters['id']!,
+          openReview: state.uri.queryParameters['review'] == '1',
+        ),
       ),
     ],
   );

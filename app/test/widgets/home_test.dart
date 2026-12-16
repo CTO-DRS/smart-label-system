@@ -11,8 +11,11 @@ import 'harness.dart';
 void main() {
   testWidgets('home shows Arabic RTL dashboard with empty state', (tester) async {
     final db = await pumpApp(tester);
-    expect(find.text('مرحباً، ماذا نطبع اليوم؟'), findsOneWidget);
+    expect(find.text('ماذا نطبع اليوم؟'), findsOneWidget);
+    await scrollHomeTo(tester, find.text('لا توجد تصاميم بعد. ابدأ بملصق فارغ أو من قالب.'));
     expect(find.text('لا توجد تصاميم بعد. ابدأ بملصق فارغ أو من قالب.'), findsOneWidget);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 3000));
+    await settle(tester, 4);
     final dir = Directionality.of(tester.element(find.byKey(const Key('qa-new'))));
     expect(dir, TextDirection.rtl);
     expect(find.byType(NavigationRail), findsOneWidget, reason: 'wide layout');
@@ -63,14 +66,9 @@ void main() {
       ).create(TemplateCatalog.byId('price_40x30')!.instantiate(id: 'd1', name: 'Milk price')),
     );
     await settle(tester);
-    expect(find.byType(NavigationBar), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Milk price'),
-      200,
-      scrollable: find.byWidgetPredicate(
-        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
-      ),
-    );
+    expect(find.byType(NavigationRail), findsNothing);
+    expect(find.byKey(const Key('create-fab')), findsOneWidget, reason: 'floating bar + create');
+    await scrollHomeTo(tester, find.text('Milk price'));
     expect(find.text('Milk price'), findsOneWidget);
     await disposeApp(tester, db);
   });

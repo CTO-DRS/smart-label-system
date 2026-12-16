@@ -48,6 +48,8 @@ class PrintJobRepository {
     required String printerId,
     required PrinterProfile profile,
     required int copies,
+    String? sourceId,
+    int recordCount = 1,
   }) async {
     await _db
         .into(_db.printJobs)
@@ -58,7 +60,8 @@ class PrintJobRepository {
             revisionNo: revisionNo,
             printerId: Value(printerId),
             profileSnapshotJson: jsonEncode(profile.toJson()),
-            recordCount: 1,
+            sourceId: Value(sourceId),
+            recordCount: recordCount,
             copies: copies,
             status: PrintStatus.sending.name,
             createdAt: _now(),
@@ -87,6 +90,14 @@ class PrintJobRepository {
       'error': ?error,
     });
   }
+
+  /// Links a batch job to the data records it printed (`print_job_items`).
+  Future<void> addItems(String jobId, Iterable<int> recordIds, String status) => _db.batch((b) {
+    b.insertAll(_db.printJobItems, [
+      for (final r in recordIds)
+        PrintJobItemsCompanion.insert(jobId: jobId, recordId: Value(r), status: status),
+    ]);
+  });
 
   Stream<List<PrintJobView>> watchRecent({int limit = 100}) {
     final q =

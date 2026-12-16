@@ -4,6 +4,7 @@ import 'package:sls_layout/sls_layout.dart';
 
 import '../../../../shared/l10n/gen/app_localizations.dart';
 import '../../application/editor_controller.dart';
+import 'binding_editor.dart';
 import 'fields.dart';
 
 /// First validation error for [e] using the core validator (no duplicated
@@ -169,43 +170,9 @@ List<Widget> kindFields(
   };
 
   final bindable = e is TextElement || e is BarcodeElement || e is QrElement;
-  return [...specific, ...style, if (bindable) ..._binding(context, l, doc, e, ctrl)];
-}
-
-List<Widget> _binding(
-  BuildContext context,
-  AppLocalizations l,
-  LabelDocument doc,
-  LabelElement e,
-  EditorController ctrl,
-) {
-  final b = e.binding;
-  String? setBinding(String field, String? format) {
-    final f = field.trim();
-    final fmt = (format ?? '').trim();
-    if (fmt.isNotEmpty && FormatPipeline.tryParse(fmt) == null) return l.invalidFormat;
-    final next = e.withCommon(
-      binding: () => f.isEmpty ? null : DataBinding(field: f, format: fmt.isEmpty ? null : fmt),
-    );
-    if (elementError(doc, next) != null) return l.invalidValue;
-    ctrl.run(UpdateElements([next]));
-    return null;
-  }
-
   return [
-    const Divider(),
-    Text(l.dataBinding, style: Theme.of(context).textTheme.labelLarge),
-    CommitField(
-      label: l.fieldName,
-      value: b?.field ?? '',
-      textDirection: TextDirection.ltr,
-      onCommit: (v) => setBinding(v, b?.format),
-    ),
-    CommitField(
-      label: l.format,
-      value: b?.format ?? '',
-      textDirection: TextDirection.ltr,
-      onCommit: (v) => b == null ? l.fieldName : setBinding(b.field, v),
-    ),
+    ...specific,
+    ...style,
+    if (bindable) ...[const Divider(), BindingEditor(doc: doc, element: e, ctrl: ctrl)],
   ];
 }

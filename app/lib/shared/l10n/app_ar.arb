@@ -278,5 +278,211 @@
         "type": "String"
       }
     }
+  },
+  "data": "البيانات",
+  "createWhat": "ماذا نصنع الآن؟",
+  "assistant": "المساعد",
+  "askAssistant": "اطلب بالعربية",
+  "heroTitle": "ماذا نطبع اليوم؟",
+  "heroSubtitle": "صمّم، اربط بياناتك، واطبع على طابعتك الحرارية في دقائق.",
+  "searchHint": "ابحث في التصاميم والقوالب…",
+  "lastDesign": "آخر تصميم",
+  "noLastDesign": "ملصقك الأول بانتظارك",
+  "printLast": "اطبع الأخير",
+  "importData": "استيراد بيانات",
+  "importDataSub": "Excel · CSV · JSON",
+  "newLabelSub": "مقاس مخصص بالمليمتر",
+  "templatesCount": "{count} قالباً جاهزاً",
+  "@templatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printersCount": "{count} طابعة مُعدّة",
+  "@printersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printersNone": "لا توجد طابعة بعد",
+  "printerUnverified": "لم يُختبر الاتصال",
+  "noResults": "لا نتائج لـ «{query}»",
+  "@noResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "dataSources": "مصادر البيانات",
+  "importFile": "استيراد ملف",
+  "pasteData": "لصق بيانات",
+  "pasteHint": "الصق جدولاً منسوخاً من Excel أو نص CSV",
+  "noDataSources": "لا توجد بيانات بعد. استورد ملف Excel أو CSV أو الصق جدولاً.",
+  "importFolderHint": "ضع ملفات ‎.xlsx‎ أو ‎.csv‎ أو ‎.json‎ في المجلد: {path}",
+  "@importFolderHint": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "noImportFiles": "لا توجد ملفات في مجلد الاستيراد",
+  "rowsCount": "{count} سجل",
+  "@rowsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "columnsCount": "{count} عمود",
+  "@columnsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invalidRows": "{count} سجل به مشكلة",
+  "@invalidRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sourceName": "اسم المصدر",
+  "deleteSource": "حذف المصدر",
+  "importedRows": "تم استيراد {count} سجل",
+  "@importedRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchPrint": "طباعة دفعة",
+  "dataSource": "مصدر البيانات",
+  "chooseDataSource": "اختر مصدر بيانات",
+  "fieldMapping": "ربط الحقول بالأعمدة",
+  "unmapped": "غير مربوط",
+  "copiesPerRecord": "النسخ لكل سجل",
+  "copiesFromColumn": "عدد النسخ من عمود",
+  "none": "لا شيء",
+  "rangeFrom": "من سجل",
+  "rangeTo": "إلى سجل",
+  "recordOf": "سجل {n} من {total}",
+  "@recordOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchSummary": "{records} سجل ← {labels} ملصق",
+  "@batchSummary": {
+    "placeholders": {
+      "records": {
+        "type": "int"
+      },
+      "labels": {
+        "type": "int"
+      }
+    }
+  },
+  "statusOk": "صالحة",
+  "statusInvalid": "بها مشاكل",
+  "statusSkipped": "متخطاة",
+  "statusBlocked": "مرفوضة",
+  "printLabels": "اطبع {count} ملصق",
+  "@printLabels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jobsProgress": "المهمة {n} من {total}",
+  "@jobsProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchDone": "اكتملت الطباعة: {count} ملصق",
+  "@batchDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nextRecord": "السجل التالي",
+  "prevRecord": "السجل السابق",
+  "sampleData": "بيانات تجريبية",
+  "assistantTitle": "المساعد الذكي",
+  "assistantHint": "مثال: اطبع 100 ملصق من ملف الإكسل بمقاس 50×25 فيه الاسم والسعر والباركود",
+  "assistantOffline": "يعمل دون إنترنت — لا يغادر طلبك جهازك",
+  "understood": "فهمت طلبك هكذا",
+  "notUnderstood": "لم أفهم الطلب بعد",
+  "runPlan": "نفّذ الخطة",
+  "previewBeforePrint": "لن تُطبع أي ملصقات قبل معاينتك وتأكيدك",
+  "reviewDesign": "فحص التصميم",
+  "suggestions": "ملاحظات المساعد",
+  "noSuggestions": "لا ملاحظات — التصميم جاهز للطباعة",
+  "applyFix": "إصلاح",
+  "applyAllFixes": "إصلاح الكل",
+  "insertField": "إدراج حقل",
+  "systemFields": "حقول النظام",
+  "formatPresets": "تنسيقات جاهزة",
+  "previewValue": "المعاينة",
+  "rulers": "المساطر",
+  "tools": "الأدوات",
+  "properties": "الخصائص",
+  "emptyTemplatesSearch": "لا قوالب مطابقة",
+  "createBlankSub": "ابدأ من الصفر",
+  "mm": "مم",
+  "labelsCount": "{count} ملصق",
+  "@labelsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "confidence": "الفهم {pct}٪",
+  "@confidence": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "assistantSend": "إرسال",
+  "assistantCreate": "أنشئ التصميم وافتحه",
+  "assistantExample1": "اطبع 100 ملصق من ملف الإكسل بمقاس 50×25 فيه الاسم والسعر والباركود",
+  "assistantExample2": "صمم ملصق 40 في 30 مم مع QR وتاريخ انتهاء هجري",
+  "assistantExample3": "ملصق رف 58×40 فيه الاسم والسعر ورقم تسلسلي",
+  "unbind": "فك الربط",
+  "review": "المراجعة",
+  "reviewCount": "{count} ملاحظة",
+  "@reviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

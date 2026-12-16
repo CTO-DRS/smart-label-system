@@ -600,4 +600,293 @@ class AppLocalizationsAr extends AppLocalizations {
   String payloadInfo(String gw, String buf, String mem) {
     return 'بيانات الصور $gw بايت · ذاكرة الملصق $buf من $mem بايت';
   }
+
+  @override
+  String get data => 'البيانات';
+
+  @override
+  String get createWhat => 'ماذا نصنع الآن؟';
+
+  @override
+  String get assistant => 'المساعد';
+
+  @override
+  String get askAssistant => 'اطلب بالعربية';
+
+  @override
+  String get heroTitle => 'ماذا نطبع اليوم؟';
+
+  @override
+  String get heroSubtitle => 'صمّم، اربط بياناتك، واطبع على طابعتك الحرارية في دقائق.';
+
+  @override
+  String get searchHint => 'ابحث في التصاميم والقوالب…';
+
+  @override
+  String get lastDesign => 'آخر تصميم';
+
+  @override
+  String get noLastDesign => 'ملصقك الأول بانتظارك';
+
+  @override
+  String get printLast => 'اطبع الأخير';
+
+  @override
+  String get importData => 'استيراد بيانات';
+
+  @override
+  String get importDataSub => 'Excel · CSV · JSON';
+
+  @override
+  String get newLabelSub => 'مقاس مخصص بالمليمتر';
+
+  @override
+  String templatesCount(int count) {
+    return '$count قالباً جاهزاً';
+  }
+
+  @override
+  String printersCount(int count) {
+    return '$count طابعة مُعدّة';
+  }
+
+  @override
+  String get printersNone => 'لا توجد طابعة بعد';
+
+  @override
+  String get printerUnverified => 'لم يُختبر الاتصال';
+
+  @override
+  String noResults(String query) {
+    return 'لا نتائج لـ «$query»';
+  }
+
+  @override
+  String get dataSources => 'مصادر البيانات';
+
+  @override
+  String get importFile => 'استيراد ملف';
+
+  @override
+  String get pasteData => 'لصق بيانات';
+
+  @override
+  String get pasteHint => 'الصق جدولاً منسوخاً من Excel أو نص CSV';
+
+  @override
+  String get noDataSources => 'لا توجد بيانات بعد. استورد ملف Excel أو CSV أو الصق جدولاً.';
+
+  @override
+  String importFolderHint(String path) {
+    return 'ضع ملفات ‎.xlsx‎ أو ‎.csv‎ أو ‎.json‎ في المجلد: $path';
+  }
+
+  @override
+  String get noImportFiles => 'لا توجد ملفات في مجلد الاستيراد';
+
+  @override
+  String rowsCount(int count) {
+    return '$count سجل';
+  }
+
+  @override
+  String columnsCount(int count) {
+    return '$count عمود';
+  }
+
+  @override
+  String invalidRows(int count) {
+    return '$count سجل به مشكلة';
+  }
+
+  @override
+  String get sourceName => 'اسم المصدر';
+
+  @override
+  String get deleteSource => 'حذف المصدر';
+
+  @override
+  String importedRows(int count) {
+    return 'تم استيراد $count سجل';
+  }
+
+  @override
+  String get batchPrint => 'طباعة دفعة';
+
+  @override
+  String get dataSource => 'مصدر البيانات';
+
+  @override
+  String get chooseDataSource => 'اختر مصدر بيانات';
+
+  @override
+  String get fieldMapping => 'ربط الحقول بالأعمدة';
+
+  @override
+  String get unmapped => 'غير مربوط';
+
+  @override
+  String get copiesPerRecord => 'النسخ لكل سجل';
+
+  @override
+  String get copiesFromColumn => 'عدد النسخ من عمود';
+
+  @override
+  String get none => 'لا شيء';
+
+  @override
+  String get rangeFrom => 'من سجل';
+
+  @override
+  String get rangeTo => 'إلى سجل';
+
+  @override
+  String recordOf(int n, int total) {
+    return 'سجل $n من $total';
+  }
+
+  @override
+  String batchSummary(int records, int labels) {
+    return '$records سجل ← $labels ملصق';
+  }
+
+  @override
+  String get statusOk => 'صالحة';
+
+  @override
+  String get statusInvalid => 'بها مشاكل';
+
+  @override
+  String get statusSkipped => 'متخطاة';
+
+  @override
+  String get statusBlocked => 'مرفوضة';
+
+  @override
+  String printLabels(int count) {
+    return 'اطبع $count ملصق';
+  }
+
+  @override
+  String jobsProgress(int n, int total) {
+    return 'المهمة $n من $total';
+  }
+
+  @override
+  String batchDone(int count) {
+    return 'اكتملت الطباعة: $count ملصق';
+  }
+
+  @override
+  String get nextRecord => 'السجل التالي';
+
+  @override
+  String get prevRecord => 'السجل السابق';
+
+  @override
+  String get sampleData => 'بيانات تجريبية';
+
+  @override
+  String get assistantTitle => 'المساعد الذكي';
+
+  @override
+  String get assistantHint =>
+      'مثال: اطبع 100 ملصق من ملف الإكسل بمقاس 50×25 فيه الاسم والسعر والباركود';
+
+  @override
+  String get assistantOffline => 'يعمل دون إنترنت — لا يغادر طلبك جهازك';
+
+  @override
+  String get understood => 'فهمت طلبك هكذا';
+
+  @override
+  String get notUnderstood => 'لم أفهم الطلب بعد';
+
+  @override
+  String get runPlan => 'نفّذ الخطة';
+
+  @override
+  String get previewBeforePrint => 'لن تُطبع أي ملصقات قبل معاينتك وتأكيدك';
+
+  @override
+  String get reviewDesign => 'فحص التصميم';
+
+  @override
+  String get suggestions => 'ملاحظات المساعد';
+
+  @override
+  String get noSuggestions => 'لا ملاحظات — التصميم جاهز للطباعة';
+
+  @override
+  String get applyFix => 'إصلاح';
+
+  @override
+  String get applyAllFixes => 'إصلاح الكل';
+
+  @override
+  String get insertField => 'إدراج حقل';
+
+  @override
+  String get systemFields => 'حقول النظام';
+
+  @override
+  String get formatPresets => 'تنسيقات جاهزة';
+
+  @override
+  String get previewValue => 'المعاينة';
+
+  @override
+  String get rulers => 'المساطر';
+
+  @override
+  String get tools => 'الأدوات';
+
+  @override
+  String get properties => 'الخصائص';
+
+  @override
+  String get emptyTemplatesSearch => 'لا قوالب مطابقة';
+
+  @override
+  String get createBlankSub => 'ابدأ من الصفر';
+
+  @override
+  String get mm => 'مم';
+
+  @override
+  String labelsCount(int count) {
+    return '$count ملصق';
+  }
+
+  @override
+  String confidence(int pct) {
+    return 'الفهم $pct٪';
+  }
+
+  @override
+  String get assistantSend => 'إرسال';
+
+  @override
+  String get assistantCreate => 'أنشئ التصميم وافتحه';
+
+  @override
+  String get assistantExample1 =>
+      'اطبع 100 ملصق من ملف الإكسل بمقاس 50×25 فيه الاسم والسعر والباركود';
+
+  @override
+  String get assistantExample2 => 'صمم ملصق 40 في 30 مم مع QR وتاريخ انتهاء هجري';
+
+  @override
+  String get assistantExample3 => 'ملصق رف 58×40 فيه الاسم والسعر ورقم تسلسلي';
+
+  @override
+  String get unbind => 'فك الربط';
+
+  @override
+  String get review => 'المراجعة';
+
+  @override
+  String reviewCount(int count) {
+    return '$count ملاحظة';
+  }
 }

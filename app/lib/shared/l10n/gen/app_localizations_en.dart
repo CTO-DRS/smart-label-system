@@ -602,4 +602,291 @@ class AppLocalizationsEn extends AppLocalizations {
   String payloadInfo(String gw, String buf, String mem) {
     return 'Bitmap data $gw B · label buffer $buf of $mem B';
   }
+
+  @override
+  String get data => 'Data';
+
+  @override
+  String get createWhat => 'What shall we make?';
+
+  @override
+  String get assistant => 'Assistant';
+
+  @override
+  String get askAssistant => 'Ask in plain words';
+
+  @override
+  String get heroTitle => 'What are we printing today?';
+
+  @override
+  String get heroSubtitle => 'Design, bind your data and print on your thermal printer in minutes.';
+
+  @override
+  String get searchHint => 'Search designs and templates…';
+
+  @override
+  String get lastDesign => 'Last design';
+
+  @override
+  String get noLastDesign => 'Your first label is waiting';
+
+  @override
+  String get printLast => 'Print last';
+
+  @override
+  String get importData => 'Import data';
+
+  @override
+  String get importDataSub => 'Excel · CSV · JSON';
+
+  @override
+  String get newLabelSub => 'Custom size in mm';
+
+  @override
+  String templatesCount(int count) {
+    return '$count ready templates';
+  }
+
+  @override
+  String printersCount(int count) {
+    return '$count printers set up';
+  }
+
+  @override
+  String get printersNone => 'No printer yet';
+
+  @override
+  String get printerUnverified => 'Connection not tested';
+
+  @override
+  String noResults(String query) {
+    return 'No results for “$query”';
+  }
+
+  @override
+  String get dataSources => 'Data sources';
+
+  @override
+  String get importFile => 'Import file';
+
+  @override
+  String get pasteData => 'Paste data';
+
+  @override
+  String get pasteHint => 'Paste a table copied from Excel, or CSV text';
+
+  @override
+  String get noDataSources => 'No data yet. Import an Excel/CSV file or paste a table.';
+
+  @override
+  String importFolderHint(String path) {
+    return 'Put .xlsx, .csv or .json files in: $path';
+  }
+
+  @override
+  String get noImportFiles => 'No files in the import folder';
+
+  @override
+  String rowsCount(int count) {
+    return '$count records';
+  }
+
+  @override
+  String columnsCount(int count) {
+    return '$count columns';
+  }
+
+  @override
+  String invalidRows(int count) {
+    return '$count records with problems';
+  }
+
+  @override
+  String get sourceName => 'Source name';
+
+  @override
+  String get deleteSource => 'Delete source';
+
+  @override
+  String importedRows(int count) {
+    return 'Imported $count records';
+  }
+
+  @override
+  String get batchPrint => 'Batch print';
+
+  @override
+  String get dataSource => 'Data source';
+
+  @override
+  String get chooseDataSource => 'Choose a data source';
+
+  @override
+  String get fieldMapping => 'Map fields to columns';
+
+  @override
+  String get unmapped => 'Not mapped';
+
+  @override
+  String get copiesPerRecord => 'Copies per record';
+
+  @override
+  String get copiesFromColumn => 'Copies from column';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get rangeFrom => 'From record';
+
+  @override
+  String get rangeTo => 'To record';
+
+  @override
+  String recordOf(int n, int total) {
+    return 'Record $n of $total';
+  }
+
+  @override
+  String batchSummary(int records, int labels) {
+    return '$records records → $labels labels';
+  }
+
+  @override
+  String get statusOk => 'OK';
+
+  @override
+  String get statusInvalid => 'Problems';
+
+  @override
+  String get statusSkipped => 'Skipped';
+
+  @override
+  String get statusBlocked => 'Blocked';
+
+  @override
+  String printLabels(int count) {
+    return 'Print $count labels';
+  }
+
+  @override
+  String jobsProgress(int n, int total) {
+    return 'Job $n of $total';
+  }
+
+  @override
+  String batchDone(int count) {
+    return 'Printed $count labels';
+  }
+
+  @override
+  String get nextRecord => 'Next record';
+
+  @override
+  String get prevRecord => 'Previous record';
+
+  @override
+  String get sampleData => 'Sample data';
+
+  @override
+  String get assistantTitle => 'Smart assistant';
+
+  @override
+  String get assistantHint => 'e.g. print 100 labels 50x25 from Excel with name, price and barcode';
+
+  @override
+  String get assistantOffline => 'Works offline — your request never leaves the device';
+
+  @override
+  String get understood => 'Here is what I understood';
+
+  @override
+  String get notUnderstood => 'I did not understand that yet';
+
+  @override
+  String get runPlan => 'Run the plan';
+
+  @override
+  String get previewBeforePrint => 'Nothing prints before you preview and confirm';
+
+  @override
+  String get reviewDesign => 'Review design';
+
+  @override
+  String get suggestions => 'Assistant notes';
+
+  @override
+  String get noSuggestions => 'No notes — ready to print';
+
+  @override
+  String get applyFix => 'Fix';
+
+  @override
+  String get applyAllFixes => 'Fix all';
+
+  @override
+  String get insertField => 'Insert field';
+
+  @override
+  String get systemFields => 'System fields';
+
+  @override
+  String get formatPresets => 'Format presets';
+
+  @override
+  String get previewValue => 'Preview';
+
+  @override
+  String get rulers => 'Rulers';
+
+  @override
+  String get tools => 'Tools';
+
+  @override
+  String get properties => 'Properties';
+
+  @override
+  String get emptyTemplatesSearch => 'No matching templates';
+
+  @override
+  String get createBlankSub => 'Start from scratch';
+
+  @override
+  String get mm => 'mm';
+
+  @override
+  String labelsCount(int count) {
+    return '$count labels';
+  }
+
+  @override
+  String confidence(int pct) {
+    return 'Understood $pct%';
+  }
+
+  @override
+  String get assistantSend => 'Send';
+
+  @override
+  String get assistantCreate => 'Create and open the design';
+
+  @override
+  String get assistantExample1 => 'print 100 labels 50x25 from Excel with name, price and barcode';
+
+  @override
+  String get assistantExample2 => 'design a 40x30 label with QR and Hijri expiry';
+
+  @override
+  String get assistantExample3 => 'shelf label 58x40 with name, price and serial';
+
+  @override
+  String get unbind => 'Unbind';
+
+  @override
+  String get review => 'Review';
+
+  @override
+  String reviewCount(int count) {
+    return '$count notes';
+  }
 }

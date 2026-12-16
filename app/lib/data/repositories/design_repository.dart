@@ -15,6 +15,8 @@ class DesignSummary {
     required this.height,
     required this.updatedAt,
     this.templateId,
+    this.thumbnail,
+    this.document,
   });
 
   final String id;
@@ -25,6 +27,12 @@ class DesignSummary {
   final int height;
   final DateTime updatedAt;
   final String? templateId;
+
+  /// Cached PNG rendered by the label painter (see ThumbnailService).
+  final Uint8List? thumbnail;
+
+  /// The decoded design for live previews; `null` if it cannot be decoded.
+  final LabelDocument? document;
 }
 
 enum RevisionReason { autosave, manual, restore }
@@ -57,7 +65,22 @@ class DesignRepository {
     height: d.heightUm ~/ 10,
     updatedAt: d.updatedAt,
     templateId: _templateId(d.documentJson),
+    thumbnail: d.thumbnail,
+    document: _tryDecode(d.documentJson),
   );
+
+  LabelDocument? _tryDecode(String json) {
+    try {
+      return _codec.decode(json);
+    } on Object {
+      return null;
+    }
+  }
+
+  /// Stores a rendered preview PNG (best-effort cache; never affects saves).
+  Future<void> setThumbnail(String id, Uint8List png) => (_db.update(
+    _db.designs,
+  )..where((d) => d.id.equals(id))).write(DesignsCompanion(thumbnail: Value(png)));
 
   static String? _templateId(String json) {
     final m = RegExp(r'"templateId":"([a-z0-9_]+)"').firstMatch(json);

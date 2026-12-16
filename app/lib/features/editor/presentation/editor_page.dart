@@ -5,22 +5,26 @@ import 'package:go_router/go_router.dart';
 import '../../../designsystem/components.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
+import '../../assistant/presentation/review_panel.dart';
 import '../../designs/design_service.dart';
 import '../application/editor_controller.dart';
 import 'canvas/canvas_view_controller.dart';
-import 'canvas/editor_canvas.dart';
+import 'canvas/canvas_area.dart';
 import 'panels/inspector_panel.dart';
 import 'panels/layers_panel.dart';
+import 'panels/side_panel.dart';
 import 'shortcuts.dart';
-import 'toolbar/add_element_bar.dart';
 import 'toolbar/autosave_indicator.dart';
-import 'toolbar/contextual_toolbar.dart';
 
 /// Full-screen label editor. Wide screens: layers | canvas | inspector.
 /// Narrow screens: canvas with layers/inspector in bottom sheets.
 class EditorPage extends ConsumerStatefulWidget {
-  const EditorPage({super.key, required this.designId});
+  const EditorPage({super.key, required this.designId, this.openReview = false});
   final String designId;
+
+  /// Opens the assistant's review once the design is loaded (after the
+  /// assistant generated it).
+  final bool openReview;
 
   @override
   ConsumerState<EditorPage> createState() => _EditorPageState();
@@ -29,6 +33,9 @@ class EditorPage extends ConsumerStatefulWidget {
 class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObserver {
   final _view = CanvasViewController();
   final _focus = FocusNode(debugLabel: 'editor');
+  late SidePanelTab _tab = widget.openReview ? SidePanelTab.review : SidePanelTab.properties;
+  bool _rulers = true;
+  bool _reviewShown = false;
 
   EditorController get _ctrl => ref.read(editorControllerProvider(widget.designId).notifier);
 
@@ -72,16 +79,27 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
     builder: (_) => SizedBox(height: MediaQuery.sizeOf(context).height * 0.6, child: child),
   );
 
+  void _maybeOpenReviewSheet(bool wide, bool loaded) {
+    if (!widget.openReview || wide || !loaded || _reviewShown) return;
+    _reviewShown = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) showReviewSheet(context, widget.designId);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final s = ref.watch(editorControllerProvider(widget.designId));
     final wide = MediaQuery.sizeOf(context).width >= SlsBreakpoints.wide;
     final doc = s.document;
+    _maybeOpenReviewSheet(wide, doc != null);
+    final issues = doc == null ? 0 : reviewOf(doc).length;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
           icon: const BackButtonIcon(),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () async {
             await _ctrl.flush();
             if (context.mounted) context.go('/');
@@ -93,63 +111,46 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
             : [
                 AutosaveIndicator(status: _ctrl.autosave.status),
                 IconButton(
-                  key: const Key('print'),
-                  tooltip: l.print,
-                  icon: const Icon(Icons.print_outlined),
-                  onPressed: () async {
-                    await _ctrl.flush();
-                    if (context.mounted) context.go('/print/${widget.designId}');
-                  },
+                  key: const Key('review'),
+                  tooltip: l.reviewDesign,
+                  icon: Badge.count(
+                    count: issues,
+                    isLabelVisible: issues > 0,
+                    child: const Icon(Icons.auto_awesome_outlined),
+                  ),
+                  onPressed: () => wide
+                      ? setState(() => _tab = SidePanelTab.review)
+                      : showReviewSheet(context, widget.designId),
                 ),
                 IconButton(
                   key: const Key('undo'),
                   tooltip: l.undo,
-                  icon: const Icon(Icons.undo),
+                  icon: const Icon(Icons.undo_rounded),
                   onPressed: s.canUndo ? _ctrl.undo : null,
                 ),
                 IconButton(
                   key: const Key('redo'),
                   tooltip: l.redo,
-                  icon: const Icon(Icons.redo),
+                  icon: const Icon(Icons.redo_rounded),
                   onPressed: s.canRedo ? _ctrl.redo : null,
                 ),
                 IconButton(
-                  tooltip: l.grid,
-                  isSelected: s.showGrid,
-                  icon: const Icon(Icons.grid_4x4),
-                  onPressed: _ctrl.toggleGrid,
+                  key: const Key('print'),
+                  tooltip: l.print,
+                  icon: const Icon(Icons.print_rounded),
+                  onPressed: () async {
+                    await _ctrl.flush();
+                    if (context.mounted) context.go('/print/${widget.designId}');
+                  },
                 ),
-                IconButton(
-                  tooltip: l.snap,
-                  isSelected: s.snap.guidesEnabled,
-                  icon: const Icon(Icons.straighten),
-                  onPressed: _ctrl.toggleSnap,
-                ),
-                if (wide) ...[
-                  IconButton(
-                    tooltip: l.zoomOut,
-                    icon: const Icon(Icons.zoom_out),
-                    onPressed: () => _view.zoomBy(0.8),
-                  ),
-                  IconButton(
-                    tooltip: l.zoomFit,
-                    icon: const Icon(Icons.fit_screen),
-                    onPressed: _view.fit,
-                  ),
-                  IconButton(
-                    tooltip: l.zoomIn,
-                    icon: const Icon(Icons.zoom_in),
-                    onPressed: () => _view.zoomBy(1.25),
-                  ),
-                ],
                 PopupMenuButton<String>(
                   onSelected: (v) {
                     if (v == 'export') _export();
-                    if (v == 'fit') _view.fit();
+                    if (v == 'batch') context.go('/batch/${widget.designId}');
                   },
                   itemBuilder: (_) => [
+                    PopupMenuItem(value: 'batch', child: Text(l.batchPrint)),
                     PopupMenuItem(value: 'export', child: Text(l.exportSlabel)),
-                    if (!wide) PopupMenuItem(value: 'fit', child: Text(l.zoomFit)),
                   ],
                 ),
               ],
@@ -167,46 +168,14 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
     );
   }
 
-  Widget _canvasArea({required bool vertical}) => Listener(
+  Widget _canvasArea({required bool wide}) => Listener(
     onPointerDown: (_) => _focus.requestFocus(),
-    child: Stack(
-      children: [
-        Positioned.fill(
-          child: ColoredBox(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
-            child: EditorCanvas(designId: widget.designId, view: _view),
-          ),
-        ),
-        Positioned(
-          top: SlsSpace.md,
-          left: 0,
-          right: 0,
-          child: Center(child: ContextualToolbar(designId: widget.designId)),
-        ),
-        if (vertical)
-          PositionedDirectional(
-            start: SlsSpace.md,
-            top: 0,
-            bottom: 0,
-            child: Center(
-              child: AddElementBar(
-                vertical: true,
-                onAdd: (k) => _ctrl.add(k, sampleText: AppLocalizations.of(context).newText),
-              ),
-            ),
-          )
-        else
-          Positioned(
-            bottom: SlsSpace.md,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: AddElementBar(
-                onAdd: (k) => _ctrl.add(k, sampleText: AppLocalizations.of(context).newText),
-              ),
-            ),
-          ),
-      ],
+    child: CanvasArea(
+      designId: widget.designId,
+      view: _view,
+      wide: wide,
+      showRulers: _rulers,
+      onToggleRulers: () => setState(() => _rulers = !_rulers),
     ),
   );
 
@@ -214,36 +183,62 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
     children: [
       SizedBox(width: 240, child: LayersPanel(designId: widget.designId)),
       const VerticalDivider(width: 1),
-      Expanded(child: _canvasArea(vertical: true)),
+      Expanded(child: _canvasArea(wide: true)),
       const VerticalDivider(width: 1),
-      SizedBox(width: 300, child: InspectorPanel(designId: widget.designId)),
+      SizedBox(
+        width: 320,
+        child: EditorSidePanel(
+          designId: widget.designId,
+          tab: _tab,
+          onTab: (t) => setState(() => _tab = t),
+        ),
+      ),
     ],
   );
 
   Widget _narrowBody(AppLocalizations l) => Column(
     children: [
-      Expanded(child: _canvasArea(vertical: false)),
+      Expanded(child: _canvasArea(wide: false)),
       Material(
-        elevation: 2,
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
         child: SafeArea(
           top: false,
-          child: Row(
-            children: [
-              Expanded(
-                child: TextButton.icon(
-                  icon: const Icon(Icons.layers_outlined),
-                  label: Text(l.layers),
-                  onPressed: () => _sheet(LayersPanel(designId: widget.designId)),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: SlsSpace.sm, vertical: SlsSpace.xs),
+            child: Row(
+              children: [
+                for (final (key, icon, text, Widget panel) in [
+                  (
+                    'sheet-layers',
+                    Icons.layers_outlined,
+                    l.layers,
+                    LayersPanel(designId: widget.designId),
+                  ),
+                  (
+                    'sheet-properties',
+                    Icons.tune_rounded,
+                    l.properties,
+                    InspectorPanel(designId: widget.designId),
+                  ),
+                ])
+                  Expanded(
+                    child: TextButton.icon(
+                      key: Key(key),
+                      icon: Icon(icon),
+                      label: Text(text),
+                      onPressed: () => _sheet(panel),
+                    ),
+                  ),
+                Expanded(
+                  child: TextButton.icon(
+                    key: const Key('sheet-review'),
+                    icon: const Icon(Icons.auto_awesome_outlined),
+                    label: Text(l.review),
+                    onPressed: () => showReviewSheet(context, widget.designId),
+                  ),
                 ),
-              ),
-              Expanded(
-                child: TextButton.icon(
-                  icon: const Icon(Icons.tune),
-                  label: Text(l.inspector),
-                  onPressed: () => _sheet(InspectorPanel(designId: widget.designId)),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

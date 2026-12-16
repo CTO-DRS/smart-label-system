@@ -1226,6 +1226,516 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بيانات الصور {gw} بايت · ذاكرة الملصق {buf} من {mem} بايت'**
   String payloadInfo(String gw, String buf, String mem);
+
+  /// No description provided for @data.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات'**
+  String get data;
+
+  /// No description provided for @createWhat.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا نصنع الآن؟'**
+  String get createWhat;
+
+  /// No description provided for @assistant.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد'**
+  String get assistant;
+
+  /// No description provided for @askAssistant.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب بالعربية'**
+  String get askAssistant;
+
+  /// No description provided for @heroTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا نطبع اليوم؟'**
+  String get heroTitle;
+
+  /// No description provided for @heroSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صمّم، اربط بياناتك، واطبع على طابعتك الحرارية في دقائق.'**
+  String get heroSubtitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في التصاميم والقوالب…'**
+  String get searchHint;
+
+  /// No description provided for @lastDesign.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تصميم'**
+  String get lastDesign;
+
+  /// No description provided for @noLastDesign.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصقك الأول بانتظارك'**
+  String get noLastDesign;
+
+  /// No description provided for @printLast.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطبع الأخير'**
+  String get printLast;
+
+  /// No description provided for @importData.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيراد بيانات'**
+  String get importData;
+
+  /// No description provided for @importDataSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'Excel · CSV · JSON'**
+  String get importDataSub;
+
+  /// No description provided for @newLabelSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقاس مخصص بالمليمتر'**
+  String get newLabelSub;
+
+  /// No description provided for @templatesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} قالباً جاهزاً'**
+  String templatesCount(int count);
+
+  /// No description provided for @printersCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} طابعة مُعدّة'**
+  String printersCount(int count);
+
+  /// No description provided for @printersNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طابعة بعد'**
+  String get printersNone;
+
+  /// No description provided for @printerUnverified.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُختبر الاتصال'**
+  String get printerUnverified;
+
+  /// No description provided for @noResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج لـ «{query}»'**
+  String noResults(String query);
+
+  /// No description provided for @dataSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصادر البيانات'**
+  String get dataSources;
+
+  /// No description provided for @importFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيراد ملف'**
+  String get importFile;
+
+  /// No description provided for @pasteData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لصق بيانات'**
+  String get pasteData;
+
+  /// No description provided for @pasteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصق جدولاً منسوخاً من Excel أو نص CSV'**
+  String get pasteHint;
+
+  /// No description provided for @noDataSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بيانات بعد. استورد ملف Excel أو CSV أو الصق جدولاً.'**
+  String get noDataSources;
+
+  /// No description provided for @importFolderHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضع ملفات ‎.xlsx‎ أو ‎.csv‎ أو ‎.json‎ في المجلد: {path}'**
+  String importFolderHint(String path);
+
+  /// No description provided for @noImportFiles.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد ملفات في مجلد الاستيراد'**
+  String get noImportFiles;
+
+  /// No description provided for @rowsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} سجل'**
+  String rowsCount(int count);
+
+  /// No description provided for @columnsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} عمود'**
+  String columnsCount(int count);
+
+  /// No description provided for @invalidRows.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} سجل به مشكلة'**
+  String invalidRows(int count);
+
+  /// No description provided for @sourceName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المصدر'**
+  String get sourceName;
+
+  /// No description provided for @deleteSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المصدر'**
+  String get deleteSource;
+
+  /// No description provided for @importedRows.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استيراد {count} سجل'**
+  String importedRows(int count);
+
+  /// No description provided for @batchPrint.
+  ///
+  /// In ar, this message translates to:
+  /// **'طباعة دفعة'**
+  String get batchPrint;
+
+  /// No description provided for @dataSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدر البيانات'**
+  String get dataSource;
+
+  /// No description provided for @chooseDataSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مصدر بيانات'**
+  String get chooseDataSource;
+
+  /// No description provided for @fieldMapping.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط الحقول بالأعمدة'**
+  String get fieldMapping;
+
+  /// No description provided for @unmapped.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مربوط'**
+  String get unmapped;
+
+  /// No description provided for @copiesPerRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخ لكل سجل'**
+  String get copiesPerRecord;
+
+  /// No description provided for @copiesFromColumn.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد النسخ من عمود'**
+  String get copiesFromColumn;
+
+  /// No description provided for @none.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء'**
+  String get none;
+
+  /// No description provided for @rangeFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من سجل'**
+  String get rangeFrom;
+
+  /// No description provided for @rangeTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى سجل'**
+  String get rangeTo;
+
+  /// No description provided for @recordOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل {n} من {total}'**
+  String recordOf(int n, int total);
+
+  /// No description provided for @batchSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'{records} سجل ← {labels} ملصق'**
+  String batchSummary(int records, int labels);
+
+  /// No description provided for @statusOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'صالحة'**
+  String get statusOk;
+
+  /// No description provided for @statusInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'بها مشاكل'**
+  String get statusInvalid;
+
+  /// No description provided for @statusSkipped.
+  ///
+  /// In ar, this message translates to:
+  /// **'متخطاة'**
+  String get statusSkipped;
+
+  /// No description provided for @statusBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوضة'**
+  String get statusBlocked;
+
+  /// No description provided for @printLabels.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطبع {count} ملصق'**
+  String printLabels(int count);
+
+  /// No description provided for @jobsProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهمة {n} من {total}'**
+  String jobsProgress(int n, int total);
+
+  /// No description provided for @batchDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتملت الطباعة: {count} ملصق'**
+  String batchDone(int count);
+
+  /// No description provided for @nextRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل التالي'**
+  String get nextRecord;
+
+  /// No description provided for @prevRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل السابق'**
+  String get prevRecord;
+
+  /// No description provided for @sampleData.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات تجريبية'**
+  String get sampleData;
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد الذكي'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: اطبع 100 ملصق من ملف الإكسل بمقاس 50×25 فيه الاسم والسعر والباركود'**
+  String get assistantHint;
+
+  /// No description provided for @assistantOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعمل دون إنترنت — لا يغادر طلبك جهازك'**
+  String get assistantOffline;
+
+  /// No description provided for @understood.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهمت طلبك هكذا'**
+  String get understood;
+
+  /// No description provided for @notUnderstood.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم أفهم الطلب بعد'**
+  String get notUnderstood;
+
+  /// No description provided for @runPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفّذ الخطة'**
+  String get runPlan;
+
+  /// No description provided for @previewBeforePrint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُطبع أي ملصقات قبل معاينتك وتأكيدك'**
+  String get previewBeforePrint;
+
+  /// No description provided for @reviewDesign.
+  ///
+  /// In ar, this message translates to:
+  /// **'فحص التصميم'**
+  String get reviewDesign;
+
+  /// No description provided for @suggestions.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات المساعد'**
+  String get suggestions;
+
+  /// No description provided for @noSuggestions.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا ملاحظات — التصميم جاهز للطباعة'**
+  String get noSuggestions;
+
+  /// No description provided for @applyFix.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصلاح'**
+  String get applyFix;
+
+  /// No description provided for @applyAllFixes.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصلاح الكل'**
+  String get applyAllFixes;
+
+  /// No description provided for @insertField.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدراج حقل'**
+  String get insertField;
+
+  /// No description provided for @systemFields.
+  ///
+  /// In ar, this message translates to:
+  /// **'حقول النظام'**
+  String get systemFields;
+
+  /// No description provided for @formatPresets.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنسيقات جاهزة'**
+  String get formatPresets;
+
+  /// No description provided for @previewValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعاينة'**
+  String get previewValue;
+
+  /// No description provided for @rulers.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساطر'**
+  String get rulers;
+
+  /// No description provided for @tools.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأدوات'**
+  String get tools;
+
+  /// No description provided for @properties.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصائص'**
+  String get properties;
+
+  /// No description provided for @emptyTemplatesSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا قوالب مطابقة'**
+  String get emptyTemplatesSearch;
+
+  /// No description provided for @createBlankSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ من الصفر'**
+  String get createBlankSub;
+
+  /// No description provided for @mm.
+  ///
+  /// In ar, this message translates to:
+  /// **'مم'**
+  String get mm;
+
+  /// No description provided for @labelsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} ملصق'**
+  String labelsCount(int count);
+
+  /// No description provided for @confidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفهم {pct}٪'**
+  String confidence(int pct);
+
+  /// No description provided for @assistantSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get assistantSend;
+
+  /// No description provided for @assistantCreate.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ التصميم وافتحه'**
+  String get assistantCreate;
+
+  /// No description provided for @assistantExample1.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطبع 100 ملصق من ملف الإكسل بمقاس 50×25 فيه الاسم والسعر والباركود'**
+  String get assistantExample1;
+
+  /// No description provided for @assistantExample2.
+  ///
+  /// In ar, this message translates to:
+  /// **'صمم ملصق 40 في 30 مم مع QR وتاريخ انتهاء هجري'**
+  String get assistantExample2;
+
+  /// No description provided for @assistantExample3.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصق رف 58×40 فيه الاسم والسعر ورقم تسلسلي'**
+  String get assistantExample3;
+
+  /// No description provided for @unbind.
+  ///
+  /// In ar, this message translates to:
+  /// **'فك الربط'**
+  String get unbind;
+
+  /// No description provided for @review.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة'**
+  String get review;
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} ملاحظة'**
+  String reviewCount(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

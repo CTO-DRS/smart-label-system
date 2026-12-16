@@ -16,6 +16,8 @@ dependencies:
   sls_transport_windows: any
   sls_transport_android: any
   sls_integration: any
+  sls_import: any
+  sls_assistant: any
   intl: any
   flutter_riverpod: ^3.0.0
   go_router: ^17.0.0

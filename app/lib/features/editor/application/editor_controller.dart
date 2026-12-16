@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sls_core/sls_core.dart';
@@ -5,8 +7,10 @@ import 'package:sls_layout/sls_layout.dart';
 
 import '../../../app/providers.dart';
 import '../../../data/autosave/autosave_controller.dart';
+import '../../designs/thumbnail_service.dart';
 import '../domain/interaction.dart';
 import 'element_factory.dart';
+import 'replace_document.dart';
 
 @immutable
 class EditorViewState {
@@ -69,7 +73,12 @@ class EditorController extends Notifier<EditorViewState> {
   @override
   EditorViewState build() {
     final repo = ref.read(designRepositoryProvider);
-    autosave = AutosaveController(repo.save);
+    final thumbs = ref.read(thumbnailServiceProvider);
+    autosave = AutosaveController((doc) async {
+      final rev = await repo.save(doc);
+      if (thumbs != null) unawaited(thumbs.refresh(doc));
+      return rev;
+    });
     ref.onDispose(autosave.dispose);
     _load();
     return const EditorViewState();
@@ -111,6 +120,9 @@ class EditorController extends Notifier<EditorViewState> {
     _changed(changed);
     return changed;
   }
+
+  /// Applies an assistant fix (a whole new document) as one undo step.
+  bool replaceDocument(LabelDocument doc) => run(ReplaceDocument(doc));
 
   void undo() => _changed(engine.undo());
   void redo() => _changed(engine.redo());

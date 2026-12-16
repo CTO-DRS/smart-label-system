@@ -17,6 +17,7 @@ Future<AppDatabase> openEditor(WidgetTester tester) async {
     ),
   );
   await settle(tester);
+  await scrollHomeTo(tester, find.byKey(const ValueKey('design-d1')));
   await tester.tap(find.byKey(const ValueKey('design-d1')));
   await settle(tester);
   expect(find.byKey(const Key('label-canvas')), findsOneWidget);

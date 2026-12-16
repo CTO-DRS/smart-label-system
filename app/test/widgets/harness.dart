@@ -51,3 +51,15 @@ Future<void> disposeApp(WidgetTester tester, AppDatabase db) async {
   await settle(tester, 4);
   await tester.runAsync(db.close);
 }
+
+/// Scrolls the home page until [finder] is on screen.
+Future<void> scrollHomeTo(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    200,
+    scrollable: find.byWidgetPredicate(
+      (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+    ).first,
+  );
+  await settle(tester, 4);
+}
