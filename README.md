@@ -36,3 +36,7 @@ dart run drift_dev schema dump lib/data/db/database.dart drift_schemas/
 
 CI (`.github/workflows/ci.yml`) runs analyze + tests, then builds the Android APK and the Windows
 release on `windows-latest`.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 cto-drs.
