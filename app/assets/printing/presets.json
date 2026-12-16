@@ -1,0 +1,245 @@
+{
+ "version": 1,
+ "about": "Built-in printer models and label stocks. Values from vendor datasheets; not verified on hardware by this project. Every value is editable after applying.",
+ "models": [
+  {
+   "id": "zebra_tlp2844",
+   "name": "Zebra TLP 2844",
+   "vendor": "Zebra",
+   "language": "epl2",
+   "dpi": 203,
+   "maxWidthDots": 832,
+   "memoryKb": 256,
+   "note": "Standard model: 256 KB SRAM."
+  },
+  {
+   "id": "zebra_gk420d",
+   "name": "Zebra GK420d",
+   "vendor": "Zebra",
+   "language": "zpl",
+   "dpi": 203,
+   "maxWidthDots": 832,
+   "memoryKb": 1024
+  },
+  {
+   "id": "zebra_zd220",
+   "name": "Zebra ZD220",
+   "vendor": "Zebra",
+   "language": "zpl",
+   "dpi": 203,
+   "maxWidthDots": 832,
+   "memoryKb": 1024
+  },
+  {
+   "id": "zebra_zd230",
+   "name": "Zebra ZD230",
+   "vendor": "Zebra",
+   "language": "zpl",
+   "dpi": 203,
+   "maxWidthDots": 832,
+   "memoryKb": 1024
+  },
+  {
+   "id": "tsc_ttp244pro",
+   "name": "TSC TTP-244 Pro",
+   "vendor": "TSC",
+   "language": "tspl",
+   "dpi": 203,
+   "maxWidthDots": 832,
+   "memoryKb": 1024
+  },
+  {
+   "id": "tsc_te200",
+   "name": "TSC TE200",
+   "vendor": "TSC",
+   "language": "tspl",
+   "dpi": 203,
+   "maxWidthDots": 864,
+   "memoryKb": 1024
+  },
+  {
+   "id": "generic_tspl_4in",
+   "name": "Generic TSPL 4\" (203 dpi)",
+   "vendor": "Generic",
+   "language": "tspl",
+   "dpi": 203,
+   "maxWidthDots": 832,
+   "memoryKb": 1024,
+   "note": "Assumes a 104 mm print head."
+  },
+  {
+   "id": "generic_tspl_300",
+   "name": "Generic TSPL 4\" (300 dpi)",
+   "vendor": "Generic",
+   "language": "tspl",
+   "dpi": 300,
+   "maxWidthDots": 1228,
+   "memoryKb": 1024,
+   "note": "Assumes a 104 mm print head."
+  },
+  {
+   "id": "generic_zpl_600",
+   "name": "Generic ZPL (600 dpi)",
+   "vendor": "Generic",
+   "language": "zpl",
+   "dpi": 600,
+   "maxWidthDots": 2456,
+   "memoryKb": 4096,
+   "note": "Assumes a 104 mm print head."
+  },
+  {
+   "id": "epson_tm_t20iii",
+   "name": "Epson TM-T20III (80 mm)",
+   "vendor": "Epson",
+   "language": "escpos",
+   "dpi": 203,
+   "maxWidthDots": 576,
+   "memoryKb": 1024
+  },
+  {
+   "id": "generic_escpos_58",
+   "name": "Generic ESC/POS 58 mm",
+   "vendor": "Generic",
+   "language": "escpos",
+   "dpi": 203,
+   "maxWidthDots": 384,
+   "memoryKb": 1024
+  },
+  {
+   "id": "generic_escpos_80",
+   "name": "Generic ESC/POS 80 mm",
+   "vendor": "Generic",
+   "language": "escpos",
+   "dpi": 203,
+   "maxWidthDots": 576,
+   "memoryKb": 1024
+  },
+  {
+   "id": "brother_ql800",
+   "name": "Brother QL-800",
+   "vendor": "Brother",
+   "language": "systemDriver",
+   "dpi": 300,
+   "maxWidthDots": 720,
+   "memoryKb": 1024,
+   "note": "Printed through the Brother driver."
+  },
+  {
+   "id": "dymo_lw450",
+   "name": "DYMO LabelWriter 450",
+   "vendor": "DYMO",
+   "language": "systemDriver",
+   "dpi": 300,
+   "maxWidthDots": 672,
+   "memoryKb": 1024,
+   "note": "Printed through the DYMO driver."
+  },
+  {
+   "id": "generic_system",
+   "name": "Any printer (system driver)",
+   "vendor": "Generic",
+   "language": "systemDriver",
+   "dpi": 300,
+   "maxWidthDots": 2400,
+   "memoryKb": 4096
+  }
+ ],
+ "stocks": [
+  {
+   "id": "s_50x25",
+   "name": "50 × 25 mm",
+   "widthHmm": 5000,
+   "heightHmm": 2500,
+   "gapHmm": 300,
+   "media": "gap"
+  },
+  {
+   "id": "s_40x30",
+   "name": "40 × 30 mm",
+   "widthHmm": 4000,
+   "heightHmm": 3000,
+   "gapHmm": 200,
+   "media": "gap"
+  },
+  {
+   "id": "s_58x40",
+   "name": "58 × 40 mm",
+   "widthHmm": 5800,
+   "heightHmm": 4000,
+   "gapHmm": 300,
+   "media": "gap"
+  },
+  {
+   "id": "s_30x20",
+   "name": "30 × 20 mm",
+   "widthHmm": 3000,
+   "heightHmm": 2000,
+   "gapHmm": 200,
+   "media": "gap"
+  },
+  {
+   "id": "s_38x25",
+   "name": "38 × 25 mm",
+   "widthHmm": 3800,
+   "heightHmm": 2500,
+   "gapHmm": 200,
+   "media": "gap"
+  },
+  {
+   "id": "s_100x50",
+   "name": "100 × 50 mm",
+   "widthHmm": 10000,
+   "heightHmm": 5000,
+   "gapHmm": 300,
+   "media": "gap"
+  },
+  {
+   "id": "s_100x150",
+   "name": "100 × 150 mm (4×6 shipping)",
+   "widthHmm": 10000,
+   "heightHmm": 15000,
+   "gapHmm": 300,
+   "media": "gap"
+  },
+  {
+   "id": "s_rcpt58",
+   "name": "Receipt 58 mm (48 mm printable)",
+   "widthHmm": 4800,
+   "heightHmm": 3000,
+   "gapHmm": 0,
+   "media": "continuous"
+  },
+  {
+   "id": "s_rcpt80",
+   "name": "Receipt 80 mm (72 mm printable)",
+   "widthHmm": 7200,
+   "heightHmm": 5000,
+   "gapHmm": 0,
+   "media": "continuous"
+  },
+  {
+   "id": "s_dk22205",
+   "name": "Brother DK-22205 62 mm continuous",
+   "widthHmm": 6200,
+   "heightHmm": 10000,
+   "gapHmm": 0,
+   "media": "continuous"
+  },
+  {
+   "id": "s_dk11201",
+   "name": "Brother DK-11201 29 × 90 mm",
+   "widthHmm": 2900,
+   "heightHmm": 9000,
+   "gapHmm": 300,
+   "media": "gap"
+  },
+  {
+   "id": "s_dymo11354",
+   "name": "DYMO 11354 57 × 32 mm",
+   "widthHmm": 5700,
+   "heightHmm": 3200,
+   "gapHmm": 300,
+   "media": "gap"
+  }
+ ]
+}

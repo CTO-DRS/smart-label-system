@@ -53,3 +53,15 @@ class BoxRasterizer implements LabelRasterizer {
     return bmp;
   }
 }
+
+/// A printer of [language] with the TLP-like defaults above.
+PrinterInfo printerFor(PrinterLanguage language, {int dpi = 203, int maxWidthDots = 832}) =>
+    PrinterInfo(
+      id: 'p1',
+      displayName: language.name,
+      model: language.name,
+      language: language,
+      transport: TransportKind.tcp,
+      dpi: dpi,
+      maxWidthDots: maxWidthDots,
+    );

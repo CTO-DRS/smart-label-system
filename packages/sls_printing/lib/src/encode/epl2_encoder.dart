@@ -6,6 +6,28 @@ import '../model/printer_profile.dart';
 import '../planner/geometry.dart';
 import '../planner/native_rules.dart';
 import '../planner/plan.dart';
+import 'label_encoder.dart';
+
+/// [LabelEncoder] for EPL2. With [raster] the planner sends the whole label
+/// as one `GW` bitmap (language `raster`).
+class Epl2Encoder implements LabelEncoder {
+  const Epl2Encoder({this.raster = false});
+  final bool raster;
+
+  @override
+  PrinterLanguage get language => raster ? PrinterLanguage.raster : PrinterLanguage.epl2;
+
+  @override
+  LanguageCapabilities get capabilities => capabilitiesOf(language);
+
+  @override
+  Uint8List encode(
+    List<PrintPlan> plans,
+    PrinterProfile profile, {
+    int copies = 1,
+    List<int>? copiesPerPlan,
+  }) => encodeEpl2(plans, profile, copies: copies, copiesPerPlan: copiesPerPlan);
+}
 
 /// Turns plans into one EPL2 job: printer setup once, then one image per
 /// plan (`N` … `P`). Setup commands come before `N` as the guide requires:

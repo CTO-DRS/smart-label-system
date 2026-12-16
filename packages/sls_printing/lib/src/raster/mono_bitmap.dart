@@ -119,6 +119,12 @@ class MonoBitmap {
     return out;
   }
 
+  /// TSPL `BITMAP` payload: the same inverted polarity as EPL2 — in the TSC
+  /// manual's BITMAP example (TSPL/TSPL2 Programming Manual pp.67–69) the
+  /// drawn shape is the 0 bits and the background is FF. So bit 0 = printed
+  /// dot; padding bits are white (1).
+  Uint8List toTsplBitmapData() => toEpl2GwData();
+
   /// ZPL `^GFA` payload: uppercase hex, 1 = black (a comma "pads the current
   /// line with 00 (white space)", ZPL II Programming Guide 45541L-004 p.161).
   String toZplHex() {

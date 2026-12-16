@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "about": "Printer detection table for Smart Label System. Driver globs are case-insensitive whole-name matches tried top to bottom (specific first). Confidence values are the project's judgement, not measurements. USB vendor ids are from the linux-usb.org usb.ids list (http://www.linux-usb.org/usb.ids). Godex and Xprinter have no vendor id there and are matched by name only.",
+ "driverRules": [
+  {
+   "pattern": "ZDesigner*2844-Z*",
+   "vendor": "Zebra",
+   "language": "zpl",
+   "confidence": 0.9,
+   "note": "The -Z variant speaks ZPL II."
+  },
+  {
+   "pattern": "ZDesigner*2844*",
+   "vendor": "Zebra",
+   "language": "epl2",
+   "confidence": 0.85,
+   "note": "LP/TLP 2844 speak EPL2 only."
+  },
+  {
+   "pattern": "ZDesigner*2824 Plus*",
+   "vendor": "Zebra",
+   "language": "zpl",
+   "confidence": 0.8
+  },
+  {
+   "pattern": "ZDesigner*2824*",
+   "vendor": "Zebra",
+   "language": "epl2",
+   "confidence": 0.75
+  },
+  {
+   "pattern": "ZDesigner*",
+   "vendor": "Zebra",
+   "language": "zpl",
+   "confidence": 0.75,
+   "note": "Current Zebra desktop/industrial models speak ZPL; older 2844/2824 models speak EPL2."
+  },
+  {
+   "pattern": "Zebra*",
+   "vendor": "Zebra",
+   "language": "zpl",
+   "confidence": 0.6
+  },
+  {
+   "pattern": "TSC*",
+   "vendor": "TSC",
+   "language": "tspl",
+   "confidence": 0.85
+  },
+  {
+   "pattern": "*XP-58*",
+   "vendor": "Xprinter",
+   "language": "escpos",
+   "confidence": 0.75,
+   "note": "58 mm receipt model."
+  },
+  {
+   "pattern": "*XP-80*",
+   "vendor": "Xprinter",
+   "language": "escpos",
+   "confidence": 0.75,
+   "note": "80 mm receipt model."
+  },
+  {
+   "pattern": "Xprinter*",
+   "vendor": "Xprinter",
+   "language": "tspl",
+   "confidence": 0.5,
+   "note": "Label models usually speak TSPL; receipt models speak ESC/POS. Confirm with the test label."
+  },
+  {
+   "pattern": "Godex*",
+   "vendor": "Godex",
+   "language": "systemDriver",
+   "confidence": 0.7,
+   "note": "Godex EZPL is not implemented; the Windows driver prints the label image."
+  },
+  {
+   "pattern": "Honeywell*",
+   "vendor": "Honeywell",
+   "language": "systemDriver",
+   "confidence": 0.6,
+   "note": "Fingerprint/DPL are not implemented. Models with ZPL emulation enabled can be set to ZPL manually."
+  },
+  {
+   "pattern": "Datamax*",
+   "vendor": "Datamax-O'Neil",
+   "language": "systemDriver",
+   "confidence": 0.65,
+   "note": "DPL is not implemented."
+  },
+  {
+   "pattern": "Intermec*",
+   "vendor": "Intermec",
+   "language": "systemDriver",
+   "confidence": 0.6,
+   "note": "Fingerprint/IPL are not implemented."
+  },
+  {
+   "pattern": "Brother QL*",
+   "vendor": "Brother",
+   "language": "systemDriver",
+   "confidence": 0.9,
+   "note": "Brother QL raster protocol is not implemented; use the Brother driver."
+  },
+  {
+   "pattern": "Brother*",
+   "vendor": "Brother",
+   "language": "systemDriver",
+   "confidence": 0.6
+  },
+  {
+   "pattern": "DYMO*",
+   "vendor": "DYMO",
+   "language": "systemDriver",
+   "confidence": 0.95,
+   "note": "DYMO LabelWriter printers are driven through the DYMO driver."
+  },
+  {
+   "pattern": "EPSON TM*",
+   "vendor": "Epson",
+   "language": "escpos",
+   "confidence": 0.9
+  },
+  {
+   "pattern": "EPSON*",
+   "vendor": "Epson",
+   "language": "systemDriver",
+   "confidence": 0.5,
+   "note": "Not a TM receipt model (may be an inkjet/office printer)."
+  },
+  {
+   "pattern": "BIXOLON SRP*",
+   "vendor": "Bixolon",
+   "language": "escpos",
+   "confidence": 0.85
+  },
+  {
+   "pattern": "BIXOLON SLP*",
+   "vendor": "Bixolon",
+   "language": "systemDriver",
+   "confidence": 0.55,
+   "note": "Bixolon label models use SLCS (or EPL/ZPL emulation on some models)."
+  },
+  {
+   "pattern": "BIXOLON XD*",
+   "vendor": "Bixolon",
+   "language": "systemDriver",
+   "confidence": 0.55,
+   "note": "Bixolon label models use SLCS (or EPL/ZPL emulation on some models)."
+  },
+  {
+   "pattern": "BIXOLON*",
+   "vendor": "Bixolon",
+   "language": "systemDriver",
+   "confidence": 0.4
+  },
+  {
+   "pattern": "Citizen CT-*",
+   "vendor": "Citizen",
+   "language": "escpos",
+   "confidence": 0.85
+  },
+  {
+   "pattern": "Citizen CL-*",
+   "vendor": "Citizen",
+   "language": "zpl",
+   "confidence": 0.5,
+   "note": "Citizen label models emulate ZPL or Datamax depending on a printer setting."
+  },
+  {
+   "pattern": "Citizen*",
+   "vendor": "Citizen",
+   "language": "systemDriver",
+   "confidence": 0.4
+  },
+  {
+   "pattern": "SATO*",
+   "vendor": "Sato",
+   "language": "systemDriver",
+   "confidence": 0.7,
+   "note": "SBPL is not implemented."
+  },
+  {
+   "pattern": "Star TSP*",
+   "vendor": "Star Micronics",
+   "language": "systemDriver",
+   "confidence": 0.6,
+   "note": "Star Line/StarPRNT are not implemented."
+  },
+  {
+   "pattern": "Star *",
+   "vendor": "Star Micronics",
+   "language": "systemDriver",
+   "confidence": 0.5
+  },
+  {
+   "pattern": "cab *",
+   "vendor": "cab",
+   "language": "systemDriver",
+   "confidence": 0.7,
+   "note": "cab JScript is not implemented."
+  },
+  {
+   "pattern": "POS-58*",
+   "vendor": "Generic",
+   "language": "escpos",
+   "confidence": 0.6,
+   "note": "Generic 58 mm receipt driver."
+  },
+  {
+   "pattern": "POS-80*",
+   "vendor": "Generic",
+   "language": "escpos",
+   "confidence": 0.6,
+   "note": "Generic 80 mm receipt driver."
+  },
+  {
+   "pattern": "Microsoft Print to PDF",
+   "vendor": "Microsoft",
+   "language": "systemDriver",
+   "confidence": 0.3,
+   "note": "Not a label printer (writes a PDF file)."
+  }
+ ],
+ "usbVendors": [
+  {
+   "vid": "0a5f",
+   "vendor": "Zebra Technologies",
+   "language": "zpl",
+   "confidence": 0.55,
+   "note": "Zebra USB: ZPL on current models, EPL2 on 2844/2824.",
+   "productRules": [
+    {
+     "pattern": "*2844-Z*",
+     "language": "zpl",
+     "confidence": 0.85
+    },
+    {
+     "pattern": "*2844*",
+     "language": "epl2",
+     "confidence": 0.8
+    },
+    {
+     "pattern": "*2824*",
+     "language": "epl2",
+     "confidence": 0.6
+    }
+   ]
+  },
+  {
+   "vid": "1203",
+   "vendor": "TSC Auto ID Technology",
+   "language": "tspl",
+   "confidence": 0.85
+  },
+  {
+   "vid": "04b8",
+   "vendor": "Seiko Epson",
+   "language": "escpos",
+   "confidence": 0.6,
+   "note": "Epson also makes non-receipt printers.",
+   "productRules": [
+    {
+     "pattern": "*TM-*",
+     "language": "escpos",
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "vid": "04f9",
+   "vendor": "Brother Industries",
+   "language": "systemDriver",
+   "confidence": 0.8,
+   "note": "On Android this needs a Brother print service plugin."
+  },
+  {
+   "vid": "0922",
+   "vendor": "Dymo-CoStar",
+   "language": "systemDriver",
+   "confidence": 0.9
+  },
+  {
+   "vid": "0b0b",
+   "vendor": "Datamax-O'Neil",
+   "language": "systemDriver",
+   "confidence": 0.6
+  },
+  {
+   "vid": "10ac",
+   "vendor": "Honeywell",
+   "language": "systemDriver",
+   "confidence": 0.5
+  },
+  {
+   "vid": "067e",
+   "vendor": "Intermec Technologies",
+   "language": "systemDriver",
+   "confidence": 0.5
+  },
+  {
+   "vid": "0828",
+   "vendor": "Sato",
+   "language": "systemDriver",
+   "confidence": 0.6
+  },
+  {
+   "vid": "1d90",
+   "vendor": "Citizen",
+   "language": "escpos",
+   "confidence": 0.5,
+   "productRules": [
+    {
+     "pattern": "*CL-*",
+     "language": "zpl",
+     "confidence": 0.5
+    }
+   ]
+  },
+  {
+   "vid": "2730",
+   "vendor": "Citizen",
+   "language": "escpos",
+   "confidence": 0.5,
+   "productRules": [
+    {
+     "pattern": "*CL-*",
+     "language": "zpl",
+     "confidence": 0.5
+    }
+   ]
+  },
+  {
+   "vid": "1343",
+   "vendor": "Citizen Systems",
+   "language": "escpos",
+   "confidence": 0.5,
+   "productRules": [
+    {
+     "pattern": "*CL-*",
+     "language": "zpl",
+     "confidence": 0.5
+    }
+   ]
+  },
+  {
+   "vid": "1504",
+   "vendor": "Bixolon",
+   "language": "escpos",
+   "confidence": 0.5,
+   "productRules": [
+    {
+     "pattern": "*SLP*",
+     "language": "systemDriver",
+     "confidence": 0.5
+    },
+    {
+     "pattern": "*SRP*",
+     "language": "escpos",
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "vid": "0519",
+   "vendor": "Star Micronics",
+   "language": "systemDriver",
+   "confidence": 0.5
+  },
+  {
+   "vid": "0985",
+   "vendor": "cab Produkttechnik",
+   "language": "systemDriver",
+   "confidence": 0.6
+  }
+ ],
+ "fallback": {
+  "vendor": "",
+  "language": "systemDriver",
+  "confidence": 0.3,
+  "note": "Unknown printer: print through its system driver."
+ }
+}

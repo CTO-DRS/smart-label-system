@@ -1,5 +1,6 @@
 import 'package:sls_core/sls_core.dart';
 
+import '../encode/label_encoder.dart';
 import '../model/printer_profile.dart';
 import '../raster/memory.dart';
 import '../raster/mono_bitmap.dart';
@@ -31,7 +32,15 @@ class PrintPlanner {
   final PlanMode mode;
   final int memoryBytes;
 
+  /// Resolution, head width and image memory all come from [printer]
+  /// (203/300/600 dpi or any value the profile holds); nothing is fixed here.
   int get dpi => printer.dpi;
+
+  /// What the printer's language can draw natively.
+  LanguageCapabilities get capabilities => capabilitiesOf(printer.language);
+
+  /// [mode], forced to full raster for languages without native commands.
+  PlanMode get effectiveMode => capabilities.rasterOnly ? PlanMode.fullRaster : mode;
 
   /// Label width/length in dots from the media profile, capped at the head.
   int get widthDots {
@@ -45,14 +54,19 @@ class PrintPlanner {
   List<ElementDecision> decide(LabelDocument doc) {
     _checkSize(doc);
     final elements = doc.paintOrder.where((e) => e.visible).toList();
-    if (mode == PlanMode.fullRaster) {
-      return [for (final e in elements) ElementDecision(e.id, ElementPath.raster, 'full_raster')];
+    if (effectiveMode == PlanMode.fullRaster) {
+      final why = mode == PlanMode.fullRaster ? 'full_raster' : 'language_raster_only';
+      return [for (final e in elements) ElementDecision(e.id, ElementPath.raster, why)];
     }
+    final caps = capabilities;
     final dx = profile.offsetXDots, dy = profile.offsetYDots;
     final decisions = <String, ElementDecision>{};
     final natives = <String, PlanItem>{};
     for (final e in elements) {
-      final r = nativeFor(e, dpi, dx, dy);
+      var r = nativeFor(e, dpi, dx, dy);
+      if (r.item != null && !_supported(r.item!, caps)) {
+        r = (item: null, reason: 'not_native_${printer.language.name}');
+      }
       if (r.item != null) natives[e.id] = r.item!;
       decisions[e.id] = ElementDecision(
         e.id,
@@ -101,7 +115,8 @@ class PrintPlanner {
   /// rendering, so a batch can be checked record by record.
   int rasterPayloadBytes(LabelDocument doc, List<ElementDecision> decisions) {
     if (decisions.isEmpty || decisions.every((d) => d.path == ElementPath.native)) return 0;
-    if (mode == PlanMode.fullRaster) return MemoryEstimate.packedBytes(widthDots, heightDots);
+    final full = MemoryEstimate.packedBytes(widthDots, heightDots);
+    if (effectiveMode == PlanMode.fullRaster) return full;
     return _blocks(doc, decisions).fold(0, (a, r) => a + MemoryEstimate.packedBytes(r.w, r.h));
   }
 
@@ -130,7 +145,7 @@ class PrintPlanner {
     final needRaster = decisions.any((d) => d.path == ElementPath.raster);
     if (needRaster) {
       if (raster == null) throw ArgumentError('raster bitmap required');
-      final rects = full && mode == PlanMode.fullRaster
+      final rects = full && effectiveMode == PlanMode.fullRaster
           ? [(x: 0, y: 0, w: raster.width, h: raster.height)]
           : _blocks(doc, decisions);
       for (final r in rects) {
@@ -156,6 +171,13 @@ class PrintPlanner {
     final raster = ids.isEmpty ? null : await rasterizer.rasterize(doc, dpi: dpi, only: ids);
     return assemble(doc, decisions, raster);
   }
+
+  static bool _supported(PlanItem item, LanguageCapabilities c) => switch (item) {
+    NativeText() => c.nativeText,
+    NativeBarcode() => c.nativeBarcode,
+    NativeFill() || NativeBox() => c.nativeShapes,
+    RasterBlock() => true,
+  };
 
   void _checkSize(LabelDocument doc) {
     if (doc.canvas.width > printer.maxWidthHmm) {

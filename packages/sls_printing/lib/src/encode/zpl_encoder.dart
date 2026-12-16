@@ -5,6 +5,26 @@ import 'package:sls_core/sls_core.dart';
 import '../model/printer_profile.dart';
 import '../planner/plan.dart';
 import '../zpl/zpl_builder.dart';
+import 'label_encoder.dart';
+
+/// [LabelEncoder] for ZPL II.
+class ZplEncoder implements LabelEncoder {
+  const ZplEncoder();
+
+  @override
+  PrinterLanguage get language => PrinterLanguage.zpl;
+
+  @override
+  LanguageCapabilities get capabilities => capabilitiesOf(language);
+
+  @override
+  Uint8List encode(
+    List<PrintPlan> plans,
+    PrinterProfile profile, {
+    int copies = 1,
+    List<int>? copiesPerPlan,
+  }) => encodeZpl(plans, profile, copies: copies, copiesPerPlan: copiesPerPlan);
+}
 
 /// Turns plans into ZPL II formats (one `^XA … ^XZ` per plan). Basic: for
 /// future ZPL printers; native text maps the EPL2 font cell height to the

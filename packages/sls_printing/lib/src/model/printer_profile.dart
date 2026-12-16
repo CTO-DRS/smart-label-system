@@ -2,11 +2,17 @@ import 'package:meta/meta.dart';
 
 import '../raster/memory.dart';
 
-/// Printer command language (`raster` = whole label as an EPL2 `GW` image).
-enum PrinterLanguage { epl2, zpl, raster }
+/// Printer command language. `raster` = whole label as one EPL2 `GW` image;
+/// `tspl` = TSC TSPL/TSPL2; `escpos` = Epson ESC/POS raster (`GS v 0`);
+/// `cpcl` = Zebra CPCL (bitmap only); `systemDriver` = no command language:
+/// the rendered label goes through the operating system's printer driver
+/// (Windows GDI, Android print framework). Stored by [Enum.name].
+enum PrinterLanguage { epl2, zpl, raster, tspl, escpos, cpcl, systemDriver }
 
-/// How bytes reach the printer.
-enum TransportKind { winspool, usb, tcp, serial }
+/// How bytes reach the printer. `system` = the OS print system (used with
+/// [PrinterLanguage.systemDriver] on Android; on Windows the driver path uses
+/// the `winspool` printer name).
+enum TransportKind { winspool, usb, tcp, serial, system }
 
 /// Media sensing type.
 enum MediaType { gap, blackMark, continuous }
