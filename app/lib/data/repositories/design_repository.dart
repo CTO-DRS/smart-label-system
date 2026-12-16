@@ -181,12 +181,20 @@ class DesignRepository {
             ..orderBy([(r) => OrderingTerm.desc(r.revisionNo)]))
           .get();
 
-  /// Makes an old revision current again (recorded as a new revision).
-  Future<LabelDocument> restoreRevision(String id, int revisionNo) async {
+  /// Decodes one stored revision without changing anything (reprints).
+  Future<LabelDocument> loadRevision(String id, int revisionNo) async {
     final rev = await (_db.select(
       _db.designRevisions,
     )..where((r) => r.designId.equals(id) & r.revisionNo.equals(revisionNo))).getSingle();
-    final doc = _codec.decode(rev.documentJson);
+    return _codec.decode(rev.documentJson);
+  }
+
+  /// Latest revision number of a design (0 when none).
+  Future<int> currentRevision(String id) => _lastRevisionNo(id);
+
+  /// Makes an old revision current again (recorded as a new revision).
+  Future<LabelDocument> restoreRevision(String id, int revisionNo) async {
+    final doc = await loadRevision(id, revisionNo);
     await save(doc, reason: RevisionReason.restore);
     return doc;
   }

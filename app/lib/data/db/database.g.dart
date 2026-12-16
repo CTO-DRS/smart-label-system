@@ -1894,6 +1894,16 @@ class $PrintersTable extends Printers with TableInfo<$PrintersTable, Printer> {
     defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("is_default" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _imageMemoryBytesMeta = const VerificationMeta('imageMemoryBytes');
+  @override
+  late final GeneratedColumn<int> imageMemoryBytes = GeneratedColumn<int>(
+    'image_memory_bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(262144),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1905,6 +1915,7 @@ class $PrintersTable extends Printers with TableInfo<$PrintersTable, Printer> {
     dpi,
     maxWidthDots,
     isDefault,
+    imageMemoryBytes,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1977,6 +1988,12 @@ class $PrintersTable extends Printers with TableInfo<$PrintersTable, Printer> {
         isDefault.isAcceptableOrUnknown(data['is_default']!, _isDefaultMeta),
       );
     }
+    if (data.containsKey('image_memory_bytes')) {
+      context.handle(
+        _imageMemoryBytesMeta,
+        imageMemoryBytes.isAcceptableOrUnknown(data['image_memory_bytes']!, _imageMemoryBytesMeta),
+      );
+    }
     return context;
   }
 
@@ -2016,6 +2033,10 @@ class $PrintersTable extends Printers with TableInfo<$PrintersTable, Printer> {
         DriftSqlType.bool,
         data['${effectivePrefix}is_default'],
       )!,
+      imageMemoryBytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}image_memory_bytes'],
+      )!,
     );
   }
 
@@ -2039,6 +2060,10 @@ class Printer extends DataClass implements Insertable<Printer> {
   final int dpi;
   final int maxWidthDots;
   final bool isDefault;
+
+  /// Printer image memory the planner checks labels against (schema v2).
+  /// TLP 2844 standard model: 256 KB SRAM.
+  final int imageMemoryBytes;
   const Printer({
     required this.id,
     required this.displayName,
@@ -2049,6 +2074,7 @@ class Printer extends DataClass implements Insertable<Printer> {
     required this.dpi,
     required this.maxWidthDots,
     required this.isDefault,
+    required this.imageMemoryBytes,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2062,6 +2088,7 @@ class Printer extends DataClass implements Insertable<Printer> {
     map['dpi'] = Variable<int>(dpi);
     map['max_width_dots'] = Variable<int>(maxWidthDots);
     map['is_default'] = Variable<bool>(isDefault);
+    map['image_memory_bytes'] = Variable<int>(imageMemoryBytes);
     return map;
   }
 
@@ -2076,6 +2103,7 @@ class Printer extends DataClass implements Insertable<Printer> {
       dpi: Value(dpi),
       maxWidthDots: Value(maxWidthDots),
       isDefault: Value(isDefault),
+      imageMemoryBytes: Value(imageMemoryBytes),
     );
   }
 
@@ -2091,6 +2119,7 @@ class Printer extends DataClass implements Insertable<Printer> {
       dpi: serializer.fromJson<int>(json['dpi']),
       maxWidthDots: serializer.fromJson<int>(json['maxWidthDots']),
       isDefault: serializer.fromJson<bool>(json['isDefault']),
+      imageMemoryBytes: serializer.fromJson<int>(json['imageMemoryBytes']),
     );
   }
   @override
@@ -2106,6 +2135,7 @@ class Printer extends DataClass implements Insertable<Printer> {
       'dpi': serializer.toJson<int>(dpi),
       'maxWidthDots': serializer.toJson<int>(maxWidthDots),
       'isDefault': serializer.toJson<bool>(isDefault),
+      'imageMemoryBytes': serializer.toJson<int>(imageMemoryBytes),
     };
   }
 
@@ -2119,6 +2149,7 @@ class Printer extends DataClass implements Insertable<Printer> {
     int? dpi,
     int? maxWidthDots,
     bool? isDefault,
+    int? imageMemoryBytes,
   }) => Printer(
     id: id ?? this.id,
     displayName: displayName ?? this.displayName,
@@ -2129,6 +2160,7 @@ class Printer extends DataClass implements Insertable<Printer> {
     dpi: dpi ?? this.dpi,
     maxWidthDots: maxWidthDots ?? this.maxWidthDots,
     isDefault: isDefault ?? this.isDefault,
+    imageMemoryBytes: imageMemoryBytes ?? this.imageMemoryBytes,
   );
   Printer copyWithCompanion(PrintersCompanion data) {
     return Printer(
@@ -2143,6 +2175,9 @@ class Printer extends DataClass implements Insertable<Printer> {
       dpi: data.dpi.present ? data.dpi.value : this.dpi,
       maxWidthDots: data.maxWidthDots.present ? data.maxWidthDots.value : this.maxWidthDots,
       isDefault: data.isDefault.present ? data.isDefault.value : this.isDefault,
+      imageMemoryBytes: data.imageMemoryBytes.present
+          ? data.imageMemoryBytes.value
+          : this.imageMemoryBytes,
     );
   }
 
@@ -2157,7 +2192,8 @@ class Printer extends DataClass implements Insertable<Printer> {
           ..write('transportParamsJson: $transportParamsJson, ')
           ..write('dpi: $dpi, ')
           ..write('maxWidthDots: $maxWidthDots, ')
-          ..write('isDefault: $isDefault')
+          ..write('isDefault: $isDefault, ')
+          ..write('imageMemoryBytes: $imageMemoryBytes')
           ..write(')'))
         .toString();
   }
@@ -2173,6 +2209,7 @@ class Printer extends DataClass implements Insertable<Printer> {
     dpi,
     maxWidthDots,
     isDefault,
+    imageMemoryBytes,
   );
   @override
   bool operator ==(Object other) =>
@@ -2186,7 +2223,8 @@ class Printer extends DataClass implements Insertable<Printer> {
           other.transportParamsJson == this.transportParamsJson &&
           other.dpi == this.dpi &&
           other.maxWidthDots == this.maxWidthDots &&
-          other.isDefault == this.isDefault);
+          other.isDefault == this.isDefault &&
+          other.imageMemoryBytes == this.imageMemoryBytes);
 }
 
 class PrintersCompanion extends UpdateCompanion<Printer> {
@@ -2199,6 +2237,7 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
   final Value<int> dpi;
   final Value<int> maxWidthDots;
   final Value<bool> isDefault;
+  final Value<int> imageMemoryBytes;
   final Value<int> rowid;
   const PrintersCompanion({
     this.id = const Value.absent(),
@@ -2210,6 +2249,7 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
     this.dpi = const Value.absent(),
     this.maxWidthDots = const Value.absent(),
     this.isDefault = const Value.absent(),
+    this.imageMemoryBytes = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PrintersCompanion.insert({
@@ -2222,6 +2262,7 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
     required int dpi,
     required int maxWidthDots,
     this.isDefault = const Value.absent(),
+    this.imageMemoryBytes = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        displayName = Value(displayName),
@@ -2240,6 +2281,7 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
     Expression<int>? dpi,
     Expression<int>? maxWidthDots,
     Expression<bool>? isDefault,
+    Expression<int>? imageMemoryBytes,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2252,6 +2294,7 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
       if (dpi != null) 'dpi': dpi,
       if (maxWidthDots != null) 'max_width_dots': maxWidthDots,
       if (isDefault != null) 'is_default': isDefault,
+      if (imageMemoryBytes != null) 'image_memory_bytes': imageMemoryBytes,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2266,6 +2309,7 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
     Value<int>? dpi,
     Value<int>? maxWidthDots,
     Value<bool>? isDefault,
+    Value<int>? imageMemoryBytes,
     Value<int>? rowid,
   }) {
     return PrintersCompanion(
@@ -2278,6 +2322,7 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
       dpi: dpi ?? this.dpi,
       maxWidthDots: maxWidthDots ?? this.maxWidthDots,
       isDefault: isDefault ?? this.isDefault,
+      imageMemoryBytes: imageMemoryBytes ?? this.imageMemoryBytes,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2312,6 +2357,9 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
     if (isDefault.present) {
       map['is_default'] = Variable<bool>(isDefault.value);
     }
+    if (imageMemoryBytes.present) {
+      map['image_memory_bytes'] = Variable<int>(imageMemoryBytes.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2330,6 +2378,7 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
           ..write('dpi: $dpi, ')
           ..write('maxWidthDots: $maxWidthDots, ')
           ..write('isDefault: $isDefault, ')
+          ..write('imageMemoryBytes: $imageMemoryBytes, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2632,7 +2681,7 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
   final String printerId;
   final String name;
 
-  /// `gap` | `blackmark` | `continuous`.
+  /// `gap` | `blackMark` | `continuous` (`MediaType.name`).
   final String media;
   final int widthUm;
   final int heightUm;
@@ -7952,6 +8001,7 @@ typedef $$PrintersTableCreateCompanionBuilder =
       required int dpi,
       required int maxWidthDots,
       Value<bool> isDefault,
+      Value<int> imageMemoryBytes,
       Value<int> rowid,
     });
 typedef $$PrintersTableUpdateCompanionBuilder =
@@ -7965,6 +8015,7 @@ typedef $$PrintersTableUpdateCompanionBuilder =
       Value<int> dpi,
       Value<int> maxWidthDots,
       Value<bool> isDefault,
+      Value<int> imageMemoryBytes,
       Value<int> rowid,
     });
 
@@ -8044,6 +8095,11 @@ class $$PrintersTableFilterComposer extends Composer<_$AppDatabase, $PrintersTab
   ColumnFilters<bool> get isDefault =>
       $composableBuilder(column: $table.isDefault, builder: (column) => ColumnFilters(column));
 
+  ColumnFilters<int> get imageMemoryBytes => $composableBuilder(
+    column: $table.imageMemoryBytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
   Expression<bool> printerProfilesRefs(
     Expression<bool> Function($$PrinterProfilesTableFilterComposer f) f,
   ) {
@@ -8119,6 +8175,11 @@ class $$PrintersTableOrderingComposer extends Composer<_$AppDatabase, $PrintersT
 
   ColumnOrderings<bool> get isDefault =>
       $composableBuilder(column: $table.isDefault, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get imageMemoryBytes => $composableBuilder(
+    column: $table.imageMemoryBytes,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$PrintersTableAnnotationComposer extends Composer<_$AppDatabase, $PrintersTable> {
@@ -8155,6 +8216,9 @@ class $$PrintersTableAnnotationComposer extends Composer<_$AppDatabase, $Printer
 
   GeneratedColumn<bool> get isDefault =>
       $composableBuilder(column: $table.isDefault, builder: (column) => column);
+
+  GeneratedColumn<int> get imageMemoryBytes =>
+      $composableBuilder(column: $table.imageMemoryBytes, builder: (column) => column);
 
   Expression<T> printerProfilesRefs<T extends Object>(
     Expression<T> Function($$PrinterProfilesTableAnnotationComposer a) f,
@@ -8232,6 +8296,7 @@ class $$PrintersTableTableManager
                 Value<int> dpi = const Value.absent(),
                 Value<int> maxWidthDots = const Value.absent(),
                 Value<bool> isDefault = const Value.absent(),
+                Value<int> imageMemoryBytes = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PrintersCompanion(
                 id: id,
@@ -8243,6 +8308,7 @@ class $$PrintersTableTableManager
                 dpi: dpi,
                 maxWidthDots: maxWidthDots,
                 isDefault: isDefault,
+                imageMemoryBytes: imageMemoryBytes,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -8256,6 +8322,7 @@ class $$PrintersTableTableManager
                 required int dpi,
                 required int maxWidthDots,
                 Value<bool> isDefault = const Value.absent(),
+                Value<int> imageMemoryBytes = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PrintersCompanion.insert(
                 id: id,
@@ -8267,6 +8334,7 @@ class $$PrintersTableTableManager
                 dpi: dpi,
                 maxWidthDots: maxWidthDots,
                 isDefault: isDefault,
+                imageMemoryBytes: imageMemoryBytes,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

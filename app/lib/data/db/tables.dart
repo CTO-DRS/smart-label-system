@@ -81,6 +81,10 @@ class Printers extends Table {
   IntColumn get maxWidthDots => integer()();
   BoolColumn get isDefault => boolean().withDefault(const Constant(false))();
 
+  /// Printer image memory the planner checks labels against (schema v2).
+  /// TLP 2844 standard model: 256 KB SRAM.
+  IntColumn get imageMemoryBytes => integer().withDefault(const Constant(262144))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -90,7 +94,7 @@ class PrinterProfiles extends Table {
   TextColumn get printerId => text().references(Printers, #id, onDelete: KeyAction.cascade)();
   TextColumn get name => text()();
 
-  /// `gap` | `blackmark` | `continuous`.
+  /// `gap` | `blackMark` | `continuous` (`MediaType.name`).
   TextColumn get media => text()();
   IntColumn get widthUm => integer()();
   IntColumn get heightUm => integer()();

@@ -37,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -48,8 +48,10 @@ class AppDatabase extends _$AppDatabase {
       await seedTemplateCategories();
     },
     onUpgrade: (m, from, to) async {
-      // Future steps go here, e.g.:
-      // if (from < 2) { await m.addColumn(designs, designs.someColumn); }
+      if (from < 2) {
+        // Phase 2: per-printer image memory for the print planner.
+        await m.addColumn(printers, printers.imageMemoryBytes);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
