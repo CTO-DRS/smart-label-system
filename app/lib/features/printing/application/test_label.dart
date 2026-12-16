@@ -1,7 +1,18 @@
 import 'package:sls_core/sls_core.dart';
 import 'package:sls_printing/sls_printing.dart';
 
-/// Calibration/test label sized to [profile]: a millimetre ruler along the
+String _languageTag(PrinterLanguage l) => switch (l) {
+  PrinterLanguage.epl2 => 'EPL2',
+  PrinterLanguage.zpl => 'ZPL',
+  PrinterLanguage.raster => 'EPL2-GW',
+  PrinterLanguage.tspl => 'TSPL',
+  PrinterLanguage.escpos => 'ESCPOS',
+  PrinterLanguage.cpcl => 'CPCL',
+  PrinterLanguage.systemDriver => 'DRIVER',
+};
+
+/// Calibration/test label (one per language: the header names the language
+/// it was encoded in) sized to [profile]: a millimetre ruler along the
 /// top and left edges (1 mm ticks, longer every 5 and 10 mm), a 1 mm inset
 /// frame and 5 mm corner boxes to measure offsets, an Arabic sample (bitmap
 /// path), a Latin sample (native font), a numeric Code 128 and a QR code.
@@ -33,7 +44,7 @@ LabelDocument buildTestLabel(PrinterProfile profile, PrinterInfo printer) {
   els.add(
     TextElement(
       c(1000, 350, w - 2000, 450, style: const ElementStyle(fontSizePt: 6)),
-      text: '${printer.dpi}dpi ${w ~/ 100}x${h ~/ 100}mm',
+      text: '${_languageTag(printer.language)} ${printer.dpi}dpi ${w ~/ 100}x${h ~/ 100}mm',
     ),
   );
   final col = (w * 0.62).round();

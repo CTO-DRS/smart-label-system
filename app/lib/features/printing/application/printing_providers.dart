@@ -33,5 +33,6 @@ final printServiceProvider = Provider<PrintService>(
     rasterizerFor: (doc) async =>
         FlutterLabelRasterizer(images: await decodeAssets(ref.read(assetRepositoryProvider), doc)),
     transportFor: tf.transportFor,
+    systemPrinterFor: tf.systemPrinterFor,
   ),
 );

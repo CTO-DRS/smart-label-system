@@ -114,6 +114,7 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
         TransportParams.baud: v(TransportParams.baud),
       },
       TransportKind.usb => {TransportParams.usbDevice: v(TransportParams.usbDevice)},
+      TransportKind.system => const {},
     };
   }
 

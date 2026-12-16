@@ -37,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -51,6 +51,13 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         // Phase 2: per-printer image memory for the print planner.
         await m.addColumn(printers, printers.imageMemoryBytes);
+      }
+      if (from < 3) {
+        // 0.4.0: printer-agnostic support — verification lock, detection
+        // note, label stock preset.
+        await m.addColumn(printers, printers.verifiedAt);
+        await m.addColumn(printers, printers.detectedAs);
+        await m.addColumn(printerProfiles, printerProfiles.stockPresetId);
       }
     },
     beforeOpen: (details) async {

@@ -49,6 +49,7 @@ class ConnectionFields extends StatelessWidget {
                   TransportKind.usb => l.transportUsb,
                   TransportKind.tcp => l.transportTcp,
                   TransportKind.serial => l.transportSerial,
+                  TransportKind.system => l.transportSystem,
                 }),
               ),
           ],
@@ -68,6 +69,7 @@ class ConnectionFields extends StatelessWidget {
             field(TransportParams.comPort, l.comPort, validator: req),
             field(TransportParams.baud, l.baudRate, validator: num),
           ],
+          TransportKind.system => <Widget>[],
         },
         if (transport == TransportKind.winspool || transport == TransportKind.usb)
           Align(

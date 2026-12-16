@@ -58,3 +58,36 @@ PrinterSetup tcpPrinter({String id = 'p1', bool isDefault = true}) => PrinterSet
   PrinterProfile(id: 'pr-$id', printerId: id, name: '50x25', widthHmm: 5000, heightHmm: 2500),
   isDefault: isDefault,
 );
+
+/// Records pages the system driver would print.
+class FakeSystemPrinter implements SystemLabelPrinter {
+  final printed = <List<SystemPrintPage>>[];
+
+  @override
+  String get describe => 'fake-system://';
+
+  @override
+  Future<void> printPages(List<SystemPrintPage> pages, {String jobName = 'Smart Label'}) async =>
+      printed.add(pages);
+}
+
+/// [tcpPrinter] with another language (and the matching transport).
+PrinterSetup printerIn(PrinterLanguage language, {String id = 'p1', bool verified = false}) {
+  final base = tcpPrinter(id: id);
+  final system = language == PrinterLanguage.systemDriver;
+  return PrinterSetup(
+    PrinterInfo(
+      id: id,
+      displayName: language.name,
+      model: language.name,
+      language: language,
+      transport: system ? TransportKind.system : TransportKind.tcp,
+      transportParams: system ? const {} : base.info.transportParams,
+      dpi: 203,
+      maxWidthDots: 832,
+    ),
+    base.profile,
+    isDefault: true,
+    verifiedAt: verified ? DateTime(2026, 12, 16) : null,
+  );
+}

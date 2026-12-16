@@ -10,6 +10,8 @@ import '../../../data/repositories/audit_repository.dart';
 import '../../../data/repositories/design_repository.dart';
 import '../../../data/repositories/print_job_repository.dart';
 import '../../../data/repositories/printer_repository.dart';
+import 'label_output.dart';
+import 'test_label.dart';
 
 /// Everything the print preview shows, plus the exact bytes that would be
 /// sent.
@@ -47,7 +49,8 @@ class PreparedJob {
 
 /// Turns a design into printer bytes and sends them. Steps: merge (no data
 /// source yet: empty record) → plan (native vs bitmap) → rasterize → encode
-/// (EPL2/ZPL) → transport → log.
+/// (the printer's [LabelEncoder]) → transport, or the OS driver for the
+/// system-driver language → log.
 class PrintService {
   PrintService({
     required this.designs,
@@ -56,7 +59,11 @@ class PrintService {
     required this.audit,
     required this.rasterizerFor,
     required this.transportFor,
-  });
+    SystemPrinterFactory? systemPrinterFor,
+  }) : systemPrinterFor = systemPrinterFor ?? _noSystemPrinter;
+
+  static SystemLabelPrinter _noSystemPrinter(PrinterInfo p) =>
+      throw TransportException('no system printer for ${p.displayName}');
 
   final DesignRepository designs;
   final PrintJobRepository jobs;
@@ -64,6 +71,7 @@ class PrintService {
   final AuditRepository audit;
   final Future<LabelRasterizer> Function(LabelDocument doc) rasterizerFor;
   final PrinterTransport Function(PrinterInfo p) transportFor;
+  final SystemPrinterFactory systemPrinterFor;
 
   Future<PreparedJob> prepare(
     LabelDocument doc,
@@ -79,14 +87,13 @@ class PrintService {
     final planner = PrintPlanner(
       printer: setup.info,
       profile: profile,
-      mode: setup.info.language == PrinterLanguage.raster ? PlanMode.fullRaster : mode,
+      mode: mode, // the planner forces full raster for raster-only languages
     );
     final plan = await planner.plan(merged, rasterizer);
     final full = await rasterizer.rasterize(merged, dpi: setup.info.dpi);
-    final bytes = switch (setup.info.language) {
-      PrinterLanguage.zpl => encodeZpl([plan], profile, copies: copies),
-      PrinterLanguage.epl2 || PrinterLanguage.raster => encodeEpl2([plan], profile, copies: copies),
-    };
+    final bytes = encodeForPrinter(PrinterSetup(setup.info, profile, isDefault: setup.isDefault), [
+      plan,
+    ], copies: copies);
     return PreparedJob(
       setup: PrinterSetup(setup.info, profile, isDefault: setup.isDefault),
       source: doc,
@@ -120,7 +127,14 @@ class PrintService {
       copies: job.copies,
     );
     try {
-      await sendAll(transportFor(job.setup.info), job.bytes);
+      await deliverJob(
+        setup: job.setup,
+        plans: [job.plan],
+        bytes: job.bytes,
+        copies: [job.copies],
+        transportFor: transportFor,
+        systemPrinterFor: systemPrinterFor,
+      );
       await jobs.finish(
         id,
         status: PrintStatus.done,
@@ -146,6 +160,29 @@ class PrintService {
       profileOverride: j.profile,
       revisionNo: j.revisionNo,
     );
+  }
+
+  /// Prints the calibration/test label for [setup] in its own language (or
+  /// through the system driver) without logging a print job.
+  Future<void> sendTestLabel(PrinterSetup setup) async {
+    final job = await prepare(buildTestLabel(setup.profile, setup.info), setup);
+    try {
+      await deliverJob(
+        setup: setup,
+        plans: [job.plan],
+        bytes: job.bytes,
+        copies: const [1],
+        transportFor: transportFor,
+        systemPrinterFor: systemPrinterFor,
+      );
+      await audit.append('printer.test_label', 'printer', setup.info.id, {
+        'language': setup.info.language.name,
+        'bytes': job.bytes.length,
+      });
+    } on Object catch (e) {
+      await audit.append('printer.test_label.failed', 'printer', setup.info.id, {'error': '$e'});
+      rethrow;
+    }
   }
 
   /// Sends raw setup/utility bytes (test label, `xa`, `U`) without a design.

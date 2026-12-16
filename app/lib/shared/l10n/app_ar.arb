@@ -496,5 +496,48 @@
   "imageUnsupported": "صيغة غير مدعومة: اختر صورة PNG أو JPG",
   "imageTooLarge": "الصورة أكبر من 20 ميغابايت",
   "editText": "تحرير النص",
-  "dragToReorder": "اسحب لإعادة الترتيب"
+  "dragToReorder": "اسحب لإعادة الترتيب",
+  "transportSystem": "نظام الطباعة في الجهاز",
+  "langTspl": "TSPL / TSPL2 (TSC)",
+  "langEscpos": "ESC/POS (نقطية)",
+  "langCpcl": "CPCL (نقطية)",
+  "langSystemDriver": "تعريف النظام (لأي طابعة)",
+  "systemDriverNote": "يرسل صورة الملصق عبر تعريف الطابعة المثبّت في النظام. أبطأ قليلاً لكنه يعمل مع أي طابعة لها تعريف.",
+  "scanTitle": "البحث عن الطابعات",
+  "scanHint": "نفحص طابعات ويندوز المثبتة وأجهزة USB ونقترح لغة الأوامر لكل طابعة. يمكنك تغيير الاقتراح دائماً.",
+  "rescan": "إعادة الفحص",
+  "scanNoneFound": "لم نجد طابعات. أضف طابعة شبكة بعنوان IP، أو أعد الفحص بعد توصيل الطابعة.",
+  "sourceWindows": "طابعة ويندوز",
+  "sourceUsb": "USB",
+  "sourceNetwork": "شبكة",
+  "suggestedLanguage": "مقترح: {lang}",
+  "@suggestedLanguage": {
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      }
+    }
+  },
+  "confidenceHigh": "ثقة عالية",
+  "confidenceMedium": "ثقة متوسطة",
+  "confidenceLow": "ثقة منخفضة",
+  "manualIpTitle": "طابعة شبكة (IP)",
+  "manualIpHint": "مثال: 192.168.1.50",
+  "continueAction": "متابعة",
+  "configureTitle": "اضبط الطابعة",
+  "modelPreset": "طراز جاهز",
+  "stockPreset": "مقاس الملصق",
+  "customValue": "مخصص",
+  "saveStock": "حفظ المقاس في مكتبتي",
+  "deleteStock": "حذف المقاس",
+  "stockSaved": "حُفظ المقاس",
+  "testAndConfirm": "اختبار وتأكيد",
+  "saveWithoutTest": "حفظ بدون اختبار",
+  "didItPrint": "هل طُبع ملصق الاختبار بشكل صحيح؟",
+  "didItPrintHint": "تحقّق: الإطار كامل داخل الملصق، مسطرة المليمتر صحيحة، النص العربي واضح، والباركود والـQR مقروءان.",
+  "printedYes": "نعم، اعتمد الإعداد",
+  "printedNo": "لا",
+  "notPrintedTips": "جرّب لغة أخرى، أو «تعريف النظام» الذي يعمل مع أي طابعة لها تعريف، أو غيّر الدقة أو المقاس ثم اختبر مجدداً.",
+  "printerVerified": "مُعتمدة",
+  "testLabelSent": "أُرسل ملصق الاختبار"
 }

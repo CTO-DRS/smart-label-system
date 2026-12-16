@@ -4,6 +4,8 @@ import 'package:sls_printing/sls_printing.dart';
 import 'package:sls_transport_android/sls_transport_android.dart';
 import 'package:sls_transport_windows/sls_transport_windows.dart';
 
+import 'system_print_pdf.dart';
+
 /// Keys used in `PrinterInfo.transportParams`.
 abstract final class TransportParams {
   static const printerName = 'printerName'; // winspool
@@ -17,7 +19,7 @@ abstract final class TransportParams {
 /// Which transports exist on this OS.
 List<TransportKind> availableTransports() => [
   if (Platform.isWindows) ...[TransportKind.winspool, TransportKind.serial],
-  if (Platform.isAndroid) TransportKind.usb,
+  if (Platform.isAndroid) ...[TransportKind.usb, TransportKind.system],
   TransportKind.tcp,
 ];
 
@@ -58,7 +60,23 @@ PrinterTransport transportFor(PrinterInfo p) {
         throw TransportException('USB host printing is implemented for Android only');
       }
       return AndroidUsbTransport(need(TransportParams.usbDevice));
+    case TransportKind.system:
+      throw TransportException('${p.displayName} prints through the system driver, not raw bytes');
   }
+}
+
+/// The OS print path for a system-driver printer: GDI through the named
+/// Windows printer, or the Android print framework.
+SystemLabelPrinter systemPrinterFor(PrinterInfo p) {
+  if (Platform.isWindows) {
+    final name = p.transportParams[TransportParams.printerName];
+    if (name == null || name.trim().isEmpty) {
+      throw TransportException('missing "${TransportParams.printerName}" for ${p.displayName}');
+    }
+    return GdiLabelPrinter(name);
+  }
+  if (Platform.isAndroid) return const AndroidSystemPrinter();
+  throw TransportException('System driver printing is available on Windows and Android');
 }
 
 /// Printers the OS can list for [kind] as (value to store, label):

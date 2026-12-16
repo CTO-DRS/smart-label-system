@@ -9,6 +9,7 @@ import '../../../data/repositories/design_repository.dart';
 import '../../../data/repositories/print_job_repository.dart';
 import '../../../data/repositories/printer_repository.dart';
 import '../../printing/application/flutter_rasterizer.dart';
+import '../../printing/application/label_output.dart';
 import '../../printing/application/printing_providers.dart';
 import '../../printing/application/transport_factory.dart' as tf;
 
@@ -25,12 +26,17 @@ class BatchPrintService {
     required this.jobs,
     required this.rasterizerFor,
     required this.transportFor,
-  });
+    SystemPrinterFactory? systemPrinterFor,
+  }) : systemPrinterFor = systemPrinterFor ?? _noSystemPrinter;
+
+  static SystemLabelPrinter _noSystemPrinter(PrinterInfo p) =>
+      throw TransportException('no system printer for ${p.displayName}');
 
   final DesignRepository designs;
   final PrintJobRepository jobs;
   final Future<LabelRasterizer> Function(LabelDocument doc) rasterizerFor;
   final PrinterTransport Function(PrinterInfo p) transportFor;
+  final SystemPrinterFactory systemPrinterFor;
 
   Future<int> run({
     required LabelDocument template,
@@ -47,10 +53,10 @@ class BatchPrintService {
     final planner = PrintPlanner(
       printer: setup.info,
       profile: setup.profile,
-      mode: setup.info.language == PrinterLanguage.raster ? PlanMode.fullRaster : mode,
+      mode: mode, // the planner forces full raster for raster-only languages
     );
     final chunks = plan.jobs(maxLabels: labelsPerJob);
-    final transport = transportFor(setup.info);
+    PrinterTransport? transport;
     var sent = 0;
     for (var i = 0; i < chunks.length; i++) {
       final chunk = chunks[i];
@@ -59,10 +65,7 @@ class BatchPrintService {
         plans.add(await planner.plan(l.document, await rasterizerFor(l.document)));
       }
       final copies = [for (final l in chunk) l.printerCopies];
-      final bytes = switch (setup.info.language) {
-        PrinterLanguage.zpl => encodeZpl(plans, setup.profile, copiesPerPlan: copies),
-        _ => encodeEpl2(plans, setup.profile, copiesPerPlan: copies),
-      };
+      final bytes = encodeForPrinter(setup, plans, copiesPerPlan: copies);
       final id = const Uuid().v4();
       final records = {for (final l in chunk) l.recordIndex};
       await jobs.start(
@@ -80,7 +83,14 @@ class BatchPrintService {
       }
       final path = _path(plans);
       try {
-        await sendAll(transport, bytes);
+        await deliverJob(
+          setup: setup,
+          plans: plans,
+          bytes: bytes,
+          copies: copies,
+          transportFor: (p) => transport ??= transportFor(p),
+          systemPrinterFor: systemPrinterFor,
+        );
         await jobs.finish(
           id,
           status: PrintStatus.done,
@@ -111,5 +121,6 @@ final batchPrintServiceProvider = Provider<BatchPrintService>(
     rasterizerFor: (doc) async =>
         FlutterLabelRasterizer(images: await decodeAssets(ref.read(assetRepositoryProvider), doc)),
     transportFor: tf.transportFor,
+    systemPrinterFor: tf.systemPrinterFor,
   ),
 );

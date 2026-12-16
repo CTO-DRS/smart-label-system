@@ -925,4 +925,119 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Drag to reorder';
+
+  @override
+  String get transportSystem => 'System print';
+
+  @override
+  String get langTspl => 'TSPL / TSPL2 (TSC)';
+
+  @override
+  String get langEscpos => 'ESC/POS (raster)';
+
+  @override
+  String get langCpcl => 'CPCL (raster)';
+
+  @override
+  String get langSystemDriver => 'System driver (any printer)';
+
+  @override
+  String get systemDriverNote =>
+      'Sends the label image through the printer\'s installed system driver. A little slower, but works with any printer that has a driver.';
+
+  @override
+  String get scanTitle => 'Find printers';
+
+  @override
+  String get scanHint =>
+      'We scan installed Windows printers and USB devices and suggest a command language for each. You can always change it.';
+
+  @override
+  String get rescan => 'Scan again';
+
+  @override
+  String get scanNoneFound =>
+      'No printers found. Add a network printer by IP, or scan again after connecting one.';
+
+  @override
+  String get sourceWindows => 'Windows printer';
+
+  @override
+  String get sourceUsb => 'USB';
+
+  @override
+  String get sourceNetwork => 'Network';
+
+  @override
+  String suggestedLanguage(String lang) {
+    return 'Suggested: $lang';
+  }
+
+  @override
+  String get confidenceHigh => 'High confidence';
+
+  @override
+  String get confidenceMedium => 'Medium confidence';
+
+  @override
+  String get confidenceLow => 'Low confidence';
+
+  @override
+  String get manualIpTitle => 'Network printer (IP)';
+
+  @override
+  String get manualIpHint => 'e.g. 192.168.1.50';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get configureTitle => 'Set up the printer';
+
+  @override
+  String get modelPreset => 'Model preset';
+
+  @override
+  String get stockPreset => 'Label stock';
+
+  @override
+  String get customValue => 'Custom';
+
+  @override
+  String get saveStock => 'Save size to my stocks';
+
+  @override
+  String get deleteStock => 'Delete stock';
+
+  @override
+  String get stockSaved => 'Stock saved';
+
+  @override
+  String get testAndConfirm => 'Test & confirm';
+
+  @override
+  String get saveWithoutTest => 'Save without testing';
+
+  @override
+  String get didItPrint => 'Did the test label print correctly?';
+
+  @override
+  String get didItPrintHint =>
+      'Check: the frame is fully on the label, the mm ruler is right, the Arabic text is clear, and the barcode and QR scan.';
+
+  @override
+  String get printedYes => 'Yes, lock this setup';
+
+  @override
+  String get printedNo => 'No';
+
+  @override
+  String get notPrintedTips =>
+      'Try another language, or the system driver (works with any printer that has a driver), or change the DPI or size, then test again.';
+
+  @override
+  String get printerVerified => 'Verified';
+
+  @override
+  String get testLabelSent => 'Test label sent';
 }

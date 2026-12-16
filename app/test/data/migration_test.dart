@@ -8,17 +8,45 @@ void main() {
   late SchemaVerifier verifier;
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('v1 -> v2 adds printers.image_memory_bytes (default 256 KB) and keeps rows', () async {
+  test('v1 -> v3 adds printers.image_memory_bytes (default 256 KB) and keeps rows', () async {
     final schema = await verifier.schemaAt(1);
     schema.rawDatabase.execute(
       "INSERT INTO printers (id, display_name, model, language, transport, transport_params_json, "
       "dpi, max_width_dots, is_default) VALUES ('p1','TLP','TLP 2844','epl2','usb','{}',203,832,0)",
     );
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 2);
+    await verifier.migrateAndValidate(db, 3);
     final p = await db.select(db.printers).getSingle();
     expect(p.imageMemoryBytes, 262144);
+    expect(p.verifiedAt, isNull);
     expect(p.displayName, 'TLP');
     await db.close();
   });
+
+  test(
+    'v2 -> v3 adds verification, detection and stock preset columns (null) and keeps rows',
+    () async {
+      final schema = await verifier.schemaAt(2);
+      schema.rawDatabase.execute(
+        "INSERT INTO printers (id, display_name, model, language, transport, transport_params_json, "
+        "dpi, max_width_dots, is_default, image_memory_bytes) "
+        "VALUES ('p1','TLP','TLP 2844','epl2','usb','{}',203,832,1,131072)",
+      );
+      schema.rawDatabase.execute(
+        "INSERT INTO printer_profiles (id, printer_id, name, media, width_um, height_um, gap_um, "
+        "speed, density, direction, offset_x_dots, offset_y_dots) "
+        "VALUES ('pp1','p1','50x25','gap',50000,25000,3000,3,8,'topFirst',0,0)",
+      );
+      final db = AppDatabase(schema.newConnection());
+      await verifier.migrateAndValidate(db, 3);
+      final p = await db.select(db.printers).getSingle();
+      expect(
+        (p.verifiedAt, p.detectedAs, p.imageMemoryBytes, p.isDefault),
+        (null, null, 131072, true),
+      );
+      final pp = await db.select(db.printerProfiles).getSingle();
+      expect((pp.stockPresetId, pp.widthUm), (null, 50000));
+      await db.close();
+    },
+  );
 }

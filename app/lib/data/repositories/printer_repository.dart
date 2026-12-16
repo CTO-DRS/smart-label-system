@@ -10,10 +10,39 @@ import 'audit_repository.dart';
 /// A configured printer with its media profile (one profile per printer in
 /// Phase 2; the table allows more later).
 class PrinterSetup {
-  const PrinterSetup(this.info, this.profile, {this.isDefault = false});
+  const PrinterSetup(
+    this.info,
+    this.profile, {
+    this.isDefault = false,
+    this.verifiedAt,
+    this.detectedAs,
+    this.stockPresetId,
+  });
   final PrinterInfo info;
   final PrinterProfile profile;
   final bool isDefault;
+
+  /// Set when the user confirmed that the test label printed correctly with
+  /// this language/DPI/size ("locked"); null = unverified.
+  final DateTime? verifiedAt;
+
+  /// How the language was suggested (`source:pattern@confidence`).
+  final String? detectedAs;
+
+  /// Label stock preset the profile started from.
+  final String? stockPresetId;
+
+  bool get isVerified => verifiedAt != null;
+
+  PrinterSetup copyWith({PrinterProfile? profile, bool? isDefault, DateTime? verifiedAt}) =>
+      PrinterSetup(
+        info,
+        profile ?? this.profile,
+        isDefault: isDefault ?? this.isDefault,
+        verifiedAt: verifiedAt ?? this.verifiedAt,
+        detectedAs: detectedAs,
+        stockPresetId: stockPresetId,
+      );
 }
 
 /// Stores printers and their profiles. Units: the DB keeps µm for sizes,
@@ -73,6 +102,8 @@ class PrinterRepository {
             maxWidthDots: i.maxWidthDots,
             isDefault: Value(s.isDefault),
             imageMemoryBytes: Value(i.imageMemoryBytes),
+            verifiedAt: Value(s.verifiedAt),
+            detectedAs: Value(s.detectedAs),
           ),
         );
     await (_db.delete(_db.printerProfiles)..where((t) => t.printerId.equals(i.id))).go();
@@ -92,17 +123,27 @@ class PrinterRepository {
             direction: p.direction.name,
             offsetXDots: Value(p.offsetXDots),
             offsetYDots: Value(p.offsetYDots),
+            stockPresetId: Value(s.stockPresetId),
           ),
         );
     await _audit.append('printer.save', 'printer', i.id, {
       'transport': i.transport.name,
       'language': i.language.name,
+      'verified': s.isVerified,
     });
   });
 
   Future<void> delete(String printerId) => _db.transaction(() async {
     await (_db.delete(_db.printers)..where((t) => t.id.equals(printerId))).go();
     await _audit.append('printer.delete', 'printer', printerId);
+  });
+
+  /// Locks ([at] set) or unlocks (null) the printer's verified profile.
+  Future<void> markVerified(String printerId, DateTime? at) => _db.transaction(() async {
+    await (_db.update(
+      _db.printers,
+    )..where((t) => t.id.equals(printerId))).write(PrintersCompanion(verifiedAt: Value(at)));
+    await _audit.append(at == null ? 'printer.unverify' : 'printer.verify', 'printer', printerId);
   });
 
   Future<void> markCalibrated(String profileId, DateTime at) => (_db.update(
@@ -138,6 +179,13 @@ class PrinterRepository {
       offsetXDots: p.offsetXDots,
       offsetYDots: p.offsetYDots,
     );
-    return PrinterSetup(info, profile, isDefault: r.isDefault);
+    return PrinterSetup(
+      info,
+      profile,
+      isDefault: r.isDefault,
+      verifiedAt: r.verifiedAt,
+      detectedAs: r.detectedAs,
+      stockPresetId: p.stockPresetId,
+    );
   }
 }

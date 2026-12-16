@@ -925,4 +925,119 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dragToReorder => 'اسحب لإعادة الترتيب';
+
+  @override
+  String get transportSystem => 'نظام الطباعة في الجهاز';
+
+  @override
+  String get langTspl => 'TSPL / TSPL2 (TSC)';
+
+  @override
+  String get langEscpos => 'ESC/POS (نقطية)';
+
+  @override
+  String get langCpcl => 'CPCL (نقطية)';
+
+  @override
+  String get langSystemDriver => 'تعريف النظام (لأي طابعة)';
+
+  @override
+  String get systemDriverNote =>
+      'يرسل صورة الملصق عبر تعريف الطابعة المثبّت في النظام. أبطأ قليلاً لكنه يعمل مع أي طابعة لها تعريف.';
+
+  @override
+  String get scanTitle => 'البحث عن الطابعات';
+
+  @override
+  String get scanHint =>
+      'نفحص طابعات ويندوز المثبتة وأجهزة USB ونقترح لغة الأوامر لكل طابعة. يمكنك تغيير الاقتراح دائماً.';
+
+  @override
+  String get rescan => 'إعادة الفحص';
+
+  @override
+  String get scanNoneFound =>
+      'لم نجد طابعات. أضف طابعة شبكة بعنوان IP، أو أعد الفحص بعد توصيل الطابعة.';
+
+  @override
+  String get sourceWindows => 'طابعة ويندوز';
+
+  @override
+  String get sourceUsb => 'USB';
+
+  @override
+  String get sourceNetwork => 'شبكة';
+
+  @override
+  String suggestedLanguage(String lang) {
+    return 'مقترح: $lang';
+  }
+
+  @override
+  String get confidenceHigh => 'ثقة عالية';
+
+  @override
+  String get confidenceMedium => 'ثقة متوسطة';
+
+  @override
+  String get confidenceLow => 'ثقة منخفضة';
+
+  @override
+  String get manualIpTitle => 'طابعة شبكة (IP)';
+
+  @override
+  String get manualIpHint => 'مثال: 192.168.1.50';
+
+  @override
+  String get continueAction => 'متابعة';
+
+  @override
+  String get configureTitle => 'اضبط الطابعة';
+
+  @override
+  String get modelPreset => 'طراز جاهز';
+
+  @override
+  String get stockPreset => 'مقاس الملصق';
+
+  @override
+  String get customValue => 'مخصص';
+
+  @override
+  String get saveStock => 'حفظ المقاس في مكتبتي';
+
+  @override
+  String get deleteStock => 'حذف المقاس';
+
+  @override
+  String get stockSaved => 'حُفظ المقاس';
+
+  @override
+  String get testAndConfirm => 'اختبار وتأكيد';
+
+  @override
+  String get saveWithoutTest => 'حفظ بدون اختبار';
+
+  @override
+  String get didItPrint => 'هل طُبع ملصق الاختبار بشكل صحيح؟';
+
+  @override
+  String get didItPrintHint =>
+      'تحقّق: الإطار كامل داخل الملصق، مسطرة المليمتر صحيحة، النص العربي واضح، والباركود والـQR مقروءان.';
+
+  @override
+  String get printedYes => 'نعم، اعتمد الإعداد';
+
+  @override
+  String get printedNo => 'لا';
+
+  @override
+  String get notPrintedTips =>
+      'جرّب لغة أخرى، أو «تعريف النظام» الذي يعمل مع أي طابعة لها تعريف، أو غيّر الدقة أو المقاس ثم اختبر مجدداً.';
+
+  @override
+  String get printerVerified => 'مُعتمدة';
+
+  @override
+  String get testLabelSent => 'أُرسل ملصق الاختبار';
 }

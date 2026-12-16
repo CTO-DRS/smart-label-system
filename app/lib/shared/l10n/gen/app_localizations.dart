@@ -1808,6 +1808,222 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اسحب لإعادة الترتيب'**
   String get dragToReorder;
+
+  /// No description provided for @transportSystem.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظام الطباعة في الجهاز'**
+  String get transportSystem;
+
+  /// No description provided for @langTspl.
+  ///
+  /// In ar, this message translates to:
+  /// **'TSPL / TSPL2 (TSC)'**
+  String get langTspl;
+
+  /// No description provided for @langEscpos.
+  ///
+  /// In ar, this message translates to:
+  /// **'ESC/POS (نقطية)'**
+  String get langEscpos;
+
+  /// No description provided for @langCpcl.
+  ///
+  /// In ar, this message translates to:
+  /// **'CPCL (نقطية)'**
+  String get langCpcl;
+
+  /// No description provided for @langSystemDriver.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعريف النظام (لأي طابعة)'**
+  String get langSystemDriver;
+
+  /// No description provided for @systemDriverNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرسل صورة الملصق عبر تعريف الطابعة المثبّت في النظام. أبطأ قليلاً لكنه يعمل مع أي طابعة لها تعريف.'**
+  String get systemDriverNote;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث عن الطابعات'**
+  String get scanTitle;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفحص طابعات ويندوز المثبتة وأجهزة USB ونقترح لغة الأوامر لكل طابعة. يمكنك تغيير الاقتراح دائماً.'**
+  String get scanHint;
+
+  /// No description provided for @rescan.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الفحص'**
+  String get rescan;
+
+  /// No description provided for @scanNoneFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نجد طابعات. أضف طابعة شبكة بعنوان IP، أو أعد الفحص بعد توصيل الطابعة.'**
+  String get scanNoneFound;
+
+  /// No description provided for @sourceWindows.
+  ///
+  /// In ar, this message translates to:
+  /// **'طابعة ويندوز'**
+  String get sourceWindows;
+
+  /// No description provided for @sourceUsb.
+  ///
+  /// In ar, this message translates to:
+  /// **'USB'**
+  String get sourceUsb;
+
+  /// No description provided for @sourceNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'شبكة'**
+  String get sourceNetwork;
+
+  /// No description provided for @suggestedLanguage.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقترح: {lang}'**
+  String suggestedLanguage(String lang);
+
+  /// No description provided for @confidenceHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثقة عالية'**
+  String get confidenceHigh;
+
+  /// No description provided for @confidenceMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثقة متوسطة'**
+  String get confidenceMedium;
+
+  /// No description provided for @confidenceLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثقة منخفضة'**
+  String get confidenceLow;
+
+  /// No description provided for @manualIpTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طابعة شبكة (IP)'**
+  String get manualIpTitle;
+
+  /// No description provided for @manualIpHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: 192.168.1.50'**
+  String get manualIpHint;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get continueAction;
+
+  /// No description provided for @configureTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضبط الطابعة'**
+  String get configureTitle;
+
+  /// No description provided for @modelPreset.
+  ///
+  /// In ar, this message translates to:
+  /// **'طراز جاهز'**
+  String get modelPreset;
+
+  /// No description provided for @stockPreset.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقاس الملصق'**
+  String get stockPreset;
+
+  /// No description provided for @customValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخصص'**
+  String get customValue;
+
+  /// No description provided for @saveStock.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ المقاس في مكتبتي'**
+  String get saveStock;
+
+  /// No description provided for @deleteStock.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المقاس'**
+  String get deleteStock;
+
+  /// No description provided for @stockSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ المقاس'**
+  String get stockSaved;
+
+  /// No description provided for @testAndConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختبار وتأكيد'**
+  String get testAndConfirm;
+
+  /// No description provided for @saveWithoutTest.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ بدون اختبار'**
+  String get saveWithoutTest;
+
+  /// No description provided for @didItPrint.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل طُبع ملصق الاختبار بشكل صحيح؟'**
+  String get didItPrint;
+
+  /// No description provided for @didItPrintHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقّق: الإطار كامل داخل الملصق، مسطرة المليمتر صحيحة، النص العربي واضح، والباركود والـQR مقروءان.'**
+  String get didItPrintHint;
+
+  /// No description provided for @printedYes.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم، اعتمد الإعداد'**
+  String get printedYes;
+
+  /// No description provided for @printedNo.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا'**
+  String get printedNo;
+
+  /// No description provided for @notPrintedTips.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب لغة أخرى، أو «تعريف النظام» الذي يعمل مع أي طابعة لها تعريف، أو غيّر الدقة أو المقاس ثم اختبر مجدداً.'**
+  String get notPrintedTips;
+
+  /// No description provided for @printerVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'مُعتمدة'**
+  String get printerVerified;
+
+  /// No description provided for @testLabelSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسل ملصق الاختبار'**
+  String get testLabelSent;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

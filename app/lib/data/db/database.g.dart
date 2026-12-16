@@ -1904,6 +1904,24 @@ class $PrintersTable extends Printers with TableInfo<$PrintersTable, Printer> {
     requiredDuringInsert: false,
     defaultValue: const Constant(262144),
   );
+  static const VerificationMeta _verifiedAtMeta = const VerificationMeta('verifiedAt');
+  @override
+  late final GeneratedColumn<DateTime> verifiedAt = GeneratedColumn<DateTime>(
+    'verified_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _detectedAsMeta = const VerificationMeta('detectedAs');
+  @override
+  late final GeneratedColumn<String> detectedAs = GeneratedColumn<String>(
+    'detected_as',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1916,6 +1934,8 @@ class $PrintersTable extends Printers with TableInfo<$PrintersTable, Printer> {
     maxWidthDots,
     isDefault,
     imageMemoryBytes,
+    verifiedAt,
+    detectedAs,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1994,6 +2014,18 @@ class $PrintersTable extends Printers with TableInfo<$PrintersTable, Printer> {
         imageMemoryBytes.isAcceptableOrUnknown(data['image_memory_bytes']!, _imageMemoryBytesMeta),
       );
     }
+    if (data.containsKey('verified_at')) {
+      context.handle(
+        _verifiedAtMeta,
+        verifiedAt.isAcceptableOrUnknown(data['verified_at']!, _verifiedAtMeta),
+      );
+    }
+    if (data.containsKey('detected_as')) {
+      context.handle(
+        _detectedAsMeta,
+        detectedAs.isAcceptableOrUnknown(data['detected_as']!, _detectedAsMeta),
+      );
+    }
     return context;
   }
 
@@ -2037,6 +2069,14 @@ class $PrintersTable extends Printers with TableInfo<$PrintersTable, Printer> {
         DriftSqlType.int,
         data['${effectivePrefix}image_memory_bytes'],
       )!,
+      verifiedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}verified_at'],
+      ),
+      detectedAs: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}detected_as'],
+      ),
     );
   }
 
@@ -2051,10 +2091,11 @@ class Printer extends DataClass implements Insertable<Printer> {
   final String displayName;
   final String model;
 
-  /// `epl2` | `zpl` | `raster`.
+  /// `PrinterLanguage.name`: `epl2` | `zpl` | `raster` | `tspl` | `escpos` |
+  /// `cpcl` | `systemDriver`.
   final String language;
 
-  /// `winspool` | `usb` | `tcp` | `serial`.
+  /// `winspool` | `usb` | `tcp` | `serial` | `system`.
   final String transport;
   final String transportParamsJson;
   final int dpi;
@@ -2064,6 +2105,13 @@ class Printer extends DataClass implements Insertable<Printer> {
   /// Printer image memory the planner checks labels against (schema v2).
   /// TLP 2844 standard model: 256 KB SRAM.
   final int imageMemoryBytes;
+
+  /// When the user confirmed a test label printed correctly; null =
+  /// unverified (schema v3). Changing the language/DPI clears it.
+  final DateTime? verifiedAt;
+
+  /// How the language was suggested, e.g. `driver:TSC*@0.85` (schema v3).
+  final String? detectedAs;
   const Printer({
     required this.id,
     required this.displayName,
@@ -2075,6 +2123,8 @@ class Printer extends DataClass implements Insertable<Printer> {
     required this.maxWidthDots,
     required this.isDefault,
     required this.imageMemoryBytes,
+    this.verifiedAt,
+    this.detectedAs,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2089,6 +2139,12 @@ class Printer extends DataClass implements Insertable<Printer> {
     map['max_width_dots'] = Variable<int>(maxWidthDots);
     map['is_default'] = Variable<bool>(isDefault);
     map['image_memory_bytes'] = Variable<int>(imageMemoryBytes);
+    if (!nullToAbsent || verifiedAt != null) {
+      map['verified_at'] = Variable<DateTime>(verifiedAt);
+    }
+    if (!nullToAbsent || detectedAs != null) {
+      map['detected_as'] = Variable<String>(detectedAs);
+    }
     return map;
   }
 
@@ -2104,6 +2160,8 @@ class Printer extends DataClass implements Insertable<Printer> {
       maxWidthDots: Value(maxWidthDots),
       isDefault: Value(isDefault),
       imageMemoryBytes: Value(imageMemoryBytes),
+      verifiedAt: verifiedAt == null && nullToAbsent ? const Value.absent() : Value(verifiedAt),
+      detectedAs: detectedAs == null && nullToAbsent ? const Value.absent() : Value(detectedAs),
     );
   }
 
@@ -2120,6 +2178,8 @@ class Printer extends DataClass implements Insertable<Printer> {
       maxWidthDots: serializer.fromJson<int>(json['maxWidthDots']),
       isDefault: serializer.fromJson<bool>(json['isDefault']),
       imageMemoryBytes: serializer.fromJson<int>(json['imageMemoryBytes']),
+      verifiedAt: serializer.fromJson<DateTime?>(json['verifiedAt']),
+      detectedAs: serializer.fromJson<String?>(json['detectedAs']),
     );
   }
   @override
@@ -2136,6 +2196,8 @@ class Printer extends DataClass implements Insertable<Printer> {
       'maxWidthDots': serializer.toJson<int>(maxWidthDots),
       'isDefault': serializer.toJson<bool>(isDefault),
       'imageMemoryBytes': serializer.toJson<int>(imageMemoryBytes),
+      'verifiedAt': serializer.toJson<DateTime?>(verifiedAt),
+      'detectedAs': serializer.toJson<String?>(detectedAs),
     };
   }
 
@@ -2150,6 +2212,8 @@ class Printer extends DataClass implements Insertable<Printer> {
     int? maxWidthDots,
     bool? isDefault,
     int? imageMemoryBytes,
+    Value<DateTime?> verifiedAt = const Value.absent(),
+    Value<String?> detectedAs = const Value.absent(),
   }) => Printer(
     id: id ?? this.id,
     displayName: displayName ?? this.displayName,
@@ -2161,6 +2225,8 @@ class Printer extends DataClass implements Insertable<Printer> {
     maxWidthDots: maxWidthDots ?? this.maxWidthDots,
     isDefault: isDefault ?? this.isDefault,
     imageMemoryBytes: imageMemoryBytes ?? this.imageMemoryBytes,
+    verifiedAt: verifiedAt.present ? verifiedAt.value : this.verifiedAt,
+    detectedAs: detectedAs.present ? detectedAs.value : this.detectedAs,
   );
   Printer copyWithCompanion(PrintersCompanion data) {
     return Printer(
@@ -2178,6 +2244,8 @@ class Printer extends DataClass implements Insertable<Printer> {
       imageMemoryBytes: data.imageMemoryBytes.present
           ? data.imageMemoryBytes.value
           : this.imageMemoryBytes,
+      verifiedAt: data.verifiedAt.present ? data.verifiedAt.value : this.verifiedAt,
+      detectedAs: data.detectedAs.present ? data.detectedAs.value : this.detectedAs,
     );
   }
 
@@ -2193,7 +2261,9 @@ class Printer extends DataClass implements Insertable<Printer> {
           ..write('dpi: $dpi, ')
           ..write('maxWidthDots: $maxWidthDots, ')
           ..write('isDefault: $isDefault, ')
-          ..write('imageMemoryBytes: $imageMemoryBytes')
+          ..write('imageMemoryBytes: $imageMemoryBytes, ')
+          ..write('verifiedAt: $verifiedAt, ')
+          ..write('detectedAs: $detectedAs')
           ..write(')'))
         .toString();
   }
@@ -2210,6 +2280,8 @@ class Printer extends DataClass implements Insertable<Printer> {
     maxWidthDots,
     isDefault,
     imageMemoryBytes,
+    verifiedAt,
+    detectedAs,
   );
   @override
   bool operator ==(Object other) =>
@@ -2224,7 +2296,9 @@ class Printer extends DataClass implements Insertable<Printer> {
           other.dpi == this.dpi &&
           other.maxWidthDots == this.maxWidthDots &&
           other.isDefault == this.isDefault &&
-          other.imageMemoryBytes == this.imageMemoryBytes);
+          other.imageMemoryBytes == this.imageMemoryBytes &&
+          other.verifiedAt == this.verifiedAt &&
+          other.detectedAs == this.detectedAs);
 }
 
 class PrintersCompanion extends UpdateCompanion<Printer> {
@@ -2238,6 +2312,8 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
   final Value<int> maxWidthDots;
   final Value<bool> isDefault;
   final Value<int> imageMemoryBytes;
+  final Value<DateTime?> verifiedAt;
+  final Value<String?> detectedAs;
   final Value<int> rowid;
   const PrintersCompanion({
     this.id = const Value.absent(),
@@ -2250,6 +2326,8 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
     this.maxWidthDots = const Value.absent(),
     this.isDefault = const Value.absent(),
     this.imageMemoryBytes = const Value.absent(),
+    this.verifiedAt = const Value.absent(),
+    this.detectedAs = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PrintersCompanion.insert({
@@ -2263,6 +2341,8 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
     required int maxWidthDots,
     this.isDefault = const Value.absent(),
     this.imageMemoryBytes = const Value.absent(),
+    this.verifiedAt = const Value.absent(),
+    this.detectedAs = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        displayName = Value(displayName),
@@ -2282,6 +2362,8 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
     Expression<int>? maxWidthDots,
     Expression<bool>? isDefault,
     Expression<int>? imageMemoryBytes,
+    Expression<DateTime>? verifiedAt,
+    Expression<String>? detectedAs,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2295,6 +2377,8 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
       if (maxWidthDots != null) 'max_width_dots': maxWidthDots,
       if (isDefault != null) 'is_default': isDefault,
       if (imageMemoryBytes != null) 'image_memory_bytes': imageMemoryBytes,
+      if (verifiedAt != null) 'verified_at': verifiedAt,
+      if (detectedAs != null) 'detected_as': detectedAs,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2310,6 +2394,8 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
     Value<int>? maxWidthDots,
     Value<bool>? isDefault,
     Value<int>? imageMemoryBytes,
+    Value<DateTime?>? verifiedAt,
+    Value<String?>? detectedAs,
     Value<int>? rowid,
   }) {
     return PrintersCompanion(
@@ -2323,6 +2409,8 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
       maxWidthDots: maxWidthDots ?? this.maxWidthDots,
       isDefault: isDefault ?? this.isDefault,
       imageMemoryBytes: imageMemoryBytes ?? this.imageMemoryBytes,
+      verifiedAt: verifiedAt ?? this.verifiedAt,
+      detectedAs: detectedAs ?? this.detectedAs,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2360,6 +2448,12 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
     if (imageMemoryBytes.present) {
       map['image_memory_bytes'] = Variable<int>(imageMemoryBytes.value);
     }
+    if (verifiedAt.present) {
+      map['verified_at'] = Variable<DateTime>(verifiedAt.value);
+    }
+    if (detectedAs.present) {
+      map['detected_as'] = Variable<String>(detectedAs.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2379,6 +2473,8 @@ class PrintersCompanion extends UpdateCompanion<Printer> {
           ..write('maxWidthDots: $maxWidthDots, ')
           ..write('isDefault: $isDefault, ')
           ..write('imageMemoryBytes: $imageMemoryBytes, ')
+          ..write('verifiedAt: $verifiedAt, ')
+          ..write('detectedAs: $detectedAs, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2513,6 +2609,15 @@ class $PrinterProfilesTable extends PrinterProfiles
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _stockPresetIdMeta = const VerificationMeta('stockPresetId');
+  @override
+  late final GeneratedColumn<String> stockPresetId = GeneratedColumn<String>(
+    'stock_preset_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2528,6 +2633,7 @@ class $PrinterProfilesTable extends PrinterProfiles
     offsetXDots,
     offsetYDots,
     calibratedAt,
+    stockPresetId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2618,6 +2724,12 @@ class $PrinterProfilesTable extends PrinterProfiles
         calibratedAt.isAcceptableOrUnknown(data['calibrated_at']!, _calibratedAtMeta),
       );
     }
+    if (data.containsKey('stock_preset_id')) {
+      context.handle(
+        _stockPresetIdMeta,
+        stockPresetId.isAcceptableOrUnknown(data['stock_preset_id']!, _stockPresetIdMeta),
+      );
+    }
     return context;
   }
 
@@ -2667,6 +2779,10 @@ class $PrinterProfilesTable extends PrinterProfiles
         DriftSqlType.dateTime,
         data['${effectivePrefix}calibrated_at'],
       ),
+      stockPresetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stock_preset_id'],
+      ),
     );
   }
 
@@ -2692,6 +2808,9 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
   final int offsetXDots;
   final int offsetYDots;
   final DateTime? calibratedAt;
+
+  /// Label stock preset the profile started from (schema v3).
+  final String? stockPresetId;
   const PrinterProfile({
     required this.id,
     required this.printerId,
@@ -2706,6 +2825,7 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
     required this.offsetXDots,
     required this.offsetYDots,
     this.calibratedAt,
+    this.stockPresetId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2724,6 +2844,9 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
     map['offset_y_dots'] = Variable<int>(offsetYDots);
     if (!nullToAbsent || calibratedAt != null) {
       map['calibrated_at'] = Variable<DateTime>(calibratedAt);
+    }
+    if (!nullToAbsent || stockPresetId != null) {
+      map['stock_preset_id'] = Variable<String>(stockPresetId);
     }
     return map;
   }
@@ -2745,6 +2868,9 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
       calibratedAt: calibratedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(calibratedAt),
+      stockPresetId: stockPresetId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stockPresetId),
     );
   }
 
@@ -2764,6 +2890,7 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
       offsetXDots: serializer.fromJson<int>(json['offsetXDots']),
       offsetYDots: serializer.fromJson<int>(json['offsetYDots']),
       calibratedAt: serializer.fromJson<DateTime?>(json['calibratedAt']),
+      stockPresetId: serializer.fromJson<String?>(json['stockPresetId']),
     );
   }
   @override
@@ -2783,6 +2910,7 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
       'offsetXDots': serializer.toJson<int>(offsetXDots),
       'offsetYDots': serializer.toJson<int>(offsetYDots),
       'calibratedAt': serializer.toJson<DateTime?>(calibratedAt),
+      'stockPresetId': serializer.toJson<String?>(stockPresetId),
     };
   }
 
@@ -2800,6 +2928,7 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
     int? offsetXDots,
     int? offsetYDots,
     Value<DateTime?> calibratedAt = const Value.absent(),
+    Value<String?> stockPresetId = const Value.absent(),
   }) => PrinterProfile(
     id: id ?? this.id,
     printerId: printerId ?? this.printerId,
@@ -2814,6 +2943,7 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
     offsetXDots: offsetXDots ?? this.offsetXDots,
     offsetYDots: offsetYDots ?? this.offsetYDots,
     calibratedAt: calibratedAt.present ? calibratedAt.value : this.calibratedAt,
+    stockPresetId: stockPresetId.present ? stockPresetId.value : this.stockPresetId,
   );
   PrinterProfile copyWithCompanion(PrinterProfilesCompanion data) {
     return PrinterProfile(
@@ -2830,6 +2960,7 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
       offsetXDots: data.offsetXDots.present ? data.offsetXDots.value : this.offsetXDots,
       offsetYDots: data.offsetYDots.present ? data.offsetYDots.value : this.offsetYDots,
       calibratedAt: data.calibratedAt.present ? data.calibratedAt.value : this.calibratedAt,
+      stockPresetId: data.stockPresetId.present ? data.stockPresetId.value : this.stockPresetId,
     );
   }
 
@@ -2848,7 +2979,8 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
           ..write('direction: $direction, ')
           ..write('offsetXDots: $offsetXDots, ')
           ..write('offsetYDots: $offsetYDots, ')
-          ..write('calibratedAt: $calibratedAt')
+          ..write('calibratedAt: $calibratedAt, ')
+          ..write('stockPresetId: $stockPresetId')
           ..write(')'))
         .toString();
   }
@@ -2868,6 +3000,7 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
     offsetXDots,
     offsetYDots,
     calibratedAt,
+    stockPresetId,
   );
   @override
   bool operator ==(Object other) =>
@@ -2885,7 +3018,8 @@ class PrinterProfile extends DataClass implements Insertable<PrinterProfile> {
           other.direction == this.direction &&
           other.offsetXDots == this.offsetXDots &&
           other.offsetYDots == this.offsetYDots &&
-          other.calibratedAt == this.calibratedAt);
+          other.calibratedAt == this.calibratedAt &&
+          other.stockPresetId == this.stockPresetId);
 }
 
 class PrinterProfilesCompanion extends UpdateCompanion<PrinterProfile> {
@@ -2902,6 +3036,7 @@ class PrinterProfilesCompanion extends UpdateCompanion<PrinterProfile> {
   final Value<int> offsetXDots;
   final Value<int> offsetYDots;
   final Value<DateTime?> calibratedAt;
+  final Value<String?> stockPresetId;
   final Value<int> rowid;
   const PrinterProfilesCompanion({
     this.id = const Value.absent(),
@@ -2917,6 +3052,7 @@ class PrinterProfilesCompanion extends UpdateCompanion<PrinterProfile> {
     this.offsetXDots = const Value.absent(),
     this.offsetYDots = const Value.absent(),
     this.calibratedAt = const Value.absent(),
+    this.stockPresetId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PrinterProfilesCompanion.insert({
@@ -2933,6 +3069,7 @@ class PrinterProfilesCompanion extends UpdateCompanion<PrinterProfile> {
     this.offsetXDots = const Value.absent(),
     this.offsetYDots = const Value.absent(),
     this.calibratedAt = const Value.absent(),
+    this.stockPresetId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        printerId = Value(printerId),
@@ -2958,6 +3095,7 @@ class PrinterProfilesCompanion extends UpdateCompanion<PrinterProfile> {
     Expression<int>? offsetXDots,
     Expression<int>? offsetYDots,
     Expression<DateTime>? calibratedAt,
+    Expression<String>? stockPresetId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2974,6 +3112,7 @@ class PrinterProfilesCompanion extends UpdateCompanion<PrinterProfile> {
       if (offsetXDots != null) 'offset_x_dots': offsetXDots,
       if (offsetYDots != null) 'offset_y_dots': offsetYDots,
       if (calibratedAt != null) 'calibrated_at': calibratedAt,
+      if (stockPresetId != null) 'stock_preset_id': stockPresetId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2992,6 +3131,7 @@ class PrinterProfilesCompanion extends UpdateCompanion<PrinterProfile> {
     Value<int>? offsetXDots,
     Value<int>? offsetYDots,
     Value<DateTime?>? calibratedAt,
+    Value<String?>? stockPresetId,
     Value<int>? rowid,
   }) {
     return PrinterProfilesCompanion(
@@ -3008,6 +3148,7 @@ class PrinterProfilesCompanion extends UpdateCompanion<PrinterProfile> {
       offsetXDots: offsetXDots ?? this.offsetXDots,
       offsetYDots: offsetYDots ?? this.offsetYDots,
       calibratedAt: calibratedAt ?? this.calibratedAt,
+      stockPresetId: stockPresetId ?? this.stockPresetId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3054,6 +3195,9 @@ class PrinterProfilesCompanion extends UpdateCompanion<PrinterProfile> {
     if (calibratedAt.present) {
       map['calibrated_at'] = Variable<DateTime>(calibratedAt.value);
     }
+    if (stockPresetId.present) {
+      map['stock_preset_id'] = Variable<String>(stockPresetId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3076,6 +3220,7 @@ class PrinterProfilesCompanion extends UpdateCompanion<PrinterProfile> {
           ..write('offsetXDots: $offsetXDots, ')
           ..write('offsetYDots: $offsetYDots, ')
           ..write('calibratedAt: $calibratedAt, ')
+          ..write('stockPresetId: $stockPresetId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8002,6 +8147,8 @@ typedef $$PrintersTableCreateCompanionBuilder =
       required int maxWidthDots,
       Value<bool> isDefault,
       Value<int> imageMemoryBytes,
+      Value<DateTime?> verifiedAt,
+      Value<String?> detectedAs,
       Value<int> rowid,
     });
 typedef $$PrintersTableUpdateCompanionBuilder =
@@ -8016,6 +8163,8 @@ typedef $$PrintersTableUpdateCompanionBuilder =
       Value<int> maxWidthDots,
       Value<bool> isDefault,
       Value<int> imageMemoryBytes,
+      Value<DateTime?> verifiedAt,
+      Value<String?> detectedAs,
       Value<int> rowid,
     });
 
@@ -8100,6 +8249,12 @@ class $$PrintersTableFilterComposer extends Composer<_$AppDatabase, $PrintersTab
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<DateTime> get verifiedAt =>
+      $composableBuilder(column: $table.verifiedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get detectedAs =>
+      $composableBuilder(column: $table.detectedAs, builder: (column) => ColumnFilters(column));
+
   Expression<bool> printerProfilesRefs(
     Expression<bool> Function($$PrinterProfilesTableFilterComposer f) f,
   ) {
@@ -8180,6 +8335,12 @@ class $$PrintersTableOrderingComposer extends Composer<_$AppDatabase, $PrintersT
     column: $table.imageMemoryBytes,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<DateTime> get verifiedAt =>
+      $composableBuilder(column: $table.verifiedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get detectedAs =>
+      $composableBuilder(column: $table.detectedAs, builder: (column) => ColumnOrderings(column));
 }
 
 class $$PrintersTableAnnotationComposer extends Composer<_$AppDatabase, $PrintersTable> {
@@ -8219,6 +8380,12 @@ class $$PrintersTableAnnotationComposer extends Composer<_$AppDatabase, $Printer
 
   GeneratedColumn<int> get imageMemoryBytes =>
       $composableBuilder(column: $table.imageMemoryBytes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get verifiedAt =>
+      $composableBuilder(column: $table.verifiedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get detectedAs =>
+      $composableBuilder(column: $table.detectedAs, builder: (column) => column);
 
   Expression<T> printerProfilesRefs<T extends Object>(
     Expression<T> Function($$PrinterProfilesTableAnnotationComposer a) f,
@@ -8297,6 +8464,8 @@ class $$PrintersTableTableManager
                 Value<int> maxWidthDots = const Value.absent(),
                 Value<bool> isDefault = const Value.absent(),
                 Value<int> imageMemoryBytes = const Value.absent(),
+                Value<DateTime?> verifiedAt = const Value.absent(),
+                Value<String?> detectedAs = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PrintersCompanion(
                 id: id,
@@ -8309,6 +8478,8 @@ class $$PrintersTableTableManager
                 maxWidthDots: maxWidthDots,
                 isDefault: isDefault,
                 imageMemoryBytes: imageMemoryBytes,
+                verifiedAt: verifiedAt,
+                detectedAs: detectedAs,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -8323,6 +8494,8 @@ class $$PrintersTableTableManager
                 required int maxWidthDots,
                 Value<bool> isDefault = const Value.absent(),
                 Value<int> imageMemoryBytes = const Value.absent(),
+                Value<DateTime?> verifiedAt = const Value.absent(),
+                Value<String?> detectedAs = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PrintersCompanion.insert(
                 id: id,
@@ -8335,6 +8508,8 @@ class $$PrintersTableTableManager
                 maxWidthDots: maxWidthDots,
                 isDefault: isDefault,
                 imageMemoryBytes: imageMemoryBytes,
+                verifiedAt: verifiedAt,
+                detectedAs: detectedAs,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -8422,6 +8597,7 @@ typedef $$PrinterProfilesTableCreateCompanionBuilder =
       Value<int> offsetXDots,
       Value<int> offsetYDots,
       Value<DateTime?> calibratedAt,
+      Value<String?> stockPresetId,
       Value<int> rowid,
     });
 typedef $$PrinterProfilesTableUpdateCompanionBuilder =
@@ -8439,6 +8615,7 @@ typedef $$PrinterProfilesTableUpdateCompanionBuilder =
       Value<int> offsetXDots,
       Value<int> offsetYDots,
       Value<DateTime?> calibratedAt,
+      Value<String?> stockPresetId,
       Value<int> rowid,
     });
 
@@ -8506,6 +8683,9 @@ class $$PrinterProfilesTableFilterComposer extends Composer<_$AppDatabase, $Prin
   ColumnFilters<DateTime> get calibratedAt =>
       $composableBuilder(column: $table.calibratedAt, builder: (column) => ColumnFilters(column));
 
+  ColumnFilters<String> get stockPresetId =>
+      $composableBuilder(column: $table.stockPresetId, builder: (column) => ColumnFilters(column));
+
   $$PrintersTableFilterComposer get printerId {
     final $$PrintersTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -8569,6 +8749,11 @@ class $$PrinterProfilesTableOrderingComposer
 
   ColumnOrderings<DateTime> get calibratedAt =>
       $composableBuilder(column: $table.calibratedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get stockPresetId => $composableBuilder(
+    column: $table.stockPresetId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   $$PrintersTableOrderingComposer get printerId {
     final $$PrintersTableOrderingComposer composer = $composerBuilder(
@@ -8634,6 +8819,9 @@ class $$PrinterProfilesTableAnnotationComposer
   GeneratedColumn<DateTime> get calibratedAt =>
       $composableBuilder(column: $table.calibratedAt, builder: (column) => column);
 
+  GeneratedColumn<String> get stockPresetId =>
+      $composableBuilder(column: $table.stockPresetId, builder: (column) => column);
+
   $$PrintersTableAnnotationComposer get printerId {
     final $$PrintersTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -8694,6 +8882,7 @@ class $$PrinterProfilesTableTableManager
                 Value<int> offsetXDots = const Value.absent(),
                 Value<int> offsetYDots = const Value.absent(),
                 Value<DateTime?> calibratedAt = const Value.absent(),
+                Value<String?> stockPresetId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PrinterProfilesCompanion(
                 id: id,
@@ -8709,6 +8898,7 @@ class $$PrinterProfilesTableTableManager
                 offsetXDots: offsetXDots,
                 offsetYDots: offsetYDots,
                 calibratedAt: calibratedAt,
+                stockPresetId: stockPresetId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -8726,6 +8916,7 @@ class $$PrinterProfilesTableTableManager
                 Value<int> offsetXDots = const Value.absent(),
                 Value<int> offsetYDots = const Value.absent(),
                 Value<DateTime?> calibratedAt = const Value.absent(),
+                Value<String?> stockPresetId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PrinterProfilesCompanion.insert(
                 id: id,
@@ -8741,6 +8932,7 @@ class $$PrinterProfilesTableTableManager
                 offsetXDots: offsetXDots,
                 offsetYDots: offsetYDots,
                 calibratedAt: calibratedAt,
+                stockPresetId: stockPresetId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

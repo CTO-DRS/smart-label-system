@@ -71,10 +71,11 @@ class Printers extends Table {
   TextColumn get displayName => text()();
   TextColumn get model => text()();
 
-  /// `epl2` | `zpl` | `raster`.
+  /// `PrinterLanguage.name`: `epl2` | `zpl` | `raster` | `tspl` | `escpos` |
+  /// `cpcl` | `systemDriver`.
   TextColumn get language => text()();
 
-  /// `winspool` | `usb` | `tcp` | `serial`.
+  /// `winspool` | `usb` | `tcp` | `serial` | `system`.
   TextColumn get transport => text()();
   TextColumn get transportParamsJson => text().withDefault(const Constant('{}'))();
   IntColumn get dpi => integer()();
@@ -84,6 +85,13 @@ class Printers extends Table {
   /// Printer image memory the planner checks labels against (schema v2).
   /// TLP 2844 standard model: 256 KB SRAM.
   IntColumn get imageMemoryBytes => integer().withDefault(const Constant(262144))();
+
+  /// When the user confirmed a test label printed correctly; null =
+  /// unverified (schema v3). Changing the language/DPI clears it.
+  DateTimeColumn get verifiedAt => dateTime().nullable()();
+
+  /// How the language was suggested, e.g. `driver:TSC*@0.85` (schema v3).
+  TextColumn get detectedAs => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -105,6 +113,9 @@ class PrinterProfiles extends Table {
   IntColumn get offsetXDots => integer().withDefault(const Constant(0))();
   IntColumn get offsetYDots => integer().withDefault(const Constant(0))();
   DateTimeColumn get calibratedAt => dateTime().nullable()();
+
+  /// Label stock preset the profile started from (schema v3).
+  TextColumn get stockPresetId => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
