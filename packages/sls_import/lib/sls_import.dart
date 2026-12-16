@@ -1,4 +1,14 @@
-/// Data import (Phase 1 stub: contracts only).
+/// Data import (pure Dart): CSV (encoding + delimiter detection), XLSX,
+/// JSON, and column mapping onto template fields.
 library;
 
+export 'src/csv/csv_importer.dart';
+export 'src/csv/csv_parser.dart';
+export 'src/csv/text_decoding.dart';
 export 'src/import_contracts.dart';
+export 'src/json/json_importer.dart';
+export 'src/mapping/column_mapper.dart';
+export 'src/mapping/synonyms.dart';
+export 'src/xlsx/xlsx_dates.dart';
+export 'src/xlsx/xlsx_importer.dart';
+export 'src/xlsx/xlsx_reader.dart';

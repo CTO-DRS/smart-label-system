@@ -1,39 +1,13 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# sls_import
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+Pure-Dart data import for Smart Label System (Phase 3).
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+- **CSV** — RFC 4180 parser, delimiter detection (`,` `;` tab `|`), UTF-8 with/without BOM,
+  UTF-16 with BOM, Windows-1256 (Arabic Excel exports) fallback.
+- **XLSX** — minimal reader on `archive` + `xml`: shared/inline/rich strings, numbers,
+  booleans, dates from cell styles (1900 and 1904 systems). Values only, no formulas evaluated.
+- **JSON** — array of objects (or `records`/`rows`/`items`/`products`/`data`), nested objects flattened.
+- **Column mapping** — `ColumnMapper.suggest` matches template fields to headers by name,
+  normalized Arabic forms and an Arabic/English synonym table.
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
-
-## Features
-
-TODO: List what your package can do. Maybe include images, gifs, or videos.
-
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
-
-## Usage
-
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
-```dart
-const like = 'sample';
-```
-
-## Additional information
-
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+Limits (`ImportLimits`): 50 MB, 100 000 rows, 200 columns, 4 000 characters per cell.
