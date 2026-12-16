@@ -1,7 +1,7 @@
 name: sls_app
 description: Smart Label System — label designer for Windows and Android.
 publish_to: none
-version: 0.1.0+1
+version: 0.4.0+4
 resolution: workspace
 environment:
   sdk: ^3.9.0

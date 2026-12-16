@@ -89,12 +89,12 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.ctodrs" "\0"
+            VALUE "CompanyName", "cto-drs" "\0"
             VALUE "FileDescription", "Smart Label" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "Smart Label" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.ctodrs. All rights reserved." "\0"
-            VALUE "OriginalFilename", "sls_app.exe" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 cto-drs. MIT License." "\0"
+            VALUE "OriginalFilename", "SmartLabel.exe" "\0"
             VALUE "ProductName", "Smart Label" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

@@ -80,8 +80,37 @@ jobs:
       - name: Build Windows (release)
         working-directory: app
         run: flutter build windows --release
+      - name: Bundle MSVC runtime next to the exe (app-local)
+        shell: pwsh
+        run: ./tool/windows/bundle_msvc.ps1 -ReleaseDir app/build/windows/x64/runner/Release
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: ./tool/windows/build_installer.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sls-windows-setup
+          path: |
+            installer/windows/Output/SmartLabel-Setup-*.exe
+            installer/windows/Output/SHA256SUMS.txt
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: sls-windows
           path: app/build/windows/x64/runner/Release/
           retention-days: 14
+
+  installer-smoke:
+    name: Windows installer smoke test
+    needs: build-windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sls-windows-setup
+          path: setup
+      - name: Silent install, launch, uninstall
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem setup -Filter 'SmartLabel-Setup-*.exe' | Select-Object -First 1
+          ./tool/windows/smoke_test_installer.ps1 -Setup $setup.FullName
