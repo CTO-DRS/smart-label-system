@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>
+  <linearGradient id="acc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#12D6C4"/><stop offset="1" stop-color="#B6F23C"/></linearGradient>
+  <linearGradient id="spark" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B6F23C"/><stop offset="1" stop-color="#F4FFE0"/></linearGradient>
+  <radialGradient id="bg" cx="0.3" cy="0.25" r="0.95"><stop offset="0" stop-color="#1C2430"/><stop offset="1" stop-color="#0B0E13"/></radialGradient>
+</defs><rect width="1024" height="1024" rx="224" fill="url(#bg)"/><g transform="rotate(-12 512 512)">
+    <path d="M300 318 H742 a52 52 0 0 1 52 52 V654 a52 52 0 0 1 -52 52 H300 a36 36 0 0 1 -25 -10 L150 540 a40 40 0 0 1 0 -56 L275 328 a36 36 0 0 1 25 -10 Z" fill="url(#acc)"/>
+    <circle cx="282" cy="512" r="34" fill="#0B0E13"/>
+    <rect x="390" y="412" width="14" height="200" rx="3" fill="#0B0E13"/><rect x="414" y="412" width="8" height="200" rx="3" fill="#0B0E13"/><rect x="430" y="412" width="22" height="200" rx="3" fill="#0B0E13"/><rect x="462" y="412" width="8" height="200" rx="3" fill="#0B0E13"/><rect x="478" y="412" width="14" height="200" rx="3" fill="#0B0E13"/><rect x="502" y="412" width="30" height="200" rx="3" fill="#0B0E13"/><rect x="542" y="412" width="8" height="200" rx="3" fill="#0B0E13"/><rect x="558" y="412" width="14" height="200" rx="3" fill="#0B0E13"/><rect x="582" y="412" width="22" height="200" rx="3" fill="#0B0E13"/><rect x="614" y="412" width="8" height="200" rx="3" fill="#0B0E13"/><rect x="630" y="412" width="14" height="200" rx="3" fill="#0B0E13"/><rect x="654" y="412" width="8" height="200" rx="3" fill="#0B0E13"/><rect x="670" y="412" width="22" height="200" rx="3" fill="#0B0E13"/><rect x="702" y="412" width="14" height="200" rx="3" fill="#0B0E13"/>
+    <rect x="390" y="632" width="326" height="14" rx="7" fill="#0B0E13" opacity="0.55"/>
+  </g>
+  <path d="M800 168 C812 236 836 260 904 272 C836 284 812 308 800 376 C788 308 764 284 696 272 C764 260 788 236 800 168 Z" fill="url(#spark)"/>
+  <circle cx="900" cy="388" r="18" fill="url(#spark)" opacity="0.8"/></svg>
