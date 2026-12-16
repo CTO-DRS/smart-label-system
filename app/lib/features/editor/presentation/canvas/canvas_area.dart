@@ -13,6 +13,9 @@ import 'mm_rulers.dart';
 /// The canvas with its overlays: mm rulers, the contextual toolbar on top
 /// and the floating tool palette (start edge on wide screens, bottom on
 /// phones). The canvas is a Hero so a design thumbnail flies into it.
+/// Width (wide) or height (phone) kept free for the tool palette.
+const double paletteRoom = 72;
+
 class CanvasArea extends ConsumerWidget {
   const CanvasArea({
     super.key,
@@ -43,37 +46,50 @@ class CanvasArea extends ConsumerWidget {
     return Stack(
       children: [
         Positioned.fill(
-          child: ColoredBox(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
-            child: Hero(
-              tag: 'design-$designId',
-              flightShuttleBuilder: (_, _, _, _, _) => Material(
-                type: MaterialType.transparency,
-                child: LabelPreview(document: doc),
-              ),
-              child: EditorCanvas(designId: designId, view: view),
+          child: ColoredBox(color: Theme.of(context).colorScheme.surfaceContainerLowest),
+        ),
+        // The canvas and its rulers leave room for the floating palette so
+        // the fitted label is never hidden under it.
+        Positioned.fill(
+          child: Padding(
+            padding: wide
+                ? const EdgeInsetsDirectional.only(start: paletteRoom)
+                : const EdgeInsets.only(bottom: paletteRoom),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: Hero(
+                    tag: 'design-$designId',
+                    flightShuttleBuilder: (_, _, _, _, _) => Material(
+                      type: MaterialType.transparency,
+                      child: LabelPreview(document: doc),
+                    ),
+                    child: EditorCanvas(designId: designId, view: view),
+                  ),
+                ),
+                if (showRulers)
+                  Positioned.fill(
+                    child: MmRulers(
+                      view: view,
+                      canvasWidth: doc.canvas.width,
+                      canvasHeight: doc.canvas.height,
+                      selection: s.editor?.selectionBounds,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
-        if (showRulers)
-          Positioned.fill(
-            child: MmRulers(
-              view: view,
-              canvasWidth: doc.canvas.width,
-              canvasHeight: doc.canvas.height,
-              selection: s.editor?.selectionBounds,
-            ),
-          ),
         Positioned(
           top: SlsSpace.md + inset,
-          left: inset,
+          left: 0,
           right: 0,
           child: Center(child: ContextualToolbar(designId: designId)),
         ),
         if (wide)
           PositionedDirectional(
-            start: SlsSpace.md + inset,
-            top: inset,
+            start: SlsSpace.sm,
+            top: 0,
             bottom: 0,
             child: Center(child: palette),
           )

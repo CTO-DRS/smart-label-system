@@ -139,11 +139,9 @@ class BatchSettings extends ConsumerWidget {
             onChanged: (id) => ctrl.setPrinter(printers.where((p) => p.info.id == id).firstOrNull),
           ),
         ]),
-        Text(
-          '${l.systemFields}: ${systemFieldNames.join('  ')}',
-          style: t.bodySmall,
-          textDirection: TextDirection.ltr,
-        ),
+        Text(l.systemFields, style: t.labelSmall),
+        Text(systemFieldNames.join('  '), style: t.bodySmall, textDirection: TextDirection.ltr),
+        const SizedBox(height: SlsSpace.xl),
       ],
     );
   }

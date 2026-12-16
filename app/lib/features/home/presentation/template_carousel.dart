@@ -4,6 +4,7 @@ import 'package:sls_layout/sls_layout.dart';
 import '../../../designsystem/brand.dart';
 import '../../../designsystem/label_preview.dart';
 import '../../../designsystem/tokens.dart';
+import '../../../shared/l10n/gen/app_localizations.dart';
 
 /// Horizontal carousel of suggested templates, each a real rendering on
 /// thermal paper.
@@ -67,7 +68,10 @@ class TemplateCarousel extends StatelessWidget {
                             style: t.titleSmall,
                           ),
                         ),
-                        Text(tpl.sizeLabel, style: t.labelSmall),
+                        Text(
+                          tpl.sizeLabel.replaceFirst(' mm', ' ${AppLocalizations.of(context).mm}'),
+                          style: t.labelSmall,
+                        ),
                       ],
                     ),
                   ),

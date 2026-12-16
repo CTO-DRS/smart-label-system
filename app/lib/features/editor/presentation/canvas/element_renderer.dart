@@ -137,7 +137,11 @@ class ElementRenderer {
       final tp = TextPainter(
         text: TextSpan(
           text: sym.text,
-          style: TextStyle(color: black.color, fontSize: textH * 0.8),
+          style: TextStyle(
+            color: black.color,
+            fontSize: textH * 0.8,
+            fontFamily: 'IBMPlexSansArabic',
+          ),
         ),
         textDirection: TextDirection.ltr,
         maxLines: 1,

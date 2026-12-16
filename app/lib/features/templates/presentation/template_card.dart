@@ -51,7 +51,7 @@ class TemplateCard extends StatelessWidget {
                 children: [
                   Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: t.titleSmall),
                   Text(
-                    '${template.sizeLabel} ${AppLocalizations.of(context).mm}',
+                    template.sizeLabel.replaceFirst(' mm', ' ${AppLocalizations.of(context).mm}'),
                     style: t.bodySmall,
                   ),
                 ],

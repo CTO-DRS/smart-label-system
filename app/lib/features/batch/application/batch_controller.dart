@@ -8,6 +8,7 @@ import 'package:sls_printing/sls_printing.dart';
 
 import '../../../app/providers.dart';
 import '../../../data/repositories/printer_repository.dart';
+import '../../printing/application/printing_providers.dart';
 import '../../data/application/data_import_service.dart';
 
 /// Everything the batch page shows. [plan] is recomputed (pure Dart) after
@@ -62,7 +63,15 @@ class BatchController extends Notifier<BatchState> {
 
   Future<void> _load() async {
     final doc = await ref.read(designRepositoryProvider).load(designId);
-    state = _replan(BatchState(template: doc, error: doc == null ? 'design.missing' : null));
+    // Start on the default printer so the batch is one confirm away.
+    final printer = await ref.read(printerRepositoryProvider).defaultPrinter();
+    state = _replan(
+      BatchState(
+        template: doc,
+        printer: state.printer ?? printer,
+        error: doc == null ? 'design.missing' : null,
+      ),
+    );
   }
 
   Future<void> selectSource(String? id) async {

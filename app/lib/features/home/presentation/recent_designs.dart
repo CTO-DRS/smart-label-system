@@ -139,7 +139,7 @@ class _DesignCard extends StatelessWidget {
                           style: t.titleSmall,
                         ),
                         Text(
-                          '${formatMm(Hmm(d.width))}×${formatMm(Hmm(d.height))} mm · ${fmt.format(d.updatedAt)}',
+                          '${formatMm(Hmm(d.width))}×${formatMm(Hmm(d.height))} ${l.mm} · ${fmt.format(d.updatedAt)}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: t.bodySmall,
