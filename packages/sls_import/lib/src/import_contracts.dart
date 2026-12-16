@@ -1,7 +1,7 @@
 import 'package:meta/meta.dart';
 
 /// Supported source formats.
-enum ImportFormat { csv, xlsx, json }
+enum ImportFormat { csv, xlsx, xls, json }
 
 @immutable
 class ImportedRow {

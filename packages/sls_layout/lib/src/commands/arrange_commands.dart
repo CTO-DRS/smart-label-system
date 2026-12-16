@@ -136,18 +136,46 @@ class ReorderElements extends EditorCommand {
           }
         }
     }
-    final z = {for (var i = 0; i < next.length; i++) next[i].id: i};
-    var changed = false;
-    final els = [
-      for (final e in s.document.elements)
-        if (e.zIndex == z[e.id]) e else _setZ(e, z[e.id]!, () => changed = true),
-    ];
-    return changed ? s.copyWith(document: s.document.copyWith(elements: els)) : s;
+    return applyPaintOrder(s, next);
   }
+}
 
-  static LabelElement _setZ(LabelElement e, int z, void Function() mark) {
-    mark();
-    return e.withCommon(zIndex: z);
+/// Rewrites every zIndex so the paint order becomes [order] (back to front).
+EditorState applyPaintOrder(EditorState s, List<LabelElement> order) {
+  final z = {for (var i = 0; i < order.length; i++) order[i].id: i};
+  var changed = false;
+  final els = [
+    for (final e in s.document.elements)
+      if (e.zIndex == z[e.id])
+        e
+      else
+        () {
+          changed = true;
+          return e.withCommon(zIndex: z[e.id]);
+        }(),
+  ];
+  return changed ? s.copyWith(document: s.document.copyWith(elements: els)) : s;
+}
+
+/// Moves one element to position [toIndex] of the paint order (0 = back),
+/// e.g. after a drag in the layers list. Grouped siblings stay where they
+/// are; the index is clamped to the valid range.
+class MoveInPaintOrder extends EditorCommand {
+  const MoveInPaintOrder(this.id, this.toIndex);
+  final String id;
+  final int toIndex;
+
+  @override
+  String get label => 'zorder';
+
+  @override
+  EditorState apply(EditorState s) {
+    final order = [...s.document.paintOrder];
+    final from = order.indexWhere((e) => e.id == id);
+    if (from < 0) return s;
+    final e = order.removeAt(from);
+    order.insert(toIndex.clamp(0, order.length), e);
+    return applyPaintOrder(s, order);
   }
 }
 

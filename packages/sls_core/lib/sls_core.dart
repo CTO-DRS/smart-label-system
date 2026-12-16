@@ -2,6 +2,7 @@
 /// serialization and the `.slabel` package format. Pure Dart.
 library;
 
+export 'src/assets/image_info.dart';
 export 'src/document/elements.dart';
 export 'src/document/frame.dart';
 export 'src/document/label_document.dart';

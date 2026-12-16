@@ -109,6 +109,24 @@ void main() {
       expect(order(e), ['b', 'c', 'a']);
       expect(e.execute(const ReorderElements({'a'}, ZOrderOp.bringToFront)), isFalse);
     });
+    test('move one element to a paint-order index (layers drag), clamped, undoable', () {
+      final e = engineWith([
+        rect('a', 0, 0, z: 0),
+        rect('b', 0, 0, z: 1),
+        rect('c', 0, 0, z: 2),
+        rect('d', 0, 0, z: 3),
+      ]);
+      expect(e.execute(const MoveInPaintOrder('d', 1)), isTrue);
+      expect(order(e), ['a', 'd', 'b', 'c']);
+      e.execute(const MoveInPaintOrder('a', 99));
+      expect(order(e), ['d', 'b', 'c', 'a']);
+      e.execute(const MoveInPaintOrder('c', -5));
+      expect(order(e), ['c', 'd', 'b', 'a']);
+      expect(e.execute(const MoveInPaintOrder('c', 0)), isFalse, reason: 'already there');
+      expect(e.execute(const MoveInPaintOrder('nope', 0)), isFalse);
+      e.undo();
+      expect(order(e), ['d', 'b', 'c', 'a']);
+    });
   });
   group('group/ungroup', () {
     test('group needs 2+, ungroup dissolves', () {
