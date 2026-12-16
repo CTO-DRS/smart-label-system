@@ -6,7 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:sls_printing/sls_printing.dart';
 
 import '../../../data/repositories/printer_repository.dart';
-import '../../../designsystem/components.dart';
+import '../../../designsystem/illustrations.dart';
+import '../../../designsystem/surfaces.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/print_service.dart';
@@ -14,6 +15,8 @@ import '../application/printing_providers.dart';
 import '../application/test_label.dart';
 import 'print_feedback.dart';
 
+/// Printers: one card per configured printer with its specs, state and the
+/// utility actions (test label, calibrate, configuration label).
 class PrintersPage extends ConsumerWidget {
   const PrintersPage({super.key});
 
@@ -21,33 +24,71 @@ class PrintersPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final printers = ref.watch(printersProvider);
+    final count = printers.value?.length ?? 0;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l.printers),
-        actions: [
-          TextButton.icon(
-            key: const Key('open-jobs'),
-            onPressed: () => context.go('/printers/jobs'),
-            icon: const Icon(Icons.history),
-            label: Text(l.printJobs),
-          ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('add-printer'),
-        onPressed: () => context.go('/printers/edit/new'),
-        icon: const Icon(Icons.add),
-        label: Text(l.addPrinter),
-      ),
-      body: printers.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => EmptyState(icon: Icons.error_outline, message: '$e'),
-        data: (list) => list.isEmpty
-            ? EmptyState(icon: Icons.print_outlined, message: l.noPrinters)
-            : ListView(
-                padding: const EdgeInsets.all(SlsSpace.lg),
-                children: [for (final s in list) _PrinterCard(setup: s)],
+      body: SafeArea(
+        bottom: false,
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: PageHeader(
+                title: l.printers,
+                subtitle: count == 0 ? l.printersNone : l.printersCount(count),
+                actions: [
+                  IconButton(
+                    key: const Key('open-jobs'),
+                    tooltip: l.printJobs,
+                    onPressed: () => context.go('/printers/jobs'),
+                    icon: const Icon(Icons.history_rounded),
+                  ),
+                  const SizedBox(width: SlsSpace.xs),
+                  FilledButton.icon(
+                    key: const Key('add-printer'),
+                    onPressed: () => context.go('/printers/edit/new'),
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(l.addPrinter),
+                  ),
+                ],
               ),
+            ),
+            ...printers.when(
+              loading: () => [
+                const SliverToBoxAdapter(child: Center(child: CircularProgressIndicator())),
+              ],
+              error: (e, _) => [SliverToBoxAdapter(child: Center(child: Text('$e')))],
+              data: (list) => list.isEmpty
+                  ? [
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.all(SlsSpace.xxl),
+                          child: Column(
+                            children: [
+                              const EmptyIllustration(),
+                              const SizedBox(height: SlsSpace.lg),
+                              Text(l.noPrinters, textAlign: TextAlign.center),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ]
+                  : [
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(
+                          SlsSpace.xl,
+                          SlsSpace.sm,
+                          SlsSpace.xl,
+                          120,
+                        ),
+                        sliver: SliverList.separated(
+                          itemCount: list.length,
+                          separatorBuilder: (_, _) => const SizedBox(height: SlsSpace.md),
+                          itemBuilder: (_, i) => _PrinterCard(setup: list[i]),
+                        ),
+                      ),
+                    ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -81,52 +122,74 @@ class _PrinterCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final t = Theme.of(context).textTheme;
+    final c = Theme.of(context).colorScheme;
     final i = setup.info, p = setup.profile;
     final epl = i.language != PrinterLanguage.zpl;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(SlsSpace.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(setup.isDefault ? Icons.star : Icons.print_outlined),
-              title: Text(i.displayName),
-              subtitle: Text(
-                '${i.model} · ${i.language.name.toUpperCase()} · ${i.transport.name} · '
-                '${p.widthHmm / 100}×${p.heightHmm / 100} mm',
+    String mm(int hmm) => (hmm / 100).toStringAsFixed(hmm % 100 == 0 ? 0 : 1);
+    return SlsCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              IconBadge(setup.isDefault ? Icons.star_rounded : Icons.print_rounded),
+              const SizedBox(width: SlsSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(i.displayName, style: t.titleMedium),
+                    const SizedBox(height: SlsSpace.xxs),
+                    StatusPill(label: l.printerUnverified, color: SlsColors.amber),
+                  ],
+                ),
               ),
-              trailing: IconButton(
+              IconButton(
                 tooltip: l.editPrinter,
                 icon: const Icon(Icons.edit_outlined),
                 onPressed: () => context.go('/printers/edit/${i.id}'),
               ),
-            ),
-            Wrap(
-              spacing: SlsSpace.sm,
-              runSpacing: SlsSpace.sm,
-              children: [
-                FilledButton.tonalIcon(
-                  key: Key('test-print-${i.id}'),
-                  onPressed: () => _send(context, ref, 'test_print'),
-                  icon: const Icon(Icons.straighten),
-                  label: Text(l.testPrint),
+            ],
+          ),
+          const SizedBox(height: SlsSpace.md),
+          Wrap(
+            spacing: SlsSpace.xs,
+            runSpacing: SlsSpace.xs,
+            children: [
+              SpecChip(i.model, icon: Icons.memory_rounded),
+              SpecChip(i.language.name.toUpperCase(), icon: Icons.code_rounded),
+              SpecChip(i.transport.name, icon: Icons.cable_rounded),
+              SpecChip('${i.dpi} dpi'),
+              SpecChip('${mm(p.widthHmm)}×${mm(p.heightHmm)} ${l.mm}', icon: Icons.straighten),
+            ],
+          ),
+          Divider(height: SlsSpace.xl, color: c.outlineVariant),
+          Wrap(
+            spacing: SlsSpace.sm,
+            runSpacing: SlsSpace.sm,
+            children: [
+              FilledButton.tonalIcon(
+                key: Key('test-print-${i.id}'),
+                onPressed: () => _send(context, ref, 'test_print'),
+                icon: const Icon(Icons.receipt_long_rounded),
+                label: Text(l.testPrint),
+              ),
+              if (epl) ...[
+                OutlinedButton.icon(
+                  onPressed: () => _send(context, ref, 'calibrate'),
+                  icon: const Icon(Icons.tune_rounded),
+                  label: Text(l.calibrate),
                 ),
-                if (epl) ...[
-                  OutlinedButton(
-                    onPressed: () => _send(context, ref, 'calibrate'),
-                    child: Text(l.calibrate),
-                  ),
-                  OutlinedButton(
-                    onPressed: () => _send(context, ref, 'config_label'),
-                    child: Text(l.configLabel),
-                  ),
-                ],
+                OutlinedButton.icon(
+                  onPressed: () => _send(context, ref, 'config_label'),
+                  icon: const Icon(Icons.info_outline_rounded),
+                  label: Text(l.configLabel),
+                ),
               ],
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }
