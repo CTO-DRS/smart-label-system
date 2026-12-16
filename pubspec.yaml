@@ -10,6 +10,8 @@ workspace:
   - packages/sls_assistant
   - packages/sls_integration
   - packages/sls_printing
+  - packages/sls_transport_windows
+  - packages/sls_transport_android
   - app
 dev_dependencies:
   lints: ^6.0.0

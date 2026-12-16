@@ -25,11 +25,14 @@ jobs:
         run: flutter analyze
       - name: Pure package tests
         run: |
-          for p in sls_core sls_layout sls_printing sls_integration sls_import sls_assistant; do
+          for p in sls_core sls_layout sls_printing sls_integration sls_import sls_assistant sls_transport_windows; do
             echo "::group::$p"
             (cd packages/$p && dart test --reporter expanded)
             echo "::endgroup::"
           done
+      - name: Android transport plugin tests (method channel)
+        working-directory: packages/sls_transport_android
+        run: flutter test --reporter expanded
       - name: App tests (unit + drift + widget)
         working-directory: app
         run: flutter test --reporter expanded
@@ -71,6 +74,9 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Windows transport tests (real winspool EnumPrinters/OpenPrinter on the runner)
+        working-directory: packages/sls_transport_windows
+        run: dart test --reporter expanded
       - name: Build Windows (release)
         working-directory: app
         run: flutter build windows --release
