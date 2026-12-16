@@ -96,6 +96,15 @@ class PrintPlanner {
     return [for (final e in elements) decisions[e.id]!];
   }
 
+  /// Bytes of `GW` bitmap data the [decisions] will send for [doc] (the
+  /// merged raster blocks, or the whole label for full raster). Pure: no
+  /// rendering, so a batch can be checked record by record.
+  int rasterPayloadBytes(LabelDocument doc, List<ElementDecision> decisions) {
+    if (decisions.isEmpty || decisions.every((d) => d.path == ElementPath.native)) return 0;
+    if (mode == PlanMode.fullRaster) return MemoryEstimate.packedBytes(widthDots, heightDots);
+    return _blocks(doc, decisions).fold(0, (a, r) => a + MemoryEstimate.packedBytes(r.w, r.h));
+  }
+
   /// Ids the rasterizer must draw for [decisions].
   static Set<String> rasterIds(List<ElementDecision> decisions) => {
     for (final d in decisions)

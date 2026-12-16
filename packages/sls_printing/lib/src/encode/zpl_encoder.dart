@@ -9,10 +9,20 @@ import '../zpl/zpl_builder.dart';
 /// Turns plans into ZPL II formats (one `^XA … ^XZ` per plan). Basic: for
 /// future ZPL printers; native text maps the EPL2 font cell height to the
 /// scalable font `^A0`.
-Uint8List encodeZpl(List<PrintPlan> plans, PrinterProfile profile, {int copies = 1}) {
+Uint8List encodeZpl(
+  List<PrintPlan> plans,
+  PrinterProfile profile, {
+  int copies = 1,
+  List<int>? copiesPerPlan,
+}) {
   if (plans.isEmpty) throw ArgumentError('no labels');
+  if (copiesPerPlan != null && copiesPerPlan.length != plans.length) {
+    throw ArgumentError('copiesPerPlan length');
+  }
+  var index = 0;
   final z = ZplBuilder()..darkness((profile.density * 2).clamp(0, 30));
   for (final plan in plans) {
+    final n = copiesPerPlan?[index++] ?? copies;
     z
       ..start()
       ..labelSize(plan.widthDots, plan.heightDots)
@@ -52,7 +62,7 @@ Uint8List encodeZpl(List<PrintPlan> plans, PrinterProfile profile, {int copies =
           z.graphic(item.x, item.y, item.bitmap);
       }
     }
-    z.end(copies: copies);
+    z.end(copies: n);
   }
   return z.takeBytes();
 }

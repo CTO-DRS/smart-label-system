@@ -11,8 +11,17 @@ import '../planner/plan.dart';
 /// plan (`N` … `P`). Setup commands come before `N` as the guide requires:
 /// "All printer configuration commands should be issued prior to issuing the
 /// N command" (EPL Programming Guide p.122).
-Uint8List encodeEpl2(List<PrintPlan> plans, PrinterProfile profile, {int copies = 1}) {
+Uint8List encodeEpl2(
+  List<PrintPlan> plans,
+  PrinterProfile profile, {
+  int copies = 1,
+  List<int>? copiesPerPlan,
+}) {
   if (plans.isEmpty) throw ArgumentError('no labels');
+  if (copiesPerPlan != null && copiesPerPlan.length != plans.length) {
+    throw ArgumentError('copiesPerPlan length');
+  }
+  var index = 0;
   final first = plans.first;
   final b = Epl2Builder(dpi: first.dpi);
   b
@@ -23,11 +32,12 @@ Uint8List encodeEpl2(List<PrintPlan> plans, PrinterProfile profile, {int copies 
     ..density(profile.density)
     ..printDirection(fromTop: profile.direction == PrintDirection.topFirst);
   for (final plan in plans) {
+    final n = copiesPerPlan?[index++] ?? copies;
     b.clearImageBuffer();
     for (final item in plan.items) {
       _item(b, item);
     }
-    b.print(copies);
+    b.print(n);
   }
   return b.takeBytes();
 }
