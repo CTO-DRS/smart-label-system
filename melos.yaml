@@ -1,0 +1,11 @@
+# Optional Melos config. The monorepo is a native Dart *pub workspace* (see root
+# pubspec.yaml), so plain `flutter pub get` at the root resolves everything.
+# Melos (>=7) can drive scripts on top of it; CI does not require Melos.
+name: smart_label_system
+packages:
+  - packages/*
+  - app
+scripts:
+  analyze: flutter analyze
+  test:pure: dart run tool/test_pure.dart
+  test:app: cd app && flutter test

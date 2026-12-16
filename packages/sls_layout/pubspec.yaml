@@ -1,0 +1,13 @@
+name: sls_layout
+description: "Command-based label editor engine: history, snapping, alignment, variable-data merge (pure Dart)."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.9.0
+dependencies:
+  sls_core: any
+  meta: ^1.11.0
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

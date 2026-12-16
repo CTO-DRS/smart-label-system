@@ -1,0 +1,173 @@
+{
+  "@@locale": "ar",
+  "appTitle": "نظام الملصقات الذكي",
+  "home": "الرئيسية",
+  "templates": "القوالب",
+  "settings": "الإعدادات",
+  "greeting": "مرحباً، ماذا نطبع اليوم؟",
+  "quickActions": "إجراءات سريعة",
+  "newBlankLabel": "ملصق فارغ",
+  "fromTemplate": "من قالب",
+  "importSlabel": "استيراد ملف .slabel",
+  "backupNow": "نسخة احتياطية",
+  "recentDesigns": "التصاميم الأخيرة",
+  "noDesignsYet": "لا توجد تصاميم بعد. ابدأ بملصق فارغ أو من قالب.",
+  "featuredTemplates": "قوالب مقترحة",
+  "seeAll": "عرض الكل",
+  "open": "فتح",
+  "delete": "حذف",
+  "rename": "إعادة تسمية",
+  "cancel": "إلغاء",
+  "ok": "موافق",
+  "save": "حفظ",
+  "create": "إنشاء",
+  "undo": "تراجع",
+  "redo": "إعادة",
+  "deletedDesign": "تم حذف التصميم",
+  "newLabelTitle": "ملصق جديد",
+  "labelName": "اسم الملصق",
+  "widthMm": "العرض (مم)",
+  "heightMm": "الارتفاع (مم)",
+  "invalidSize": "المقاس غير صالح (1–104 مم للعرض)",
+  "untitled": "ملصق بدون اسم",
+  "allCategories": "الكل",
+  "useTemplate": "استخدام القالب",
+  "editor": "المحرر",
+  "addText": "نص",
+  "addBarcode": "باركود",
+  "addQr": "QR",
+  "addRect": "مستطيل",
+  "addEllipse": "دائرة",
+  "addLine": "خط",
+  "newText": "نص جديد",
+  "layers": "الطبقات",
+  "inspector": "الخصائص",
+  "grid": "الشبكة",
+  "snap": "المحاذاة الذكية",
+  "zoomIn": "تكبير",
+  "zoomOut": "تصغير",
+  "zoomFit": "ملاءمة",
+  "alignLeft": "محاذاة لليسار",
+  "alignCenterH": "توسيط أفقي",
+  "alignRight": "محاذاة لليمين",
+  "alignTop": "محاذاة للأعلى",
+  "alignCenterV": "توسيط عمودي",
+  "alignBottom": "محاذاة للأسفل",
+  "distributeH": "توزيع أفقي",
+  "distributeV": "توزيع عمودي",
+  "bringToFront": "إلى الأمام",
+  "sendToBack": "إلى الخلف",
+  "bringForward": "تقديم خطوة",
+  "sendBackward": "تأخير خطوة",
+  "group": "تجميع",
+  "ungroup": "فك التجميع",
+  "lock": "قفل",
+  "unlock": "فتح القفل",
+  "duplicate": "تكرار",
+  "copy": "نسخ",
+  "paste": "لصق",
+  "noSelection": "اختر عنصراً لعرض خصائصه",
+  "multiSelection": "{count} عناصر محددة",
+  "@multiSelection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "labelSettings": "إعدادات الملصق",
+  "positionSize": "الموضع والحجم (مم)",
+  "rotation": "الدوران (°)",
+  "text": "النص",
+  "fontSize": "حجم الخط (pt)",
+  "bold": "عريض",
+  "italic": "مائل",
+  "textAlign": "المحاذاة",
+  "barcodeType": "نوع الباركود",
+  "barcodeData": "بيانات الباركود",
+  "showText": "إظهار النص",
+  "qrData": "محتوى QR",
+  "strokeWidth": "سمك الخط (مم)",
+  "fill": "تعبئة",
+  "cornerRadius": "نصف قطر الزاوية (مم)",
+  "dataBinding": "ربط البيانات",
+  "fieldName": "اسم الحقل",
+  "format": "التنسيق",
+  "invalidValue": "قيمة غير صالحة",
+  "invalidBarcode": "بيانات غير صالحة لهذا النوع",
+  "invalidFormat": "صيغة تنسيق غير معروفة",
+  "saving": "جارٍ الحفظ…",
+  "saved": "تم الحفظ",
+  "unsaved": "تغييرات غير محفوظة",
+  "saveError": "تعذر الحفظ",
+  "exportSlabel": "تصدير .slabel",
+  "exportedTo": "تم الحفظ في: {path}",
+  "@exportedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "barcodePreviewNote": "معاينة تقريبية — الرسم الفعلي للباركود في المرحلة 2",
+  "designNotFound": "التصميم غير موجود أو تالف",
+  "appearance": "المظهر",
+  "themeSystem": "حسب النظام",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "language": "اللغة",
+  "arabic": "العربية",
+  "english": "English",
+  "backupRestore": "النسخ الاحتياطي والاستعادة",
+  "exportBackup": "تصدير نسخة احتياطية",
+  "restoreBackup": "استعادة نسخة احتياطية",
+  "noBackups": "لا توجد نسخ احتياطية في مجلد التطبيق",
+  "restoreConfirm": "ستُستبدل كل البيانات الحالية بمحتوى النسخة ({designs} تصميم). هل تريد المتابعة؟",
+  "@restoreConfirm": {
+    "placeholders": {
+      "designs": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreDone": "تمت الاستعادة بنجاح",
+  "operationFailed": "فشلت العملية: {error}",
+  "@operationFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFolder": "مجلد الملفات: {path}",
+  "@backupFolder": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "about": "حول",
+  "aboutBody": "المرحلة 1 (النواة): المحرر والقوالب والحفظ. الطباعة الفعلية تأتي في المرحلة 2.",
+  "chooseFile": "اختر ملفاً",
+  "noSlabelFiles": "لا توجد ملفات .slabel في مجلد الاستيراد: {path}",
+  "@noSlabelFiles": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "importedDesign": "تم استيراد التصميم",
+  "elementsCount": "{count} عنصر",
+  "@elementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedElement": "العنصر مقفل",
+  "visible": "ظاهر",
+  "deleteElement": "حذف العنصر"
+}

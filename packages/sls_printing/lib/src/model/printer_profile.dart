@@ -1,0 +1,146 @@
+import 'package:meta/meta.dart';
+
+/// Printer command language. Only the enum exists in Phase 1; encoders
+/// arrive in Phase 2.
+enum PrinterLanguage { epl2, zpl, raster }
+
+/// How bytes reach the printer.
+enum TransportKind { winspool, usb, tcp, serial }
+
+/// Media sensing type.
+enum MediaType { gap, blackMark, continuous }
+
+/// Print direction (EPL2 `ZT` / `ZB`).
+enum PrintDirection { topFirst, bottomFirst }
+
+/// A physical printer known to the app.
+@immutable
+class PrinterInfo {
+  PrinterInfo({
+    required this.id,
+    required this.displayName,
+    required this.model,
+    required this.language,
+    required this.transport,
+    this.transportParams = const {},
+    required this.dpi,
+    required this.maxWidthDots,
+  }) {
+    if (id.isEmpty || displayName.trim().isEmpty) {
+      throw ArgumentError('id/name');
+    }
+    if (dpi < 100 || dpi > 1200) throw RangeError.range(dpi, 100, 1200, 'dpi');
+    if (maxWidthDots < 8 || maxWidthDots > 10000) {
+      throw RangeError.range(maxWidthDots, 8, 10000, 'maxWidthDots');
+    }
+  }
+
+  final String id;
+  final String displayName;
+  final String model;
+  final PrinterLanguage language;
+  final TransportKind transport;
+  final Map<String, String> transportParams;
+  final int dpi;
+  final int maxWidthDots;
+
+  /// Maximum printable width in hmm.
+  int get maxWidthHmm => (maxWidthDots * 2540 / dpi).floor();
+}
+
+/// Media and darkness settings for one printer + label stock. A snapshot of
+/// this is stored with every print job so reprints are identical.
+@immutable
+class PrinterProfile {
+  PrinterProfile({
+    required this.id,
+    required this.printerId,
+    required this.name,
+    this.media = MediaType.gap,
+    required this.widthHmm,
+    required this.heightHmm,
+    this.gapHmm = 300,
+    this.speed = 3,
+    this.density = 8,
+    this.direction = PrintDirection.topFirst,
+    this.offsetXDots = 0,
+    this.offsetYDots = 0,
+  }) {
+    if (widthHmm < 100 || heightHmm < 100) {
+      throw ArgumentError('label size too small');
+    }
+    if (gapHmm < 0 || gapHmm > 2000) {
+      throw RangeError.range(gapHmm, 0, 2000, 'gapHmm');
+    }
+    if (density < 0 || density > 15) {
+      throw RangeError.range(density, 0, 15, 'density');
+    }
+    if (speed < 1 || speed > 12) throw RangeError.range(speed, 1, 12, 'speed');
+    if (offsetXDots.abs() > 400 || offsetYDots.abs() > 400) {
+      throw ArgumentError('offset out of range');
+    }
+  }
+
+  final String id;
+  final String printerId;
+  final String name;
+  final MediaType media;
+  final int widthHmm;
+  final int heightHmm;
+  final int gapHmm;
+
+  /// Speed setting as the printer understands it (inches/second class).
+  final int speed;
+
+  /// Darkness 0–15 (EPL2 `D`).
+  final int density;
+  final PrintDirection direction;
+  final int offsetXDots;
+  final int offsetYDots;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'printerId': printerId,
+    'name': name,
+    'media': media.name,
+    'widthHmm': widthHmm,
+    'heightHmm': heightHmm,
+    'gapHmm': gapHmm,
+    'speed': speed,
+    'density': density,
+    'direction': direction.name,
+    'offsetXDots': offsetXDots,
+    'offsetYDots': offsetYDots,
+  };
+
+  factory PrinterProfile.fromJson(Map<String, Object?> j) {
+    T get<T>(String k) {
+      final v = j[k];
+      if (v is! T) throw FormatException('PrinterProfile.$k');
+      return v;
+    }
+
+    E en<E extends Enum>(String k, List<E> values) {
+      final n = get<String>(k);
+      return values.firstWhere(
+        (v) => v.name == n,
+        orElse: () => throw FormatException('PrinterProfile.$k'),
+      );
+    }
+
+    return PrinterProfile(
+      id: get<String>('id'),
+      printerId: get<String>('printerId'),
+      name: get<String>('name'),
+      media: en('media', MediaType.values),
+      widthHmm: get<int>('widthHmm'),
+      heightHmm: get<int>('heightHmm'),
+      gapHmm: get<int>('gapHmm'),
+      speed: get<int>('speed'),
+      density: get<int>('density'),
+      direction: en('direction', PrintDirection.values),
+      offsetXDots: get<int>('offsetXDots'),
+      offsetYDots: get<int>('offsetYDots'),
+    );
+  }
+}
