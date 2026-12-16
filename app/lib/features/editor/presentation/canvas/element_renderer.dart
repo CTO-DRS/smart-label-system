@@ -75,7 +75,9 @@ class ElementRenderer {
           fontSize: s.fontSizePt * hmmPerPt,
           fontWeight: s.bold ? FontWeight.bold : FontWeight.normal,
           fontStyle: s.italic ? FontStyle.italic : FontStyle.normal,
-          fontFamily: s.fontFamily,
+          // Bundled IBM Plex Sans Arabic unless the design names a font, so
+          // Arabic shapes the same on every device and in the print raster.
+          fontFamily: s.fontFamily ?? 'IBMPlexSansArabic',
           height: 1.15,
         ),
       ),

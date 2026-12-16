@@ -12,53 +12,75 @@ import '../application/data_import_service.dart';
 /// works on every platform without a file picker.
 Future<void> pasteAndImport(BuildContext context, WidgetRef ref) async {
   final l = AppLocalizations.of(context);
-  final text = TextEditingController();
-  final name = TextEditingController(text: l.pasteData);
-  final ok = await showDialog<bool>(
+  final r = await showDialog<(String, String)>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(l.pasteData),
-      content: SizedBox(
-        width: 520,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              key: const Key('paste-name'),
-              controller: name,
-              decoration: InputDecoration(labelText: l.sourceName),
-            ),
-            const SizedBox(height: SlsSpace.md),
-            TextField(
-              key: const Key('paste-text'),
-              controller: text,
-              minLines: 6,
-              maxLines: 12,
-              decoration: InputDecoration(hintText: l.pasteHint),
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-        FilledButton(
-          key: const Key('paste-ok'),
-          onPressed: () => Navigator.pop(ctx, true),
-          child: Text(l.importData),
-        ),
-      ],
-    ),
+    builder: (_) => const _PasteDialog(),
   );
-  final body = text.text;
-  final title = name.text.trim().isEmpty ? l.pasteData : name.text.trim();
-  text.dispose();
-  name.dispose();
-  if (ok != true || body.trim().isEmpty || !context.mounted) return;
+  if (r == null || r.$2.trim().isEmpty || !context.mounted) return;
+  final title = r.$1.trim().isEmpty ? l.pasteData : r.$1.trim();
   final messenger = ScaffoldMessenger.of(context);
   try {
-    final id = await ref.read(dataImportServiceProvider).importText(body, title);
+    final id = await ref.read(dataImportServiceProvider).importText(r.$2, title);
     if (context.mounted) context.go(Routes.dataSource(id));
   } on ImportException catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(l.operationFailed(e.code))));
+  }
+}
+
+/// Owns its controllers so they outlive the closing animation.
+class _PasteDialog extends StatefulWidget {
+  const _PasteDialog();
+  @override
+  State<_PasteDialog> createState() => _PasteDialogState();
+}
+
+class _PasteDialogState extends State<_PasteDialog> {
+  final _text = TextEditingController();
+  late final _name = TextEditingController(text: AppLocalizations.of(context).pasteData);
+
+  @override
+  void dispose() {
+    _text.dispose();
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l.pasteData),
+      content: SizedBox(
+        width: 520,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                key: const Key('paste-name'),
+                controller: _name,
+                decoration: InputDecoration(labelText: l.sourceName),
+              ),
+              const SizedBox(height: SlsSpace.md),
+              TextField(
+                key: const Key('paste-text'),
+                controller: _text,
+                minLines: 6,
+                maxLines: 12,
+                decoration: InputDecoration(hintText: l.pasteHint),
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
+        FilledButton(
+          key: const Key('paste-ok'),
+          onPressed: () => Navigator.pop(context, (_name.text, _text.text)),
+          child: Text(l.importData),
+        ),
+      ],
+    );
   }
 }

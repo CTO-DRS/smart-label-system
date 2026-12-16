@@ -30,23 +30,25 @@ class MmRulers extends StatelessWidget {
         textDirection: TextDirection.ltr,
         child: ListenableBuilder(
           listenable: view,
-          builder: (_, _) {
-            final v = view.view;
-            if (v == null) return const SizedBox.shrink();
-            return CustomPaint(
-              key: const Key('mm-rulers'),
-              size: Size.infinite,
-              painter: RulerPainter(
-                view: v,
-                w: canvasWidth,
-                h: canvasHeight,
-                selection: selection,
-                bg: c.surfaceContainer.withValues(alpha: 0.94),
-                fg: c.onSurfaceVariant,
-                accent: c.primary,
-              ),
-            );
-          },
+          builder: (_, _) => LayoutBuilder(
+            builder: (_, box) {
+              // Before the canvas has laid out once, use the same initial fit.
+              final v = view.view ?? ViewTransform.fit(canvasWidth, canvasHeight, box.biggest);
+              return CustomPaint(
+                key: const Key('mm-rulers'),
+                size: box.biggest,
+                painter: RulerPainter(
+                  view: v,
+                  w: canvasWidth,
+                  h: canvasHeight,
+                  selection: selection,
+                  bg: c.surfaceContainer.withValues(alpha: 0.94),
+                  fg: c.onSurfaceVariant,
+                  accent: c.primary,
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

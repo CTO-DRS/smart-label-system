@@ -38,9 +38,11 @@ class BatchSettings extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         section(l.dataSource, [
+          // Sources stream in after a deep link (?source=): only select an
+          // id that is in the list, and rebuild the field when it arrives.
           DropdownButtonFormField<String?>(
-            key: const Key('batch-source'),
-            initialValue: s.sourceId,
+            key: ValueKey('batch-source-${s.sourceId}-${sources.length}'),
+            initialValue: sources.any((x) => x.id == s.sourceId) ? s.sourceId : null,
             isExpanded: true,
             hint: Text(l.chooseDataSource),
             items: [
@@ -125,7 +127,9 @@ class BatchSettings extends ConsumerWidget {
         section(l.printers, [
           DropdownButtonFormField<String?>(
             key: const Key('batch-printer'),
-            initialValue: s.printer?.info.id,
+            initialValue: printers.any((p) => p.info.id == s.printer?.info.id)
+                ? s.printer?.info.id
+                : null,
             isExpanded: true,
             hint: Text(l.noPrinterSelected),
             items: [
