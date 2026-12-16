@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sls_core/sls_core.dart';
 import 'package:sls_layout/sls_layout.dart';
 
 import '../../../../designsystem/glass_surface.dart';
 import '../../../../shared/l10n/gen/app_localizations.dart';
 import '../../application/editor_controller.dart';
+import '../canvas/inline_text_editor.dart';
 
 /// Floating toolbar shown while something is selected.
 class ContextualToolbar extends ConsumerWidget {
@@ -35,6 +37,17 @@ class ContextualToolbar extends ConsumerWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (sel.length == 1 && sel.single is TextElement && !anyLocked) ...[
+              IconButton(
+                key: const Key('edit-text-inline'),
+                icon: const Icon(Icons.edit_note_rounded, size: 20),
+                tooltip: l.editText,
+                visualDensity: VisualDensity.compact,
+                onPressed: () =>
+                    ref.read(inlineEditProvider(designId).notifier).start(sel.single.id),
+              ),
+              const SizedBox(height: 24, child: VerticalDivider()),
+            ],
             b(Icons.align_horizontal_left, l.alignLeft, () => align(AlignMode.left)),
             b(Icons.align_horizontal_center, l.alignCenterH, () => align(AlignMode.centerH)),
             b(Icons.align_horizontal_right, l.alignRight, () => align(AlignMode.right)),

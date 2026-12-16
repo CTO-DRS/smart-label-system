@@ -15,12 +15,14 @@ class DataImportService {
   final FileStore? _files;
 
   static const folder = 'imports';
-  static const extensions = ['.xlsx', '.csv', '.tsv', '.txt', '.json'];
+  static const extensions = ['.xlsx', '.xls', '.csv', '.tsv', '.txt', '.json'];
 
   /// Parses by file extension (content sniffing for unknown ones).
   static ImportResult parse(String fileName, List<int> bytes) {
     final ext = p.extension(fileName).toLowerCase();
     final isZip = bytes.length > 4 && bytes[0] == 0x50 && bytes[1] == 0x4B;
+    if (XlsImporter.sniff(bytes)) return XlsImporter().importSync(bytes);
+    if (ext == '.xls') throw ImportException('xls.not_ole2');
     if (ext == '.xlsx' || isZip) return XlsxImporter().importSync(bytes);
     if (ext == '.json') return JsonImporter().importSync(bytes);
     return CsvImporter().importSync(bytes);

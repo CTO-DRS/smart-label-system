@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sls_core/sls_core.dart';
@@ -72,9 +73,8 @@ class DesignService {
     return doc.id;
   }
 
-  Future<File> exportSlabel(String designId) async {
-    final files = _files;
-    if (files == null) throw StateError('file store unavailable');
+  /// The `.slabel` bytes of a design and a suggested file name.
+  Future<({String name, Uint8List bytes})> encodeSlabel(String designId) async {
     final doc = await _designs.load(designId);
     if (doc == null) throw StateError('design not found');
     final assetIds = {
@@ -83,7 +83,15 @@ class DesignService {
     };
     final bytes = _pkg.encode(doc, assets: await _assets.getAll(assetIds));
     final name = '${FileStore.safeName(doc.name)}-${FileStore.timestamp(DateTime.now())}.slabel';
-    return files.writeAtomic('exports', name, bytes);
+    return (name: name, bytes: bytes);
+  }
+
+  /// Writes the `.slabel` into the app's `exports/` folder.
+  Future<File> exportSlabel(String designId) async {
+    final files = _files;
+    if (files == null) throw StateError('file store unavailable');
+    final e = await encodeSlabel(designId);
+    return files.writeAtomic('exports', e.name, e.bytes);
   }
 
   /// `.slabel` files the user placed in (or exported to) the app folder.

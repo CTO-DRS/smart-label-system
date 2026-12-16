@@ -30,7 +30,8 @@ String describe(LabelElement e, AppLocalizations l) {
   };
 }
 
-/// Elements top-most first, with lock/visibility toggles.
+/// Elements top-most first, with lock/visibility toggles. Drag the handle
+/// to change the stacking order (one undo step per drop).
 class LayersPanel extends ConsumerWidget {
   const LayersPanel({super.key, required this.designId});
   final String designId;
@@ -51,8 +52,11 @@ class LayersPanel extends ConsumerWidget {
           child: Text(l.layers, style: Theme.of(context).textTheme.titleSmall),
         ),
         Expanded(
-          child: ListView.builder(
+          child: ReorderableListView.builder(
+            buildDefaultDragHandles: false,
             itemCount: items.length,
+            onReorderItem: (from, to) =>
+                ctrl.run(MoveInPaintOrder(items[from].id, items.length - 1 - to)),
             itemBuilder: (context, i) {
               final e = items[i];
               final selected = s.selection.contains(e.id);
@@ -60,7 +64,24 @@ class LayersPanel extends ConsumerWidget {
                 key: ValueKey('layer-${e.id}'),
                 dense: true,
                 selected: selected,
-                leading: Icon(iconFor(e.kind), size: 20),
+                leading: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ReorderableDragStartListener(
+                      index: i,
+                      child: Tooltip(
+                        message: l.dragToReorder,
+                        child: Icon(
+                          Icons.drag_indicator_rounded,
+                          key: ValueKey('drag-handle-${e.id}'),
+                          size: 18,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Icon(iconFor(e.kind), size: 20),
+                  ],
+                ),
                 title: Text(describe(e, l), maxLines: 1, overflow: TextOverflow.ellipsis),
                 subtitle: e.groupId == null
                     ? null

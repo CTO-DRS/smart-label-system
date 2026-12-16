@@ -484,5 +484,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "slabelFiles": "ملفات التصميم (.slabel)",
+  "backupFiles": "النسخ الاحتياطية (.slbackup)",
+  "dataFiles": "ملفات البيانات (Excel / CSV / JSON)",
+  "imageFiles": "الصور (PNG / JPG)",
+  "addImage": "إدراج صورة",
+  "insert": "إدراج",
+  "imageOriginal": "الأصل",
+  "imagePrinted": "كما ستُطبع (203 نقطة/بوصة)",
+  "imageUnsupported": "صيغة غير مدعومة: اختر صورة PNG أو JPG",
+  "imageTooLarge": "الصورة أكبر من 20 ميغابايت",
+  "editText": "تحرير النص",
+  "dragToReorder": "اسحب لإعادة الترتيب"
 }

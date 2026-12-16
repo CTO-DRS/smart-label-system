@@ -8,7 +8,7 @@ import '../../../app/providers.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 
 /// Lists `.slabel` files found in the app's `imports/` and `exports/`
-/// folders. (A native file picker is not part of Phase 1.)
+/// folders. Fallback for platforms without a native file picker.
 Future<File?> showImportDialog(BuildContext context, List<File> files, WidgetRef ref) {
   final l = AppLocalizations.of(context);
   final root = ref.read(fileStoreProvider)?.dir('imports').path ?? '-';

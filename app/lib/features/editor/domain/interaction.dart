@@ -97,3 +97,40 @@ double angleTo(Frame f, double px, double py, {double? step}) {
   if (step != null && step > 0) deg = (deg / step).round() * step;
   return normalizeRotation(deg);
 }
+
+/// Axis-aligned world bounds of a (possibly rotated) frame.
+(double, double, double, double) worldBounds(Frame f) {
+  if (f.rotation == 0) {
+    return (f.x.toDouble(), f.y.toDouble(), f.right.toDouble(), f.bottom.toDouble());
+  }
+  final pts = [
+    localToWorld(f, f.left.toDouble(), f.top.toDouble()),
+    localToWorld(f, f.right.toDouble(), f.top.toDouble()),
+    localToWorld(f, f.right.toDouble(), f.bottom.toDouble()),
+    localToWorld(f, f.left.toDouble(), f.bottom.toDouble()),
+  ];
+  return (
+    pts.map((p) => p.$1).reduce(math.min),
+    pts.map((p) => p.$2).reduce(math.min),
+    pts.map((p) => p.$1).reduce(math.max),
+    pts.map((p) => p.$2).reduce(math.max),
+  );
+}
+
+/// Box (marquee) selection: ids of visible elements whose bounds touch the
+/// rectangle spanned by two document points (drag direction does not matter).
+Set<String> elementsInRect(LabelDocument doc, double x0, double y0, double x1, double y1) {
+  final l = math.min(x0, x1), r = math.max(x0, x1);
+  final t = math.min(y0, y1), b = math.max(y0, y1);
+  return {
+    for (final e in doc.elements)
+      if (e.visible)
+        if (worldBounds(e.frame) case (
+          final el,
+          final et,
+          final er,
+          final eb,
+        ) when el <= r && er >= l && et <= b && eb >= t)
+          e.id,
+  };
+}

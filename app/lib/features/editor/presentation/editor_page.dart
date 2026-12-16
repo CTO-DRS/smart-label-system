@@ -4,11 +4,15 @@ import 'package:go_router/go_router.dart';
 
 import '../../../designsystem/components.dart';
 import '../../../designsystem/tokens.dart';
+import '../../../shared/files/file_access.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../assistant/presentation/review_panel.dart';
 import '../../designs/design_service.dart';
 import '../application/editor_controller.dart';
+import 'package:sls_core/sls_core.dart';
+
 import 'canvas/canvas_view_controller.dart';
+import 'canvas/inline_text_editor.dart';
 import 'canvas/canvas_area.dart';
 import 'panels/inspector_panel.dart';
 import 'panels/layers_panel.dart';
@@ -65,10 +69,29 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
     final messenger = ScaffoldMessenger.of(context);
     try {
       await _ctrl.flush();
-      final f = await ref.read(designServiceProvider).exportSlabel(widget.designId);
-      messenger.showSnackBar(SnackBar(content: Text(l.exportedTo(f.path))));
+      final e = await ref.read(designServiceProvider).encodeSlabel(widget.designId);
+      final saved = await ref
+          .read(fileAccessProvider)
+          .save(
+            suggestedName: e.name,
+            label: l.slabelFiles,
+            extensions: const ['slabel'],
+            bytes: e.bytes,
+            folder: 'exports',
+          );
+      if (saved != null) messenger.showSnackBar(SnackBar(content: Text(l.exportedTo(saved.path))));
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(l.operationFailed('$e'))));
+    }
+  }
+
+  /// Opens the in-place editor when exactly one unlocked text is selected.
+  void _editSelectedText() {
+    final sel = ref.read(editorControllerProvider(widget.designId)).editor?.selectedElements;
+    if (sel == null || sel.length != 1) return;
+    final e = sel.single;
+    if (e is TextElement && !e.locked) {
+      ref.read(inlineEditProvider(widget.designId).notifier).start(e.id);
     }
   }
 
@@ -162,6 +185,7 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
           ctrl: _ctrl,
           view: _view,
           focusNode: _focus,
+          onEditText: _editSelectedText,
           child: wide ? _wideBody() : _narrowBody(l),
         ),
       },

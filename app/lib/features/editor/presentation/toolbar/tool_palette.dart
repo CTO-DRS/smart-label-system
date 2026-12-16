@@ -8,6 +8,7 @@ import '../../../../shared/l10n/gen/app_localizations.dart';
 import '../../application/editor_controller.dart';
 import '../../application/element_factory.dart';
 import '../canvas/canvas_view_controller.dart';
+import '../image_insert.dart';
 
 /// Floating frosted tool palette over the canvas: insert tools, then view
 /// tools (zoom, grid, snap, rulers). Vertical on wide screens, a scrollable
@@ -62,6 +63,12 @@ class ToolPalette extends ConsumerWidget {
     final children = [
       for (final (k, i, t) in add)
         tool(Key('add-${k.name}'), i, t, () => ctrl.add(k, sampleText: l.newText)),
+      tool(
+        const Key('add-image'),
+        Icons.add_photo_alternate_outlined,
+        l.addImage,
+        () => insertImageFlow(context, ref, designId),
+      ),
       divider,
       tool(const Key('tool-zoom-out'), Icons.zoom_out_rounded, l.zoomOut, () => view.zoomBy(0.8)),
       tool(const Key('tool-zoom-fit'), Icons.fit_screen_rounded, l.zoomFit, view.fit),

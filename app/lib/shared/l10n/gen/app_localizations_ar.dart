@@ -889,4 +889,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String reviewCount(int count) {
     return '$count ملاحظة';
   }
+
+  @override
+  String get slabelFiles => 'ملفات التصميم (.slabel)';
+
+  @override
+  String get backupFiles => 'النسخ الاحتياطية (.slbackup)';
+
+  @override
+  String get dataFiles => 'ملفات البيانات (Excel / CSV / JSON)';
+
+  @override
+  String get imageFiles => 'الصور (PNG / JPG)';
+
+  @override
+  String get addImage => 'إدراج صورة';
+
+  @override
+  String get insert => 'إدراج';
+
+  @override
+  String get imageOriginal => 'الأصل';
+
+  @override
+  String get imagePrinted => 'كما ستُطبع (203 نقطة/بوصة)';
+
+  @override
+  String get imageUnsupported => 'صيغة غير مدعومة: اختر صورة PNG أو JPG';
+
+  @override
+  String get imageTooLarge => 'الصورة أكبر من 20 ميغابايت';
+
+  @override
+  String get editText => 'تحرير النص';
+
+  @override
+  String get dragToReorder => 'اسحب لإعادة الترتيب';
 }

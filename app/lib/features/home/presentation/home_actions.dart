@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sls_layout/sls_layout.dart';
 
 import '../../../app/router.dart';
+import '../../../shared/files/file_access.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../designs/design_service.dart';
 import '../../settings/application/backup_actions.dart';
@@ -39,12 +40,26 @@ class HomeActions {
 
   Future<void> importSlabel() async {
     final svc = ref.read(designServiceProvider);
-    final files = await svc.importCandidates();
-    if (!context.mounted) return;
-    final file = await showImportDialog(context, files, ref);
-    if (file == null) return;
+    List<int>? bytes;
     try {
-      final id = await svc.importSlabel(await file.readAsBytes());
+      final picked = await ref
+          .read(fileAccessProvider)
+          .open(label: l.slabelFiles, extensions: const ['slabel']);
+      if (picked == null) return;
+      bytes = picked.bytes;
+    } on PickerUnavailable {
+      // No native dialog on this platform: list the app folder instead.
+      final files = await svc.importCandidates();
+      if (!context.mounted) return;
+      final file = await showImportDialog(context, files, ref);
+      if (file == null) return;
+      bytes = await file.readAsBytes();
+    } catch (e) {
+      _toast(l.operationFailed('$e'));
+      return;
+    }
+    try {
+      final id = await svc.importSlabel(bytes);
       _toast(l.importedDesign);
       if (context.mounted) context.go(Routes.editor(id));
     } catch (e) {

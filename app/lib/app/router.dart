@@ -27,9 +27,13 @@ abstract final class Routes {
   static String dataSource(String id) => '/data/$id';
 }
 
+/// First screen; bootstrap overrides it to open a design passed on the
+/// command line (double-clicked `.slabel` file).
+final initialLocationProvider = Provider<String>((ref) => Routes.home);
+
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
-    initialLocation: Routes.home,
+    initialLocation: ref.read(initialLocationProvider),
     routes: [
       ShellRoute(
         builder: (context, state, child) => AppShell(location: state.uri.path, child: child),

@@ -9,6 +9,7 @@ import '../../../data/repositories/data_source_repository.dart';
 import '../../../designsystem/brand.dart';
 import '../../../designsystem/illustrations.dart';
 import '../../../designsystem/tokens.dart';
+import '../../../shared/files/file_access.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/data_import_service.dart';
 import 'paste_dialog.dart';
@@ -35,7 +36,7 @@ class DataSourcesPage extends ConsumerWidget {
             key: const Key('data-import'),
             tooltip: l.importFile,
             icon: const Icon(Icons.upload_file_rounded),
-            onPressed: () => importFromFolder(context, ref),
+            onPressed: () => importDataFile(context, ref),
           ),
         ],
       ),
@@ -59,6 +60,43 @@ class DataSourcesPage extends ConsumerWidget {
               ),
       ),
     );
+  }
+}
+
+/// Opens the native file dialog (Excel / CSV / JSON); falls back to the app
+/// imports folder where no native dialog exists.
+Future<void> importDataFile(BuildContext context, WidgetRef ref) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  PickedFile? picked;
+  try {
+    picked = await ref
+        .read(fileAccessProvider)
+        .open(
+          label: l.dataFiles,
+          extensions: [for (final e in DataImportService.extensions) e.substring(1)],
+        );
+  } on PickerUnavailable {
+    if (context.mounted) await importFromFolder(context, ref);
+    return;
+  } on Object catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text(l.operationFailed('$e'))));
+    return;
+  }
+  if (picked == null || !context.mounted) return;
+  await _importBytes(context, ref, picked.name, picked.bytes);
+}
+
+Future<void> _importBytes(BuildContext context, WidgetRef ref, String name, List<int> bytes) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    final id = await ref.read(dataImportServiceProvider).importBytes(name, bytes);
+    if (context.mounted) context.go(Routes.dataSource(id));
+  } on ImportException catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text(l.operationFailed(e.code))));
+  } on Object catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text(l.operationFailed('$e'))));
   }
 }
 
@@ -87,16 +125,8 @@ Future<void> importFromFolder(BuildContext context, WidgetRef ref) async {
     ),
   );
   if (file == null || !context.mounted) return;
-  final messenger = ScaffoldMessenger.of(context);
-  try {
-    final match = files.firstWhere((f) => f.path == file);
-    final id = await svc.importBytes(p.basename(file), await match.readAsBytes());
-    if (context.mounted) context.go(Routes.dataSource(id));
-  } on ImportException catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text(l.operationFailed(e.code))));
-  } on Object catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text(l.operationFailed('$e'))));
-  }
+  final bytes = await files.firstWhere((f) => f.path == file).readAsBytes();
+  if (context.mounted) await _importBytes(context, ref, p.basename(file), bytes);
 }
 
 class _Empty extends StatelessWidget {

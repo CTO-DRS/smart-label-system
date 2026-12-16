@@ -29,7 +29,18 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
         bottom: false,
         child: Column(
           children: [
-            PageHeader(title: l.templates, subtitle: l.templatesCount(TemplateCatalog.all.length)),
+            PageHeader(
+              title: l.templates,
+              subtitle: l.templatesCount(TemplateCatalog.all.length),
+              actions: [
+                IconButton(
+                  key: const Key('import-slabel'),
+                  tooltip: l.importSlabel,
+                  icon: const Icon(Icons.file_open_outlined),
+                  onPressed: actions.importSlabel,
+                ),
+              ],
+            ),
             SizedBox(
               height: 52,
               child: ListView(

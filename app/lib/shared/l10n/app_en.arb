@@ -273,5 +273,17 @@
   "assistantExample3": "shelf label 58x40 with name, price and serial",
   "unbind": "Unbind",
   "review": "Review",
-  "reviewCount": "{count} notes"
+  "reviewCount": "{count} notes",
+  "slabelFiles": "Label designs (.slabel)",
+  "backupFiles": "Backups (.slbackup)",
+  "dataFiles": "Data files (Excel / CSV / JSON)",
+  "imageFiles": "Images (PNG / JPG)",
+  "addImage": "Insert image",
+  "insert": "Insert",
+  "imageOriginal": "Original",
+  "imagePrinted": "As printed (203 dpi)",
+  "imageUnsupported": "Unsupported file: choose a PNG or JPG image",
+  "imageTooLarge": "The image is larger than 20 MB",
+  "editText": "Edit text",
+  "dragToReorder": "Drag to reorder"
 }

@@ -1,19 +1,29 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:sls_core/sls_core.dart';
+import 'package:sls_layout/sls_layout.dart';
+
+import '../../../../shared/l10n/gen/app_localizations.dart';
 import '../../application/editor_controller.dart';
+import '../../domain/interaction.dart';
+import '../panels/inspector_kinds.dart' show elementError;
 import 'asset_images.dart';
 import 'canvas_view_controller.dart';
+import 'inline_text_editor.dart';
 import 'label_painter.dart';
 import 'selection_overlay.dart';
 import 'view_transform.dart';
 
-enum _Mode { none, move, pan, zoom }
+enum _Mode { none, move, pan, zoom, marquee }
 
-/// Interactive label canvas: zoom/pan (wheel, pinch, drag on empty space),
-/// tap to select, drag to move with snapping, handles to resize/rotate.
+/// Interactive label canvas: zoom/pan (wheel, pinch, touch drag on empty
+/// space; mouse drag with Space or Alt held), tap to select, mouse drag on
+/// empty space for box selection, drag to move with snapping, handles to
+/// resize/rotate, double tap on a text to edit it in place.
 class EditorCanvas extends ConsumerStatefulWidget {
   const EditorCanvas({super.key, required this.designId, required this.view});
   final String designId;
@@ -27,6 +37,11 @@ class _EditorCanvasState extends ConsumerState<EditorCanvas> {
   _Mode _mode = _Mode.none;
   ViewTransform? _startView;
   Offset _startFocal = Offset.zero;
+  Offset? _marqueeA, _marqueeB;
+
+  /// Where the pointer went down; scale gestures only start after the touch
+  /// slop, so the box selection must start here, not at the start event.
+  Offset? _down;
 
   EditorController get _ctrl => ref.read(editorControllerProvider(widget.designId).notifier);
 
@@ -52,6 +67,11 @@ class _EditorCanvasState extends ConsumerState<EditorCanvas> {
     return box?.globalToLocal(global) ?? global;
   }
 
+  bool get _panKeyHeld {
+    final keys = HardwareKeyboard.instance.logicalKeysPressed;
+    return keys.contains(LogicalKeyboardKey.space) || HardwareKeyboard.instance.isAltPressed;
+  }
+
   void _onScaleStart(ScaleStartDetails d, ViewTransform v) {
     _startView = v;
     _startFocal = d.localFocalPoint;
@@ -59,8 +79,20 @@ class _EditorCanvasState extends ConsumerState<EditorCanvas> {
       _mode = _Mode.zoom;
       return;
     }
-    final (x, y) = v.toDoc(d.localFocalPoint);
+    final origin = _down ?? d.localFocalPoint;
+    final (x, y) = v.toDoc(origin);
     final s = ref.read(editorControllerProvider(widget.designId));
+    final doc = s.document;
+    final onEmpty = doc == null || hitTest(doc, x, y, tolerance: 6 / v.scale) == null;
+    if (onEmpty && d.kind == PointerDeviceKind.mouse && !_panKeyHeld) {
+      if (!_additive) _ctrl.clearSelection();
+      setState(() {
+        _marqueeA = origin;
+        _marqueeB = d.localFocalPoint;
+      });
+      _mode = _Mode.marquee;
+      return;
+    }
     final hit = _ctrl.selectAt(x, y, additive: false, tolerance: 6 / v.scale);
     if (hit != null && !hit.locked && s.document != null) {
       _ctrl.beginMove();
@@ -79,14 +111,49 @@ class _EditorCanvasState extends ConsumerState<EditorCanvas> {
       case _Mode.zoom:
         final start = _startView ?? v;
         widget.view.set(start.zoomAt(_startFocal, d.scale).pan(d.localFocalPoint - _startFocal));
+      case _Mode.marquee:
+        setState(() => _marqueeB = d.localFocalPoint);
       case _Mode.none:
         break;
     }
   }
 
-  void _onScaleEnd() {
+  void _onScaleEnd(ViewTransform v) {
     if (_mode == _Mode.move) _ctrl.endGesture();
+    final a = _marqueeA, b = _marqueeB;
+    final doc = ref.read(editorControllerProvider(widget.designId)).document;
+    if (_mode == _Mode.marquee && a != null && b != null && doc != null) {
+      if ((a - b).distance > 3) {
+        final (x0, y0) = v.toDoc(a);
+        final (x1, y1) = v.toDoc(b);
+        final ids = elementsInRect(doc, x0, y0, x1, y1);
+        if (ids.isNotEmpty) _ctrl.select(ids, additive: _additive);
+      }
+      setState(() => _marqueeA = _marqueeB = null);
+    }
     _mode = _Mode.none;
+  }
+
+  void _onTapUp(TapUpDetails d, ViewTransform v) {
+    final (x, y) = v.toDoc(d.localPosition);
+    final hit = _ctrl.selectAt(x, y, additive: _additive, tolerance: 6 / v.scale);
+    final edit = ref.read(inlineEditProvider(widget.designId).notifier);
+    if (edit.isSecondTap(hit?.id, SchedulerBinding.instance.currentSystemFrameTimeStamp) && hit is TextElement && !hit.locked) {
+      edit.start(hit.id);
+    }
+  }
+
+  void _commitText(TextElement e, String text) {
+    ref.read(inlineEditProvider(widget.designId).notifier).stop();
+    final doc = ref.read(editorControllerProvider(widget.designId)).document;
+    if (doc == null || text == e.text) return;
+    final next = e.copyWith(text: text);
+    if (elementError(doc, next) != null) {
+      final l = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.invalidValue)));
+      return;
+    }
+    _ctrl.run(UpdateElements([next]));
   }
 
   void _onPointerSignal(PointerSignalEvent e, ViewTransform v) {
@@ -113,21 +180,23 @@ class _EditorCanvasState extends ConsumerState<EditorCanvas> {
         widget.view.attach(box.biggest, doc.canvas.width, doc.canvas.height);
         final v = widget.view.view!;
         final selected = s.editor!.selectedElements;
+        final editId = ref.watch(inlineEditProvider(widget.designId));
+        final editEl = editId == null ? null : doc.elementById(editId);
+        final editing = editEl is TextElement ? editEl : null;
+        final c = Theme.of(context).colorScheme;
         return ClipRect(
           child: Stack(
             children: [
               Positioned.fill(
                 child: Listener(
                   onPointerSignal: (e) => _onPointerSignal(e, v),
+                  onPointerDown: (e) => _down = e.localPosition,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTapUp: (d) {
-                      final (x, y) = v.toDoc(d.localPosition);
-                      _ctrl.selectAt(x, y, additive: _additive, tolerance: 6 / v.scale);
-                    },
+                    onTapUp: (d) => _onTapUp(d, v),
                     onScaleStart: (d) => _onScaleStart(d, v),
                     onScaleUpdate: (d) => _onScaleUpdate(d, v),
-                    onScaleEnd: (_) => _onScaleEnd(),
+                    onScaleEnd: (_) => _onScaleEnd(v),
                     child: CustomPaint(
                       key: const Key('label-canvas'),
                       painter: LabelPainter(
@@ -155,6 +224,31 @@ class _EditorCanvasState extends ConsumerState<EditorCanvas> {
                   onGestureEnd: _ctrl.endGesture,
                 ),
               ),
+              if (_marqueeA != null && _marqueeB != null)
+                Positioned.fromRect(
+                  rect: Rect.fromPoints(_marqueeA!, _marqueeB!),
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      key: const Key('marquee'),
+                      decoration: BoxDecoration(
+                        color: c.primary.withValues(alpha: 0.10),
+                        border: Border.all(color: c.primary),
+                      ),
+                    ),
+                  ),
+                ),
+              if (editing != null)
+                InlineTextEditor(
+                  key: ValueKey('inline-${editing.id}'),
+                  element: editing,
+                  rect: Rect.fromPoints(
+                    v.toScreen(editing.frame.left, editing.frame.top),
+                    v.toScreen(editing.frame.right, editing.frame.bottom),
+                  ),
+                  fontPx: editing.style.fontSizePt * hmmPerPoint * v.scale,
+                  onCommit: (t) => _commitText(editing, t),
+                  onCancel: ref.read(inlineEditProvider(widget.designId).notifier).stop,
+                ),
             ],
           ),
         );

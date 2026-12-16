@@ -889,4 +889,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String reviewCount(int count) {
     return '$count notes';
   }
+
+  @override
+  String get slabelFiles => 'Label designs (.slabel)';
+
+  @override
+  String get backupFiles => 'Backups (.slbackup)';
+
+  @override
+  String get dataFiles => 'Data files (Excel / CSV / JSON)';
+
+  @override
+  String get imageFiles => 'Images (PNG / JPG)';
+
+  @override
+  String get addImage => 'Insert image';
+
+  @override
+  String get insert => 'Insert';
+
+  @override
+  String get imageOriginal => 'Original';
+
+  @override
+  String get imagePrinted => 'As printed (203 dpi)';
+
+  @override
+  String get imageUnsupported => 'Unsupported file: choose a PNG or JPG image';
+
+  @override
+  String get imageTooLarge => 'The image is larger than 20 MB';
+
+  @override
+  String get editText => 'Edit text';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

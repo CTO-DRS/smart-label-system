@@ -130,6 +130,23 @@ class EditorController extends Notifier<EditorViewState> {
   void add(NewElementKind kind, {String sampleText = 'Text'}) =>
       run(AddElement(_factory.create(kind, engine.document.canvas, sampleText: sampleText)));
 
+  /// Stores [asset] and adds an image element sized from its pixel size
+  /// (aspect kept, centred). Returns the new element id.
+  Future<String> addImage(LabelAsset asset, int pxWidth, int pxHeight) async {
+    await ref.read(assetRepositoryProvider).put(asset);
+    final id = engine.ids.next('el');
+    final frame = imageFrameFor(pxWidth, pxHeight, engine.document.canvas);
+    run(
+      AddElement(
+        ImageElement(
+          ElementCommon(id: id, frame: frame),
+          assetId: asset.id,
+        ),
+      ),
+    );
+    return id;
+  }
+
   void deleteSelection() => _changed(engine.deleteSelection());
   void duplicateSelection() => _changed(engine.duplicateSelection());
   void groupSelection() => _changed(engine.groupSelection());

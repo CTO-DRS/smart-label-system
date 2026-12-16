@@ -4,6 +4,7 @@ import 'package:path/path.dart' as p;
 
 import '../../../app/providers.dart';
 import '../../../data/backup/file_store.dart';
+import '../../../shared/files/file_access.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 
 /// Backup export/restore flows (UI glue over [BackupService] + [FileStore]).
@@ -16,22 +17,37 @@ class BackupActions {
   void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
   Future<void> export() async {
-    final files = ref.read(fileStoreProvider);
     try {
       final bytes = await ref.read(backupServiceProvider).export();
-      if (files == null) throw StateError('no file store');
-      final f = await files.writeAtomic(
-        'backups',
-        'sls-${FileStore.timestamp(DateTime.now())}.slbackup',
-        bytes,
-      );
-      if (context.mounted) _toast(l.exportedTo(f.path));
+      final saved = await ref
+          .read(fileAccessProvider)
+          .save(
+            suggestedName: 'sls-${FileStore.timestamp(DateTime.now())}.slbackup',
+            label: l.backupFiles,
+            extensions: const ['slbackup'],
+            bytes: bytes,
+            folder: 'backups',
+          );
+      if (saved != null && context.mounted) _toast(l.exportedTo(saved.path));
     } catch (e) {
       if (context.mounted) _toast(l.operationFailed('$e'));
     }
   }
 
   Future<void> restore() async {
+    try {
+      final picked = await ref
+          .read(fileAccessProvider)
+          .open(label: l.backupFiles, extensions: const ['slbackup']);
+      if (picked != null) await _restoreBytes(picked.bytes);
+    } on PickerUnavailable {
+      await _restoreFromFolder();
+    } catch (e) {
+      if (context.mounted) _toast(l.operationFailed('$e'));
+    }
+  }
+
+  Future<void> _restoreFromFolder() async {
     final files = ref.read(fileStoreProvider);
     if (files == null) return;
     final list = await files.list('backups', '.slbackup');
@@ -60,9 +76,13 @@ class BackupActions {
       ),
     );
     if (chosen == null || !context.mounted) return;
+    await _restoreBytes(await list.firstWhere((f) => f.path == chosen).readAsBytes());
+  }
+
+  Future<void> _restoreBytes(List<int> bytes) async {
+    if (!context.mounted) return;
     final svc = ref.read(backupServiceProvider);
     try {
-      final bytes = await list.firstWhere((f) => f.path == chosen).readAsBytes();
       final summary = svc.inspect(bytes);
       if (!context.mounted) return;
       final ok = await showDialog<bool>(

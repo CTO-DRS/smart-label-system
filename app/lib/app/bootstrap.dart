@@ -8,14 +8,39 @@ import 'package:path_provider/path_provider.dart';
 
 import '../data/backup/file_store.dart';
 import '../data/db/database.dart';
+import '../data/repositories/asset_repository.dart';
+import '../data/repositories/audit_repository.dart';
+import '../data/repositories/design_repository.dart';
 import '../data/repositories/settings_repository.dart';
+import '../features/designs/design_service.dart';
 import '../shared/logging/app_logger.dart';
 import 'app.dart';
 import 'app_settings.dart';
 import 'providers.dart';
+import 'router.dart';
+
+/// Imports a `.slabel` given on the command line (Windows file association:
+/// `SmartLabel.exe "<file>"`) and returns the new design id. Bad files are
+/// logged and ignored so the app still starts.
+Future<String?> openLaunchFile(AppDatabase db, List<String> args) async {
+  final path = args.where((a) => a.toLowerCase().endsWith('.slabel')).firstOrNull;
+  if (path == null) return null;
+  try {
+    final bytes = await File(path).readAsBytes();
+    final audit = AuditRepository(db);
+    return await DesignService(
+      DesignRepository(db, audit),
+      AssetRepository(db),
+      null,
+    ).importSlabel(bytes);
+  } catch (e, st) {
+    AppLogger.instance.error('could not open $path', e, st);
+    return null;
+  }
+}
 
 /// Opens the local database and file store, reads settings, starts the app.
-Future<void> bootstrap() async {
+Future<void> bootstrap([List<String> args = const []]) async {
   WidgetsFlutterBinding.ensureInitialized();
   FlutterError.onError = (d) {
     AppLogger.instance.error('flutter error', d.exception, d.stack);
@@ -26,6 +51,7 @@ Future<void> bootstrap() async {
   await root.create(recursive: true);
   final db = AppDatabase(NativeDatabase.createInBackground(File(p.join(root.path, 'sls.sqlite'))));
   final settings = await loadAppSettings(SettingsRepository(db));
+  final opened = await openLaunchFile(db, args);
   AppLogger.instance.info('started; data folder ${root.path}');
   runApp(
     ProviderScope(
@@ -33,6 +59,7 @@ Future<void> bootstrap() async {
         databaseProvider.overrideWithValue(db),
         fileStoreProvider.overrideWithValue(FileStore(root)),
         initialSettingsProvider.overrideWithValue(settings),
+        if (opened != null) initialLocationProvider.overrideWithValue(Routes.editor(opened)),
       ],
       child: const SlsApp(),
     ),

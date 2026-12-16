@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sls_app/app/app.dart';
 import 'package:sls_app/app/app_settings.dart';
@@ -14,6 +15,7 @@ Future<AppDatabase> pumpApp(
   Size size = const Size(1400, 900),
   AppSettings settings = const AppSettings(),
   AppDatabase? db,
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -24,6 +26,7 @@ Future<AppDatabase> pumpApp(
       overrides: [
         databaseProvider.overrideWithValue(database),
         initialSettingsProvider.overrideWithValue(settings),
+        ...overrides,
       ],
       child: const SlsApp(),
     ),

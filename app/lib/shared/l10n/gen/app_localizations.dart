@@ -1736,6 +1736,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{count} ملاحظة'**
   String reviewCount(int count);
+
+  /// No description provided for @slabelFiles.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفات التصميم (.slabel)'**
+  String get slabelFiles;
+
+  /// No description provided for @backupFiles.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخ الاحتياطية (.slbackup)'**
+  String get backupFiles;
+
+  /// No description provided for @dataFiles.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفات البيانات (Excel / CSV / JSON)'**
+  String get dataFiles;
+
+  /// No description provided for @imageFiles.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصور (PNG / JPG)'**
+  String get imageFiles;
+
+  /// No description provided for @addImage.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدراج صورة'**
+  String get addImage;
+
+  /// No description provided for @insert.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدراج'**
+  String get insert;
+
+  /// No description provided for @imageOriginal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأصل'**
+  String get imageOriginal;
+
+  /// No description provided for @imagePrinted.
+  ///
+  /// In ar, this message translates to:
+  /// **'كما ستُطبع (203 نقطة/بوصة)'**
+  String get imagePrinted;
+
+  /// No description provided for @imageUnsupported.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيغة غير مدعومة: اختر صورة PNG أو JPG'**
+  String get imageUnsupported;
+
+  /// No description provided for @imageTooLarge.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصورة أكبر من 20 ميغابايت'**
+  String get imageTooLarge;
+
+  /// No description provided for @editText.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحرير النص'**
+  String get editText;
+
+  /// No description provided for @dragToReorder.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسحب لإعادة الترتيب'**
+  String get dragToReorder;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
