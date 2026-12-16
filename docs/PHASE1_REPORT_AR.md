@@ -1,6 +1,6 @@
 # Smart Label System — تقرير المرحلة 1 (النواة)
 
-> التاريخ: 2026-12-16 · المستودع: `CTO-DRS/smart-label-system` (خاص) · الفرع `main`
+> التاريخ: 2026-12-16 · المستودع: `CTO-DRS/smart-label-system` (عام؛ كان خاصاً عند كتابة التقرير ثم صار عاماً) · الفرع `main`
 > هذا التقرير لا يذكر شيئاً على أنه يعمل إلا إذا شُغّل فعلاً. ما لم يُشغَّل مذكور صراحة.
 
 ## 1. الملخص
@@ -32,7 +32,7 @@
 |---|---|
 | `flutter build apk --debug` محلياً (arm64) | **نجح** بعد التفاف بيئي: الجهاز المحلي aarch64، وأدوات NDK/CMake من Google لـ x86 فقط، فتعذّر بناء الإضافة `jni` التي يعتمد عليها `path_provider_android 2.3.1`. في نسخة بناء مؤقتة خارج المستودع ثُبّت `path_provider_android: 2.2.23` (لا يحتاج jni) وأُبقيت رموز التصحيح. الناتج `app-debug.apk` (حجمه ~685MB لأنه Debug غير مُجرَّد من الرموز). **لم يُثبَّت ولم يُشغَّل على جهاز حقيقي.** المستودع نفسه لم يُعدَّل بهذا الالتفاف. |
 | بناء Windows | لا يمكن على Linux. أُضيفت وظيفة `build-windows` على `windows-latest` في CI. |
-| GitHub Actions (`.github/workflows/ci.yml`) | **لم يعمل.** شُغّل تلقائياً بعد الدفع، فرفضه GitHub قبل البدء برسالة: *"The job was not started because recent account payments have failed or your spending limit needs to be increased"*. أي أن الحساب يحتاج تصحيح الفوترة (المستودع خاص، ودقائق Actions للمستودعات الخاصة مرتبطة بالفوترة). لذلك **لا توجد نتيجة CI** ولا بناء Windows مُتحقق منه بعد. |
+| GitHub Actions (`.github/workflows/ci.yml`) | **لم يعمل.** شُغّل تلقائياً بعد الدفع، فرفضه GitHub قبل البدء برسالة: *"The job was not started because recent account payments have failed or your spending limit needs to be increased"*. أي أن الحساب يحتاج تصحيح الفوترة (المستودع خاص، ودقائق Actions للمستودعات الخاصة مرتبطة بالفوترة). لذلك **لا توجد نتيجة CI** ولا بناء Windows مُتحقق منه بعد. **تحديث:** جُعل المستودع عاماً بعد ذلك، فصار CI يعمل مجاناً وكل وظائفه خضراء (انظر تقريري المرحلتين 2 و 3). |
 
 ## 4. ما بُني
 ### الحزم الخالصة
