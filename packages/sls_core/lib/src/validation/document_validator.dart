@@ -45,7 +45,7 @@ abstract final class Limits {
   static const int maxOutside = 100000;
 }
 
-final RegExp _fieldName = RegExp(r'^[\p{L}_][\p{L}\p{N}_.\-]{0,63}$', unicode: true);
+final RegExp _fieldName = RegExp(r'^\$?[\p{L}_][\p{L}\p{N}_.\-]{0,63}$', unicode: true);
 final RegExp _sha256Hex = RegExp(r'^[0-9a-f]{64}$');
 
 /// Validates a [LabelDocument]. Never throws; returns the list of issues.

@@ -1,6 +1,8 @@
 import 'package:meta/meta.dart';
 import 'package:sls_core/sls_core.dart';
 
+import '../variables/merge_context.dart';
+import '../variables/template_text.dart';
 import 'formatters.dart';
 
 @immutable
@@ -27,28 +29,59 @@ class MergeResult {
 
 /// Fills bound elements of a template document from a data record.
 ///
-/// Only text, barcode and QR elements take bound values; the binding of any
-/// other kind is ignored. Field names may use dots to reach nested maps
-/// (`product.name`). The source document is never modified.
+/// Only text, barcode and QR elements take values. An element is filled
+/// either from its `binding` (one field + format pipeline) or, when it has no
+/// binding, from `{{field|format}}` placeholders in its text/data (see
+/// [TemplateText]). Field names may use dots to reach nested maps
+/// (`product.name`); `$`-fields come from the [MergeContext]. The source
+/// document is never modified.
 abstract final class MergeEngine {
-  static MergeResult merge(LabelDocument template, Map<String, Object?> record) {
+  static MergeResult merge(
+    LabelDocument template,
+    Map<String, Object?> record, {
+    MergeContext? context,
+  }) {
+    final ctx = context ?? MergeContext(now: DateTime.now());
+    final system = ctx.systemFields;
+    Object? lookup(String f) =>
+        MergeContext.isSystemField(f) ? system[f] : lookupField(record, f);
     final issues = <MergeIssue>[];
     final out = <LabelElement>[];
     for (final e in template.elements) {
+      if (!(e is TextElement || e is BarcodeElement || e is QrElement)) {
+        out.add(e);
+        continue;
+      }
       final b = e.binding;
-      if (b == null || !(e is TextElement || e is BarcodeElement || e is QrElement)) {
-        out.add(e);
-        continue;
+      final String value;
+      if (b != null) {
+        final pipeline = FormatPipeline.tryParse(b.format);
+        if (pipeline == null) {
+          issues.add(MergeIssue(e.id, 'format.invalid', b.format));
+          out.add(e);
+          continue;
+        }
+        final raw = lookup(b.field);
+        if (raw == null) issues.add(MergeIssue(e.id, 'field.missing', b.field));
+        value = pipeline.apply(raw == null ? '' : stringify(raw));
+      } else {
+        final src = contentOf(e);
+        if (!TemplateText.looksLikeTemplate(src)) {
+          out.add(e);
+          continue;
+        }
+        final t = TemplateText.tryParse(src);
+        if (t == null) {
+          issues.add(MergeIssue(e.id, 'template.invalid', src));
+          out.add(e);
+          continue;
+        }
+        final missing = <String>[];
+        value = t.render(lookup, missing: missing);
+        for (final m in missing) {
+          issues.add(MergeIssue(e.id, 'field.missing', m));
+        }
       }
-      final pipeline = FormatPipeline.tryParse(b.format);
-      if (pipeline == null) {
-        issues.add(MergeIssue(e.id, 'format.invalid', b.format));
-        out.add(e);
-        continue;
-      }
-      final raw = lookupField(record, b.field);
-      if (raw == null) issues.add(MergeIssue(e.id, 'field.missing', b.field));
-      final value = pipeline.apply(raw == null ? '' : stringify(raw));
       out.add(switch (e) {
         TextElement() => e.copyWith(text: value),
         BarcodeElement() => () {
@@ -56,23 +89,74 @@ abstract final class MergeEngine {
           if (err != null) issues.add(MergeIssue(e.id, 'barcode.$err', value));
           return e.copyWith(data: value);
         }(),
-        QrElement() => e.copyWith(data: value),
+        QrElement() => () {
+          if (value.isEmpty) issues.add(MergeIssue(e.id, 'qr.empty'));
+          return e.copyWith(data: value);
+        }(),
         _ => e,
       });
     }
     return MergeResult(template.copyWith(elements: out), issues);
   }
 
-  /// Merges every record; result order matches [records].
+  /// Merges every record; result order matches [records]. Record i gets
+  /// `$record` = i + 1 and `$seq` = i + 1 (one copy each).
   static List<MergeResult> mergeAll(
     LabelDocument template,
-    Iterable<Map<String, Object?>> records,
-  ) => [for (final r in records) merge(template, r)];
+    Iterable<Map<String, Object?>> records, {
+    DateTime? now,
+  }) {
+    final list = records.toList();
+    final t = now ?? DateTime.now();
+    return [
+      for (var i = 0; i < list.length; i++)
+        merge(
+          template,
+          list[i],
+          context: MergeContext(recordIndex: i, sequence: i, recordCount: list.length, now: t),
+        ),
+    ];
+  }
 
-  /// All distinct field names the template binds to.
+  /// The text/data a variable element carries in the template.
+  static String contentOf(LabelElement e) => switch (e) {
+    TextElement() => e.text,
+    BarcodeElement() => e.data,
+    QrElement() => e.data,
+    _ => '',
+  };
+
+  /// Field names the template binds to (bindings only, as in Phase 1).
   static Set<String> boundFields(LabelDocument doc) => {
     for (final e in doc.elements) ?e.binding?.field,
   };
+
+  /// Every field the template reads: bindings plus `{{…}}` placeholders,
+  /// including `$`-system fields.
+  static Set<String> referencedFields(LabelDocument doc) {
+    final out = <String>{};
+    for (final e in doc.elements) {
+      if (!(e is TextElement || e is BarcodeElement || e is QrElement)) continue;
+      final b = e.binding;
+      if (b != null) {
+        out.add(b.field);
+      } else {
+        final t = TemplateText.tryParse(contentOf(e));
+        if (t != null) out.addAll(t.fields);
+      }
+    }
+    return out;
+  }
+
+  /// Data-source fields the template needs (system fields excluded).
+  static Set<String> dataFields(LabelDocument doc) =>
+      referencedFields(doc).where((f) => !MergeContext.isSystemField(f)).toSet();
+
+  /// True when copies of one record can differ (`$copy`, `$seq`, `$now`),
+  /// so each copy must be merged and sent as its own label.
+  static bool variesPerCopy(LabelDocument doc) => referencedFields(
+    doc,
+  ).any((f) => f == r'$copy' || f == r'$seq' || f == r'$now');
 
   static Object? lookupField(Map<String, Object?> record, String field) {
     if (record.containsKey(field)) return record[field];

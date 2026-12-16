@@ -1,5 +1,7 @@
 import 'package:sls_core/sls_core.dart';
 
+import '../variables/variable_steps.dart';
+
 /// One step of a format pipeline.
 typedef FormatStep = String Function(String input);
 
@@ -13,6 +15,8 @@ typedef FormatStep = String Function(String input);
 /// - `currency:CODE[:decimals][:ar]` — number + ISO code, or Arabic symbol
 /// - `prefix:TEXT`, `suffix:TEXT`, `default:TEXT`, `maxlen:N`
 /// - `digits:arabic` / `digits:latin`
+/// - Phase 3 variable-data steps: see `variableStep` (`pad`, `serial`,
+///   `checkdigit`, `date`, `hijri`, `adddays`, …)
 ///
 /// Unknown steps or bad arguments throw [FormatException] at parse time, so
 /// a design cannot be saved with a broken binding format.
@@ -129,7 +133,8 @@ FormatStep _step(String name, List<String> args, String raw) {
       if (mode == 'latin') return normalizeDigits;
       throw FormatException('digits needs arabic|latin in "$raw"');
     default:
-      throw FormatException('unknown formatter "$name"');
+      return variableStep(name, args, raw) ??
+          (throw FormatException('unknown formatter "$name"'));
   }
 }
 

@@ -15,3 +15,8 @@ export 'src/merge/merge_engine.dart';
 export 'src/snapping/snap_engine.dart';
 export 'src/templates/template_builder.dart';
 export 'src/templates/template_catalog.dart';
+export 'src/variables/dates.dart';
+export 'src/variables/merge_context.dart';
+export 'src/variables/sample_data.dart';
+export 'src/variables/template_text.dart';
+export 'src/variables/variable_steps.dart' show variableStep, systemFieldNames;
