@@ -120,9 +120,9 @@
    "vendor": "Brother",
    "language": "systemDriver",
    "dpi": 300,
-   "maxWidthDots": 720,
+   "maxWidthDots": 732,
    "memoryKb": 1024,
-   "note": "Printed through the Brother driver."
+   "note": "Printed through the Brother driver. Width = 62 mm (widest DK roll)."
   },
   {
    "id": "dymo_lw450",
@@ -130,9 +130,9 @@
    "vendor": "DYMO",
    "language": "systemDriver",
    "dpi": 300,
-   "maxWidthDots": 672,
+   "maxWidthDots": 684,
    "memoryKb": 1024,
-   "note": "Printed through the DYMO driver."
+   "note": "Printed through the DYMO driver. Width = 58 mm."
   },
   {
    "id": "generic_system",

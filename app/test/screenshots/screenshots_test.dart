@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sls_app/app/app.dart';
 import 'package:sls_app/app/app_settings.dart';
@@ -13,6 +14,7 @@ import 'package:sls_app/data/repositories/data_source_repository.dart';
 import 'package:sls_app/data/repositories/design_repository.dart';
 import 'package:sls_app/data/repositories/printer_repository.dart';
 import 'package:sls_app/features/data/application/data_import_service.dart';
+import 'package:sls_app/features/printing/application/printer_discovery.dart';
 import 'package:sls_layout/sls_layout.dart';
 
 import '../golden/golden_support.dart';
@@ -55,6 +57,7 @@ Future<void> shoot(
   ThemeMode mode = ThemeMode.light,
   String? path,
   Future<void> Function()? before,
+  List<Override> overrides = const [],
 }) async {
   t.view.physicalSize = size * 2;
   t.view.devicePixelRatio = 2;
@@ -65,6 +68,7 @@ Future<void> shoot(
       overrides: [
         databaseProvider.overrideWithValue(db),
         initialSettingsProvider.overrideWithValue(AppSettings(themeMode: mode)),
+        ...overrides,
       ],
       child: const SlsApp(),
     ),
@@ -111,6 +115,29 @@ void main() {
     skip: skip,
   );
   testWidgets('printers', (t) => shoot(t, 'printers', desk, path: Routes.printers), skip: skip);
+  testWidgets(
+    'v040 printers add (fake scanner)',
+    (t) => shoot(
+      t,
+      'v040_printers',
+      phone,
+      path: '/printers/add',
+      overrides: [
+        printerScannerProvider.overrideWithValue(const FakeScanner(sampleWindowsPrinters)),
+      ],
+      before: () async {
+        for (
+          var i = 0;
+          i < 20 && find.byKey(const Key('found-TSC TE200')).evaluate().isEmpty;
+          i++
+        ) {
+          await settle(t, 4);
+        }
+        expect(find.byKey(const Key('found-TSC TE200')), findsOneWidget);
+      },
+    ),
+    skip: skip,
+  );
   testWidgets('batch', (t) => shoot(t, 'batch', desk, path: '/batch/d1?source={src}'), skip: skip);
   testWidgets(
     'assistant',

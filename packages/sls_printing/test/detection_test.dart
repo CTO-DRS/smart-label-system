@@ -104,6 +104,15 @@ void main() {
     });
   });
 
+  test('every note has an Arabic translation', () {
+    final s = t.forWindowsPrinter(queueName: 'Brother QL-800', driverName: 'Brother QL-800');
+    expect(s.noteFor('en'), contains('Brother'));
+    expect(s.noteFor('ar'), contains('Brother'));
+    expect(s.noteFor('ar'), isNot(s.noteFor('en')));
+    final raw = File('../../app/assets/printing/detection.json').readAsStringSync();
+    expect('"note"'.allMatches(raw).length, '"noteAr"'.allMatches(raw).length);
+  });
+
   test('malformed tables are rejected', () {
     Map<String, Object?> base() => {
       'driverRules': <Object>[],

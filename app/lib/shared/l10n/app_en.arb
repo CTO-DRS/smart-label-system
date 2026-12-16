@@ -321,5 +321,6 @@
   "printedNo": "No",
   "notPrintedTips": "Try another language, or the system driver (works with any printer that has a driver), or change the DPI or size, then test again.",
   "printerVerified": "Verified",
-  "testLabelSent": "Test label sent"
+  "testLabelSent": "Test label sent",
+  "manualSetup": "Advanced manual setup"
 }

@@ -12,8 +12,8 @@ import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/print_service.dart';
 import '../application/printing_providers.dart';
-import '../application/test_label.dart';
 import 'print_feedback.dart';
+import 'printer_language_ui.dart';
 
 /// Printers: one card per configured printer with its specs, state and the
 /// utility actions (test label, calibrate, configuration label).
@@ -44,7 +44,7 @@ class PrintersPage extends ConsumerWidget {
                   const SizedBox(width: SlsSpace.xs),
                   FilledButton.icon(
                     key: const Key('add-printer'),
-                    onPressed: () => context.go('/printers/edit/new'),
+                    onPressed: () => context.go('/printers/add'),
                     icon: const Icon(Icons.add_rounded),
                     label: Text(l.addPrinter),
                   ),
@@ -102,13 +102,12 @@ class _PrinterCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final service = ref.read(printServiceProvider);
     try {
-      final Uint8List bytes;
       if (action == 'test_print') {
-        final doc = buildTestLabel(setup.profile, setup.info);
-        bytes = (await service.prepare(doc, setup)).bytes;
-      } else {
-        bytes = action == 'calibrate' ? epl2AutoSenseBytes() : epl2ConfigLabelBytes();
+        await service.sendTestLabel(setup);
+        if (context.mounted) showSnack(context, l.testLabelSent);
+        return;
       }
+      final Uint8List bytes = action == 'calibrate' ? epl2AutoSenseBytes() : epl2ConfigLabelBytes();
       await service.sendUtility(setup, bytes, action);
       if (action == 'calibrate') {
         await ref.read(printerRepositoryProvider).markCalibrated(setup.profile.id, DateTime.now());
@@ -125,7 +124,7 @@ class _PrinterCard extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final c = Theme.of(context).colorScheme;
     final i = setup.info, p = setup.profile;
-    final epl = i.language != PrinterLanguage.zpl;
+    final epl = i.language == PrinterLanguage.epl2 || i.language == PrinterLanguage.raster;
     String mm(int hmm) => (hmm / 100).toStringAsFixed(hmm % 100 == 0 ? 0 : 1);
     return SlsCard(
       child: Column(
@@ -141,7 +140,9 @@ class _PrinterCard extends ConsumerWidget {
                   children: [
                     Text(i.displayName, style: t.titleMedium),
                     const SizedBox(height: SlsSpace.xxs),
-                    StatusPill(label: l.printerUnverified, color: SlsColors.amber),
+                    setup.isVerified
+                        ? StatusPill(label: l.printerVerified, color: SlsColors.tealDeep)
+                        : StatusPill(label: l.printerUnverified, color: SlsColors.amber),
                   ],
                 ),
               ),
@@ -158,7 +159,7 @@ class _PrinterCard extends ConsumerWidget {
             runSpacing: SlsSpace.xs,
             children: [
               SpecChip(i.model, icon: Icons.memory_rounded),
-              SpecChip(i.language.name.toUpperCase(), icon: Icons.code_rounded),
+              SpecChip(languageLabel(l, i.language), icon: Icons.code_rounded),
               SpecChip(i.transport.name, icon: Icons.cable_rounded),
               SpecChip('${i.dpi} dpi'),
               SpecChip('${mm(p.widthHmm)}×${mm(p.heightHmm)} ${l.mm}', icon: Icons.straighten),
@@ -169,6 +170,17 @@ class _PrinterCard extends ConsumerWidget {
             spacing: SlsSpace.sm,
             runSpacing: SlsSpace.sm,
             children: [
+              if (!setup.isVerified)
+                FilledButton.icon(
+                  key: Key('verify-${i.id}'),
+                  onPressed: () async {
+                    if (await testAndAsk(context, ref, setup)) {
+                      await ref.read(printerRepositoryProvider).markVerified(i.id, DateTime.now());
+                    }
+                  },
+                  icon: const Icon(Icons.fact_check_outlined),
+                  label: Text(l.testAndConfirm),
+                ),
               FilledButton.tonalIcon(
                 key: Key('test-print-${i.id}'),
                 onPressed: () => _send(context, ref, 'test_print'),

@@ -2024,6 +2024,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أُرسل ملصق الاختبار'**
   String get testLabelSent;
+
+  /// No description provided for @manualSetup.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعداد يدوي متقدم'**
+  String get manualSetup;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

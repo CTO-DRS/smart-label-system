@@ -180,7 +180,8 @@ class PrintPlanner {
   };
 
   void _checkSize(LabelDocument doc) {
-    if (doc.canvas.width > printer.maxWidthHmm) {
+    // Compared in dots: the head is a whole number of dots.
+    if (hmmToDots(doc.canvas.width, dpi) > printer.maxWidthDots) {
       throw PlanningException(
         'label.too_wide',
         'Label is ${doc.canvas.width / 100} mm wide; the print head is '

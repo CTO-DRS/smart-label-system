@@ -9,6 +9,7 @@ import '../features/editor/presentation/editor_page.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/printing/presentation/print_jobs_page.dart';
 import '../features/printing/presentation/print_page.dart';
+import '../features/printing/presentation/add_printer_page.dart';
 import '../features/printing/presentation/printer_form_page.dart';
 import '../features/printing/presentation/printers_page.dart';
 import '../features/settings/presentation/settings_page.dart';
@@ -48,6 +49,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, state) => DataSourcePage(sourceId: state.pathParameters['id']!),
           ),
           GoRoute(path: '/printers/jobs', builder: (_, _) => const PrintJobsPage()),
+          GoRoute(path: '/printers/add', builder: (_, _) => const AddPrinterPage()),
           GoRoute(
             path: '/printers/edit/:id',
             builder: (_, state) => PrinterFormPage(printerId: state.pathParameters['id']!),

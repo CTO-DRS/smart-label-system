@@ -1040,4 +1040,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get testLabelSent => 'Test label sent';
+
+  @override
+  String get manualSetup => 'Advanced manual setup';
 }

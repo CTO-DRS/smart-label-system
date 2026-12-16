@@ -7,14 +7,16 @@
    "vendor": "Zebra",
    "language": "zpl",
    "confidence": 0.9,
-   "note": "The -Z variant speaks ZPL II."
+   "note": "The -Z variant speaks ZPL II.",
+   "noteAr": "الطراز ‎-Z‎ يتحدث ZPL II."
   },
   {
    "pattern": "ZDesigner*2844*",
    "vendor": "Zebra",
    "language": "epl2",
    "confidence": 0.85,
-   "note": "LP/TLP 2844 speak EPL2 only."
+   "note": "LP/TLP 2844 speak EPL2 only.",
+   "noteAr": "طرازات LP/TLP 2844 تتحدث EPL2 فقط."
   },
   {
    "pattern": "ZDesigner*2824 Plus*",
@@ -33,7 +35,8 @@
    "vendor": "Zebra",
    "language": "zpl",
    "confidence": 0.75,
-   "note": "Current Zebra desktop/industrial models speak ZPL; older 2844/2824 models speak EPL2."
+   "note": "Current Zebra desktop/industrial models speak ZPL; older 2844/2824 models speak EPL2.",
+   "noteAr": "طرازات Zebra الحالية تتحدث ZPL؛ الطرازات القديمة 2844/2824 تتحدث EPL2."
   },
   {
    "pattern": "Zebra*",
@@ -52,56 +55,64 @@
    "vendor": "Xprinter",
    "language": "escpos",
    "confidence": 0.75,
-   "note": "58 mm receipt model."
+   "note": "58 mm receipt model.",
+   "noteAr": "طابعة إيصالات 58 مم."
   },
   {
    "pattern": "*XP-80*",
    "vendor": "Xprinter",
    "language": "escpos",
    "confidence": 0.75,
-   "note": "80 mm receipt model."
+   "note": "80 mm receipt model.",
+   "noteAr": "طابعة إيصالات 80 مم."
   },
   {
    "pattern": "Xprinter*",
    "vendor": "Xprinter",
    "language": "tspl",
    "confidence": 0.5,
-   "note": "Label models usually speak TSPL; receipt models speak ESC/POS. Confirm with the test label."
+   "note": "Label models usually speak TSPL; receipt models speak ESC/POS. Confirm with the test label.",
+   "noteAr": "طابعات الملصقات غالباً تتحدث TSPL وطابعات الإيصالات ESC/POS. تأكد بملصق الاختبار."
   },
   {
    "pattern": "Godex*",
    "vendor": "Godex",
    "language": "systemDriver",
    "confidence": 0.7,
-   "note": "Godex EZPL is not implemented; the Windows driver prints the label image."
+   "note": "Godex EZPL is not implemented; the Windows driver prints the label image.",
+   "noteAr": "لغة EZPL من Godex غير مدعومة؛ يطبع تعريف ويندوز صورة الملصق."
   },
   {
    "pattern": "Honeywell*",
    "vendor": "Honeywell",
    "language": "systemDriver",
    "confidence": 0.6,
-   "note": "Fingerprint/DPL are not implemented. Models with ZPL emulation enabled can be set to ZPL manually."
+   "note": "Fingerprint/DPL are not implemented. Models with ZPL emulation enabled can be set to ZPL manually.",
+   "noteAr": "لغتا Fingerprint/DPL غير مدعومتين. الطرازات المفعّل فيها محاكاة ZPL يمكن ضبطها على ZPL يدوياً."
   },
   {
    "pattern": "Datamax*",
    "vendor": "Datamax-O'Neil",
    "language": "systemDriver",
    "confidence": 0.65,
-   "note": "DPL is not implemented."
+   "note": "DPL is not implemented.",
+   "noteAr": "لغة DPL غير مدعومة."
   },
   {
    "pattern": "Intermec*",
    "vendor": "Intermec",
    "language": "systemDriver",
    "confidence": 0.6,
-   "note": "Fingerprint/IPL are not implemented."
+   "note": "Fingerprint/IPL are not implemented.",
+   "noteAr": "لغتا Fingerprint/IPL غير مدعومتين."
   },
   {
    "pattern": "Brother QL*",
    "vendor": "Brother",
    "language": "systemDriver",
    "confidence": 0.9,
-   "note": "Brother QL raster protocol is not implemented; use the Brother driver."
+   "note": "Brother QL raster protocol is not implemented; use the Brother driver.",
+   "noteAr": "بروتوكول Brother QL غير مدعوم؛ استخدم تعريف Brother."
   },
   {
    "pattern": "Brother*",
@@ -114,7 +125,8 @@
    "vendor": "DYMO",
    "language": "systemDriver",
    "confidence": 0.95,
-   "note": "DYMO LabelWriter printers are driven through the DYMO driver."
+   "note": "DYMO LabelWriter printers are driven through the DYMO driver.",
+   "noteAr": "طابعات DYMO LabelWriter تعمل عبر تعريف DYMO."
   },
   {
    "pattern": "EPSON TM*",
@@ -127,7 +139,8 @@
    "vendor": "Epson",
    "language": "systemDriver",
    "confidence": 0.5,
-   "note": "Not a TM receipt model (may be an inkjet/office printer)."
+   "note": "Not a TM receipt model (may be an inkjet/office printer).",
+   "noteAr": "ليست طابعة إيصالات TM (قد تكون طابعة مكتبية)."
   },
   {
    "pattern": "BIXOLON SRP*",
@@ -140,14 +153,16 @@
    "vendor": "Bixolon",
    "language": "systemDriver",
    "confidence": 0.55,
-   "note": "Bixolon label models use SLCS (or EPL/ZPL emulation on some models)."
+   "note": "Bixolon label models use SLCS (or EPL/ZPL emulation on some models).",
+   "noteAr": "طابعات ملصقات Bixolon تستخدم SLCS (أو محاكاة EPL/ZPL في بعض الطرازات)."
   },
   {
    "pattern": "BIXOLON XD*",
    "vendor": "Bixolon",
    "language": "systemDriver",
    "confidence": 0.55,
-   "note": "Bixolon label models use SLCS (or EPL/ZPL emulation on some models)."
+   "note": "Bixolon label models use SLCS (or EPL/ZPL emulation on some models).",
+   "noteAr": "طابعات ملصقات Bixolon تستخدم SLCS (أو محاكاة EPL/ZPL في بعض الطرازات)."
   },
   {
    "pattern": "BIXOLON*",
@@ -166,7 +181,8 @@
    "vendor": "Citizen",
    "language": "zpl",
    "confidence": 0.5,
-   "note": "Citizen label models emulate ZPL or Datamax depending on a printer setting."
+   "note": "Citizen label models emulate ZPL or Datamax depending on a printer setting.",
+   "noteAr": "طابعات ملصقات Citizen تحاكي ZPL أو Datamax حسب إعداد في الطابعة."
   },
   {
    "pattern": "Citizen*",
@@ -179,14 +195,16 @@
    "vendor": "Sato",
    "language": "systemDriver",
    "confidence": 0.7,
-   "note": "SBPL is not implemented."
+   "note": "SBPL is not implemented.",
+   "noteAr": "لغة SBPL غير مدعومة."
   },
   {
    "pattern": "Star TSP*",
    "vendor": "Star Micronics",
    "language": "systemDriver",
    "confidence": 0.6,
-   "note": "Star Line/StarPRNT are not implemented."
+   "note": "Star Line/StarPRNT are not implemented.",
+   "noteAr": "لغتا Star Line/StarPRNT غير مدعومتين."
   },
   {
    "pattern": "Star *",
@@ -199,28 +217,32 @@
    "vendor": "cab",
    "language": "systemDriver",
    "confidence": 0.7,
-   "note": "cab JScript is not implemented."
+   "note": "cab JScript is not implemented.",
+   "noteAr": "لغة JScript من cab غير مدعومة."
   },
   {
    "pattern": "POS-58*",
    "vendor": "Generic",
    "language": "escpos",
    "confidence": 0.6,
-   "note": "Generic 58 mm receipt driver."
+   "note": "Generic 58 mm receipt driver.",
+   "noteAr": "تعريف إيصالات عام 58 مم."
   },
   {
    "pattern": "POS-80*",
    "vendor": "Generic",
    "language": "escpos",
    "confidence": 0.6,
-   "note": "Generic 80 mm receipt driver."
+   "note": "Generic 80 mm receipt driver.",
+   "noteAr": "تعريف إيصالات عام 80 مم."
   },
   {
    "pattern": "Microsoft Print to PDF",
    "vendor": "Microsoft",
    "language": "systemDriver",
    "confidence": 0.3,
-   "note": "Not a label printer (writes a PDF file)."
+   "note": "Not a label printer (writes a PDF file).",
+   "noteAr": "ليست طابعة ملصقات (تكتب ملف PDF)."
   }
  ],
  "usbVendors": [
@@ -246,7 +268,8 @@
      "language": "epl2",
      "confidence": 0.6
     }
-   ]
+   ],
+   "noteAr": "Zebra عبر USB: ‏ZPL في الطرازات الحالية و EPL2 في 2844/2824."
   },
   {
    "vid": "1203",
@@ -266,14 +289,16 @@
      "language": "escpos",
      "confidence": 0.9
     }
-   ]
+   ],
+   "noteAr": "تصنع Epson أيضاً طابعات غير طابعات الإيصالات."
   },
   {
    "vid": "04f9",
    "vendor": "Brother Industries",
    "language": "systemDriver",
    "confidence": 0.8,
-   "note": "On Android this needs a Brother print service plugin."
+   "note": "On Android this needs a Brother print service plugin.",
+   "noteAr": "على أندرويد يلزم تثبيت خدمة طباعة Brother."
   },
   {
    "vid": "0922",
@@ -379,6 +404,7 @@
   "vendor": "",
   "language": "systemDriver",
   "confidence": 0.3,
-  "note": "Unknown printer: print through its system driver."
+  "note": "Unknown printer: print through its system driver.",
+  "noteAr": "طابعة غير معروفة: الطباعة عبر تعريفها في النظام."
  }
 }

@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:sls_app/data/repositories/printer_repository.dart';
+import 'package:sls_app/features/printing/application/printer_discovery.dart';
 import 'package:sls_core/sls_core.dart';
 import 'package:sls_printing/sls_printing.dart';
 
@@ -91,3 +92,40 @@ PrinterSetup printerIn(PrinterLanguage language, {String id = 'p1', bool verifie
     verifiedAt: verified ? DateTime(2026, 12, 16) : null,
   );
 }
+
+/// Scanner returning a fixed list (no OS calls).
+class FakeScanner implements PrinterScanner {
+  const FakeScanner(this.found);
+  final List<FoundPrinter> found;
+
+  @override
+  Future<List<FoundPrinter>> scan() async => found;
+}
+
+/// Printers a Windows PC might list, for wizard tests and screenshots.
+const sampleWindowsPrinters = [
+  FoundPrinter(
+    source: DiscoverySource.windows,
+    name: 'TSC TE200',
+    driverName: 'TSC TE200',
+    address: 'TSC TE200',
+  ),
+  FoundPrinter(
+    source: DiscoverySource.windows,
+    name: 'ZDesigner GK420d',
+    driverName: 'ZDesigner GK420d',
+    address: 'ZDesigner GK420d',
+  ),
+  FoundPrinter(
+    source: DiscoverySource.windows,
+    name: 'Brother QL-800',
+    driverName: 'Brother QL-800',
+    address: 'Brother QL-800',
+  ),
+  FoundPrinter(
+    source: DiscoverySource.windows,
+    name: 'Office printer',
+    driverName: 'HP LaserJet Pro M404',
+    address: 'Office printer',
+  ),
+];

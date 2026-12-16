@@ -14,6 +14,7 @@ import '../application/transport_factory.dart';
 import 'form_fields.dart';
 import 'print_feedback.dart';
 import 'printer_form_sections.dart';
+import 'printer_language_ui.dart';
 
 /// Add or edit a printer and its label stock profile.
 class PrinterFormPage extends ConsumerStatefulWidget {
@@ -38,6 +39,7 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
   var _density = 8.0;
   var _isDefault = true;
   String? _profileId;
+  PrinterSetup? _orig;
   var _loaded = false;
 
   TextEditingController c(String k, [String init = '']) =>
@@ -68,6 +70,7 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
     if (widget.printerId != 'new') {
       final s = await ref.read(printerRepositoryProvider).get(widget.printerId);
       if (s != null) {
+        _orig = s;
         final i = s.info, p = s.profile;
         c('name').text = i.displayName;
         c('model').text = i.model;
@@ -149,9 +152,28 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
         offsetXDots: n('dx'),
         offsetYDots: n('dy'),
       );
+      // A verified (locked) printer stays verified only while what the test
+      // label proved is unchanged: language, resolution, head and label size.
+      final o = _orig;
+      final keep =
+          o != null &&
+          o.info.language == info.language &&
+          o.info.dpi == info.dpi &&
+          o.info.maxWidthDots == info.maxWidthDots &&
+          o.profile.widthHmm == profile.widthHmm &&
+          o.profile.heightHmm == profile.heightHmm;
       await ref
           .read(printerRepositoryProvider)
-          .save(PrinterSetup(info, profile, isDefault: _isDefault));
+          .save(
+            PrinterSetup(
+              info,
+              profile,
+              isDefault: _isDefault,
+              verifiedAt: keep ? o.verifiedAt : null,
+              detectedAs: o?.detectedAs,
+              stockPresetId: o?.stockPresetId,
+            ),
+          );
       if (mounted) context.go('/printers');
     } on Object catch (e) {
       if (mounted) showSnack(context, l.printFailed('$e'));
@@ -217,15 +239,7 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
             _field('name', l.printerName, validator: (v) => requiredText(context, v)),
             _field('model', l.printerModel, validator: (v) => requiredText(context, v)),
             SectionHeader(l.printerLanguage),
-            SegmentedButton<PrinterLanguage>(
-              segments: [
-                const ButtonSegment(value: PrinterLanguage.epl2, label: Text('EPL2')),
-                const ButtonSegment(value: PrinterLanguage.zpl, label: Text('ZPL')),
-                ButtonSegment(value: PrinterLanguage.raster, label: Text(l.languageRaster)),
-              ],
-              selected: {_language},
-              onSelectionChanged: (s) => setState(() => _language = s.first),
-            ),
+            LanguagePicker(value: _language, onChanged: (v) => setState(() => _language = v)),
             const SizedBox(height: SlsSpace.lg),
             ConnectionFields(
               transport: _transport,
@@ -241,6 +255,7 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
                 segments: const [
                   ButtonSegment(value: 203, label: Text('203')),
                   ButtonSegment(value: 300, label: Text('300')),
+                  ButtonSegment(value: 600, label: Text('600')),
                 ],
                 selected: {_dpi},
                 onSelectionChanged: (s) => setState(() => _dpi = s.first),

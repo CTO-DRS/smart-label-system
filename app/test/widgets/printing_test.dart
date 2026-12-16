@@ -26,6 +26,8 @@ void main() {
     expect(find.textContaining('No printers yet'), findsOneWidget);
     await t.tap(find.byKey(const Key('add-printer')));
     await settle(t);
+    await t.tap(find.byKey(const Key('manual-setup')));
+    await settle(t);
     await t.tap(find.byKey(const Key('transport')));
     await settle(t);
     await t.tap(find.text('Network (TCP 9100)').last);

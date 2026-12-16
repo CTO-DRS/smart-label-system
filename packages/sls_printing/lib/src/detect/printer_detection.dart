@@ -15,6 +15,7 @@ class PrinterSuggestion {
     required this.source,
     this.pattern,
     this.note,
+    this.noteAr,
   });
 
   final PrinterLanguage language;
@@ -29,7 +30,12 @@ class PrinterSuggestion {
 
   /// The table entry that matched (glob or hex vendor id).
   final String? pattern;
-  final String? note;
+
+  /// Why, in English and Arabic (from the table).
+  final String? note, noteAr;
+
+  /// [noteAr] for Arabic, else [note].
+  String? noteFor(String languageCode) => languageCode == 'ar' ? (noteAr ?? note) : note;
 
   ConfidenceLevel get level => confidence >= 0.8
       ? ConfidenceLevel.high
@@ -41,11 +47,11 @@ class PrinterSuggestion {
 
 @immutable
 class _Rule {
-  const _Rule(this.pattern, this.vendor, this.language, this.confidence, this.note);
+  const _Rule(this.pattern, this.vendor, this.language, this.confidence, this.note, this.noteAr);
   final String pattern, vendor;
   final PrinterLanguage language;
   final double confidence;
-  final String? note;
+  final String? note, noteAr;
 
   static _Rule parse(Map<String, Object?> j, {String? vendor}) {
     final conf = (j['confidence']! as num).toDouble();
@@ -56,6 +62,7 @@ class _Rule {
       PrinterLanguage.values.byName(j['language']! as String),
       conf,
       j['note'] as String?,
+      j['noteAr'] as String?,
     );
   }
 }
@@ -147,6 +154,7 @@ class DetectionTable {
         source: source,
         pattern: r.pattern,
         note: r.note,
+        noteAr: r.noteAr,
       );
 }
 

@@ -1040,4 +1040,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get testLabelSent => 'أُرسل ملصق الاختبار';
+
+  @override
+  String get manualSetup => 'إعداد يدوي متقدم';
 }
