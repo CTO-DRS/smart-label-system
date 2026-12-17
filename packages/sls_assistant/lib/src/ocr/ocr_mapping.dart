@@ -27,13 +27,22 @@ class OcrRect {
 
 /// One recognised text block (one or more lines), as the OCR engine
 /// reports it. [lineHeight] is the average line box height in pixels.
+/// [confidence] is the engine's score (0..1) when it gives one (Tesseract);
+/// ML Kit gives none (null).
 @immutable
 class OcrTextBlock {
-  const OcrTextBlock(this.text, this.rect, {required this.lineHeight, this.lines = 1});
+  const OcrTextBlock(
+    this.text,
+    this.rect, {
+    required this.lineHeight,
+    this.lines = 1,
+    this.confidence,
+  });
   final String text;
   final OcrRect rect;
   final double lineHeight;
   final int lines;
+  final double? confidence;
 }
 
 enum OcrCodeFormat { ean13, ean8, upca, code128, code39, qr, other }
@@ -68,19 +77,34 @@ class OcrMapResult {
     required this.texts,
     required this.codes,
     required this.skipped,
+    this.lowConfidence = const {},
   });
   final LabelDocument document;
   final int texts, codes;
+
+  /// Ids of text elements the engine was unsure about (confidence below the
+  /// threshold); the OCR screen marks them «راجع».
+  final Set<String> lowConfidence;
 
   /// Blocks dropped as noise or as the digits printed under a bar code.
   final int skipped;
   bool get isEmpty => texts + codes == 0;
 }
 
+const _cur = r'(?:SAR|SR|AED|USD|EUR|\$|€|£|ر\.?\s?س\.?|ريال|ر\.س)';
 final _price = RegExp(
-  r'^(?:(?:SAR|SR|AED|USD|EUR|\$|€|£)\s*)?\d{1,6}(?:[.,]\d{1,2})?(?:\s*(?:SAR|SR|AED|USD|EUR|\$|€|£))?$',
+  '^(?:$_cur\\s*)?\\d{1,6}(?:[.,٫]\\d{1,2})?(?:\\s*$_cur)?\$',
   caseSensitive: false,
 );
+
+/// Arabic-Indic (٠-٩) and Eastern Arabic-Indic (۰-۹) digits as ASCII, for
+/// price and code detection only (the element keeps the text as read).
+String asciiDigits(String s) => s.replaceAllMapped(RegExp('[٠-٩۰-۹]'), (m) {
+  final c = m[0]!.codeUnitAt(0);
+  return String.fromCharCode(0x30 + (c >= 0x06F0 ? c - 0x06F0 : c - 0x0660));
+});
+
+bool _isPrice(String t) => _price.hasMatch(asciiDigits(t));
 
 /// Turns an OCR result into a new design of [widthHmm] × [heightHmm]:
 /// keeps the layout of the photo (scaled to fit inside [marginHmm]), one
@@ -95,6 +119,7 @@ OcrMapResult mapOcrToLabel(
   required int heightHmm,
   String name = 'ملصق من صورة',
   int marginHmm = 150,
+  double lowConfidenceBelow = 0.7,
 }) {
   var skipped = 0;
   final codes = [
@@ -105,7 +130,7 @@ OcrMapResult mapOcrToLabel(
   final promoted = <OcrCode>[];
   for (final b in scan.blocks) {
     final text = b.text.replaceAll(RegExp(r'[ \t]+'), ' ').trim();
-    final compact = text.replaceAll(' ', '');
+    final compact = asciiDigits(text.replaceAll(' ', ''));
     final underCode = codes.any((c) => c.value == compact || b.rect.coveredBy(c.rect) > 0.6);
     if (text.isEmpty || (text.length < 2 && !RegExp(r'\d').hasMatch(text)) || underCode) {
       skipped++;
@@ -116,11 +141,20 @@ OcrMapResult mapOcrToLabel(
       promoted.add(OcrCode(compact, gtin, b.rect));
       continue;
     }
-    blocks.add(OcrTextBlock(text, b.rect, lineHeight: b.lineHeight, lines: b.lines));
+    blocks.add(
+      OcrTextBlock(
+        text,
+        b.rect,
+        lineHeight: b.lineHeight,
+        lines: b.lines,
+        confidence: b.confidence,
+      ),
+    );
   }
   final allCodes = [...codes, ...promoted];
   final rects = [for (final b in blocks) b.rect, for (final c in allCodes) c.rect];
   final elements = <LabelElement>[];
+  final low = <String>{};
   if (rects.isNotEmpty) {
     final box = rects.reduce((a, b) => a.union(b));
     final availW = widthHmm - 2 * marginHmm, availH = heightHmm - 2 * marginHmm;
@@ -142,7 +176,7 @@ OcrMapResult mapOcrToLabel(
     final largest = blocks.isEmpty
         ? null
         : blocks
-              .where((b) => !_price.hasMatch(b.text))
+              .where((b) => !_isPrice(b.text))
               .fold<OcrTextBlock?>(
                 null,
                 (m, b) => m == null || b.lineHeight > m.lineHeight ? b : m,
@@ -151,9 +185,11 @@ OcrMapResult mapOcrToLabel(
     final ordered = [...blocks]..sort((a, b) => a.rect.top.compareTo(b.rect.top));
     for (final b in ordered) {
       final pt = (b.lineHeight * k / 35.28 / 1.15).clamp(5.0, 72.0);
-      final isPrice = !priceDone && _price.hasMatch(b.text);
+      final isPrice = !priceDone && _isPrice(b.text);
       priceDone |= isPrice;
       final role = identical(b, largest) ? 'اسم' : (isPrice ? 'سعر' : 'نص ${++n}');
+      final conf = b.confidence;
+      if (conf != null && conf < lowConfidenceBelow) low.add('ocr-${elements.length + 1}');
       elements.add(
         TextElement(
           ElementCommon(
@@ -210,6 +246,7 @@ OcrMapResult mapOcrToLabel(
     texts: texts,
     codes: elements.length - texts,
     skipped: skipped,
+    lowConfidence: low,
   );
 }
 
