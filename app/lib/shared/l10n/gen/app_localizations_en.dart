@@ -1634,4 +1634,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lanApply => 'Apply';
+
+  @override
+  String get ocrTitle => 'Label from a photo';
+
+  @override
+  String get ocrLatinOnly =>
+      'Reads Latin (English) letters, digits and bar codes only. Google ML Kit has no on-device Arabic model, so add Arabic text yourself in the editor.';
+
+  @override
+  String get ocrLabelSize => 'New label size';
+
+  @override
+  String get ocrTakePhoto => 'Take photo';
+
+  @override
+  String get ocrPickPhoto => 'From gallery';
+
+  @override
+  String get ocrNothing => 'No Latin text or bar code found. Try a clearer, closer photo.';
+
+  @override
+  String ocrFound(String texts, String codes) {
+    return 'Found $texts text blocks and $codes codes';
+  }
+
+  @override
+  String get ocrOpenEditor => 'Open in the editor to review';
+
+  @override
+  String get ocrReviewNote => 'Check every text before printing: machine reading can be wrong.';
+
+  @override
+  String get ocrDesignName => 'Label from photo';
+
+  @override
+  String get fromPhoto => 'From a photo';
+
+  @override
+  String get fromPhotoSub => 'Photograph an old label and turn it into a design';
 }

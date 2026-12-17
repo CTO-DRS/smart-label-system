@@ -3086,6 +3086,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تطبيق'**
   String get lanApply;
+
+  /// No description provided for @ocrTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصق من صورة'**
+  String get ocrTitle;
+
+  /// No description provided for @ocrLatinOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ الحروف اللاتينية (الإنجليزية) والأرقام والباركود فقط. قراءة النص العربي غير مدعومة في Google ML Kit على الجهاز، فأضف النص العربي بنفسك في المحرر.'**
+  String get ocrLatinOnly;
+
+  /// No description provided for @ocrLabelSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقاس الملصق الجديد'**
+  String get ocrLabelSize;
+
+  /// No description provided for @ocrTakePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقط صورة'**
+  String get ocrTakePhoto;
+
+  /// No description provided for @ocrPickPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'من المعرض'**
+  String get ocrPickPhoto;
+
+  /// No description provided for @ocrNothing.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُعثر على نص لاتيني أو باركود في الصورة. جرّب صورة أوضح وأقرب.'**
+  String get ocrNothing;
+
+  /// No description provided for @ocrFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'وُجد {texts} نص و{codes} رمز'**
+  String ocrFound(String texts, String codes);
+
+  /// No description provided for @ocrOpenEditor.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح في المحرر للمراجعة'**
+  String get ocrOpenEditor;
+
+  /// No description provided for @ocrReviewNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع كل نص قبل الطباعة: القراءة الآلية قد تخطئ.'**
+  String get ocrReviewNote;
+
+  /// No description provided for @ocrDesignName.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصق من صورة'**
+  String get ocrDesignName;
+
+  /// No description provided for @fromPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'من صورة'**
+  String get fromPhoto;
+
+  /// No description provided for @fromPhotoSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر ملصقاً قديماً وحوّله إلى تصميم'**
+  String get fromPhotoSub;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/lan/presentation/lan_client_page.dart';
+import '../features/ocr/ocr_page.dart';
 import '../features/assistant/presentation/assistant_page.dart';
 import '../features/batch/presentation/batch_page.dart';
 import '../features/data/presentation/data_source_page.dart';
@@ -77,6 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           sourceId: state.uri.queryParameters['source'],
         ),
       ),
+      GoRoute(path: '/ocr', builder: (_, _) => const OcrPage()),
       GoRoute(
         path: '/lan-print/:id',
         builder: (_, state) => LanClientPage(designId: state.pathParameters['id']!),

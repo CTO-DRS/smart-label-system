@@ -1634,4 +1634,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lanApply => 'تطبيق';
+
+  @override
+  String get ocrTitle => 'ملصق من صورة';
+
+  @override
+  String get ocrLatinOnly =>
+      'يقرأ الحروف اللاتينية (الإنجليزية) والأرقام والباركود فقط. قراءة النص العربي غير مدعومة في Google ML Kit على الجهاز، فأضف النص العربي بنفسك في المحرر.';
+
+  @override
+  String get ocrLabelSize => 'مقاس الملصق الجديد';
+
+  @override
+  String get ocrTakePhoto => 'التقط صورة';
+
+  @override
+  String get ocrPickPhoto => 'من المعرض';
+
+  @override
+  String get ocrNothing => 'لم يُعثر على نص لاتيني أو باركود في الصورة. جرّب صورة أوضح وأقرب.';
+
+  @override
+  String ocrFound(String texts, String codes) {
+    return 'وُجد $texts نص و$codes رمز';
+  }
+
+  @override
+  String get ocrOpenEditor => 'افتح في المحرر للمراجعة';
+
+  @override
+  String get ocrReviewNote => 'راجع كل نص قبل الطباعة: القراءة الآلية قد تخطئ.';
+
+  @override
+  String get ocrDesignName => 'ملصق من صورة';
+
+  @override
+  String get fromPhoto => 'من صورة';
+
+  @override
+  String get fromPhotoSub => 'صوّر ملصقاً قديماً وحوّله إلى تصميم';
 }

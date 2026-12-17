@@ -498,5 +498,17 @@
   "lanNoJobs": "No requests yet.",
   "lanHostError": "Couldn't start the host: {error}",
   "lanNoNetwork": "This PC isn't on a local network.",
-  "lanApply": "Apply"
+  "lanApply": "Apply",
+  "ocrTitle": "Label from a photo",
+  "ocrLatinOnly": "Reads Latin (English) letters, digits and bar codes only. Google ML Kit has no on-device Arabic model, so add Arabic text yourself in the editor.",
+  "ocrLabelSize": "New label size",
+  "ocrTakePhoto": "Take photo",
+  "ocrPickPhoto": "From gallery",
+  "ocrNothing": "No Latin text or bar code found. Try a clearer, closer photo.",
+  "ocrFound": "Found {texts} text blocks and {codes} codes",
+  "ocrOpenEditor": "Open in the editor to review",
+  "ocrReviewNote": "Check every text before printing: machine reading can be wrong.",
+  "ocrDesignName": "Label from photo",
+  "fromPhoto": "From a photo",
+  "fromPhotoSub": "Photograph an old label and turn it into a design"
 }

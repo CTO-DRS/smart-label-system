@@ -937,5 +937,27 @@
     }
   },
   "lanNoNetwork": "الحاسوب غير متصل بشبكة محلية.",
-  "lanApply": "تطبيق"
+  "lanApply": "تطبيق",
+  "ocrTitle": "ملصق من صورة",
+  "ocrLatinOnly": "يقرأ الحروف اللاتينية (الإنجليزية) والأرقام والباركود فقط. قراءة النص العربي غير مدعومة في Google ML Kit على الجهاز، فأضف النص العربي بنفسك في المحرر.",
+  "ocrLabelSize": "مقاس الملصق الجديد",
+  "ocrTakePhoto": "التقط صورة",
+  "ocrPickPhoto": "من المعرض",
+  "ocrNothing": "لم يُعثر على نص لاتيني أو باركود في الصورة. جرّب صورة أوضح وأقرب.",
+  "ocrFound": "وُجد {texts} نص و{codes} رمز",
+  "@ocrFound": {
+    "placeholders": {
+      "texts": {
+        "type": "String"
+      },
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrOpenEditor": "افتح في المحرر للمراجعة",
+  "ocrReviewNote": "راجع كل نص قبل الطباعة: القراءة الآلية قد تخطئ.",
+  "ocrDesignName": "ملصق من صورة",
+  "fromPhoto": "من صورة",
+  "fromPhotoSub": "صوّر ملصقاً قديماً وحوّله إلى تصميم"
 }

@@ -6,13 +6,16 @@ import '../../../app/router.dart';
 import '../../../designsystem/brand.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
+import '../../ocr/photo_text_reader.dart';
 import 'home_actions.dart';
 
-enum CreateChoice { blank, template, assistant, data }
+enum CreateChoice { blank, template, assistant, data, photo }
 
-/// Bottom sheet behind the "+" button: the four ways to start.
+/// Bottom sheet behind the "+" button: the ways to start («من صورة» on
+/// Android only).
 Future<void> showCreateSheet(BuildContext context, WidgetRef ref) async {
   final l = AppLocalizations.of(context);
+  final photo = ref.read(photoTextReaderProvider).available;
   final choice = await showModalBottomSheet<CreateChoice>(
     context: context,
     builder: (ctx) => SafeArea(
@@ -34,6 +37,8 @@ Future<void> showCreateSheet(BuildContext context, WidgetRef ref) async {
               ),
               (CreateChoice.assistant, Icons.auto_awesome_rounded, l.assistant, l.askAssistant),
               (CreateChoice.data, Icons.table_chart_rounded, l.importData, l.importDataSub),
+              if (photo)
+                (CreateChoice.photo, Icons.document_scanner_rounded, l.fromPhoto, l.fromPhotoSub),
             ])
               Padding(
                 padding: const EdgeInsets.only(bottom: SlsSpace.sm),
@@ -61,6 +66,8 @@ Future<void> showCreateSheet(BuildContext context, WidgetRef ref) async {
       context.push(Routes.assistant);
     case CreateChoice.data:
       context.go(Routes.data);
+    case CreateChoice.photo:
+      context.go('/ocr');
   }
 }
 
