@@ -38,11 +38,17 @@ class DataSourcePage extends ConsumerWidget {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('source-batch'),
-        onPressed: () => _pickDesign(context, ref),
-        icon: const Icon(Icons.print_rounded),
-        label: Text(l.batchPrint),
+      // Phone: lift the button above the shell's floating bottom bar.
+      floatingActionButton: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.sizeOf(context).width < SlsBreakpoints.wide ? 84 : 0,
+        ),
+        child: FloatingActionButton.extended(
+          key: const Key('source-batch'),
+          onPressed: () => _pickDesign(context, ref),
+          icon: const Icon(Icons.print_rounded),
+          label: Text(l.batchPrint),
+        ),
       ),
       body: rows.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -51,7 +57,7 @@ class DataSourcePage extends ConsumerWidget {
           final cols =
               s?.columns ?? (list.isEmpty ? const <String>[] : list.first.values.keys.toList());
           return ListView(
-            padding: const EdgeInsets.fromLTRB(SlsSpace.xl, SlsSpace.md, SlsSpace.xl, 120),
+            padding: const EdgeInsets.fromLTRB(SlsSpace.xl, SlsSpace.md, SlsSpace.xl, 200),
             children: [
               Wrap(
                 spacing: SlsSpace.sm,
