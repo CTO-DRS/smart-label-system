@@ -15,6 +15,7 @@ dependencies:
   sls_printing: any
   sls_transport_windows: any
   sls_transport_android: any
+  sls_ocr_android: any
   sls_integration: any
   sls_import: any
   sls_assistant: any

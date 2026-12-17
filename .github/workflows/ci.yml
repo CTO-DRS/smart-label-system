@@ -33,6 +33,9 @@ jobs:
       - name: Android transport plugin tests (method channel)
         working-directory: packages/sls_transport_android
         run: flutter test --reporter expanded
+      - name: Android OCR plugin tests (method channel)
+        working-directory: packages/sls_ocr_android
+        run: flutter test --reporter expanded
       - name: App tests (unit + drift + widget)
         working-directory: app
         run: flutter test --reporter expanded
