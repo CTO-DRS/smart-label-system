@@ -25,7 +25,7 @@ jobs:
         run: flutter analyze
       - name: Pure package tests
         run: |
-          for p in sls_core sls_layout sls_printing sls_integration sls_import sls_assistant sls_transport_windows; do
+          for p in sls_core sls_layout sls_printing sls_integration sls_import sls_assistant sls_lan sls_transport_windows; do
             echo "::group::$p"
             (cd packages/$p && dart test --reporter expanded)
             echo "::endgroup::"

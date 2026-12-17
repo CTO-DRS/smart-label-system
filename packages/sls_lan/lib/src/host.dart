@@ -1,0 +1,214 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'auth.dart';
+import 'pairing.dart';
+import 'protocol.dart';
+
+/// What the app provides to the host: its printers and a way to print.
+abstract class LanHostDelegate {
+  Future<List<LanPrinter>> printers();
+
+  /// Prints [job]; throws on failure (the message goes back to the phone
+  /// and into the job log).
+  Future<void> print(LanJob job);
+}
+
+/// The «مضيف طباعة» server. Off until [start]. Endpoints (JSON):
+///
+/// - `GET  /v1/info` → `{app, protocol, name}` (no token)
+/// - `POST /v1/pair` `{pin, device}` → `{token}`
+/// - `GET  /v1/printers` (Bearer) → `{printers: [...]}`
+/// - `POST /v1/jobs` (Bearer) [LanJob] → `{status: "done"}`
+///
+/// Peers outside private ranges get 403; each peer may make
+/// [requestsPerMinute] requests; 5 wrong PINs lock a peer for 5 minutes.
+class LanHost {
+  LanHost({
+    required this.delegate,
+    required this.name,
+    String? pin,
+    this.requestsPerMinute = 60,
+    PinGuard? pinGuard,
+    TokenStore? tokens,
+    DateTime Function()? clock,
+  }) : pin = pin ?? generatePin(),
+       _clock = clock ?? DateTime.now,
+       _guard = pinGuard ?? PinGuard(clock: clock),
+       _tokens = tokens ?? TokenStore(),
+       _limiter = RateLimiter(
+         max: requestsPerMinute,
+         window: const Duration(minutes: 1),
+         clock: clock,
+       );
+
+  final LanHostDelegate delegate;
+
+  /// Shown to the phone after pairing (the PC name).
+  final String name;
+  final int requestsPerMinute;
+  String pin;
+  final DateTime Function() _clock;
+  final PinGuard _guard;
+  final TokenStore _tokens;
+  final RateLimiter _limiter;
+  HttpServer? _server;
+
+  final _log = <LanJobRecord>[];
+  final _changes = StreamController<void>.broadcast();
+
+  /// Newest first, at most 50.
+  List<LanJobRecord> get log => List.unmodifiable(_log);
+
+  /// Fires after a pairing or a job.
+  Stream<void> get changes => _changes.stream;
+  int get pairedDevices => _tokens.count;
+  bool get running => _server != null;
+  int? get port => _server?.port;
+
+  /// Binds all IPv4 interfaces on [port] (0 = any free port, for tests).
+  Future<void> start({int port = lanDefaultPort, InternetAddress? address}) async {
+    if (_server != null) return;
+    final s = await HttpServer.bind(address ?? InternetAddress.anyIPv4, port);
+    _server = s;
+    s.listen((r) => unawaited(_handle(r)));
+  }
+
+  Future<void> stop() async {
+    await _server?.close(force: true);
+    _server = null;
+    _tokens.revokeAll();
+  }
+
+  /// A new PIN; phones already paired must pair again.
+  void newPin() {
+    pin = generatePin();
+    _tokens.revokeAll();
+    _changes.add(null);
+  }
+
+  Future<void> dispose() async {
+    await stop();
+    await _changes.close();
+  }
+
+  Future<void> _handle(HttpRequest req) async {
+    final peer = req.connectionInfo?.remoteAddress;
+    final res = req.response;
+    try {
+      if (peer == null || !isLanAddress(peer)) {
+        return await _send(res, 403, {'error': LanError.forbidden});
+      }
+      if (!_limiter.allow(peer.address)) {
+        return await _send(res, 429, {'error': LanError.rateLimited});
+      }
+      final route = '${req.method} ${req.uri.path}';
+      switch (route) {
+        case 'GET /v1/info':
+          return await _send(res, 200, {
+            'app': 'sls',
+            'protocol': lanProtocolVersion,
+            'name': name,
+          });
+        case 'POST /v1/pair':
+          return await _pair(req, peer.address);
+        case 'GET /v1/printers':
+          if (_device(req) == null) return await _send(res, 401, {'error': LanError.unauthorized});
+          final list = await delegate.printers();
+          return await _send(res, 200, {
+            'printers': [for (final p in list) p.toJson()],
+          });
+        case 'POST /v1/jobs':
+          return await _job(req);
+        default:
+          return await _send(res, 404, {'error': LanError.notFound});
+      }
+    } on LanException catch (e) {
+      final status = e.code == LanError.tooLarge ? 413 : 400;
+      return await _send(res, status, {'error': e.code, 'detail': e.detail});
+    } on Object catch (e) {
+      return await _send(res, 500, {'error': LanError.printFailed, 'detail': '$e'});
+    }
+  }
+
+  Future<void> _pair(HttpRequest req, String peer) async {
+    if (_guard.locked(peer)) return _send(req.response, 429, {'error': LanError.locked});
+    final body = await _json(req);
+    final given = body is Map ? body['pin'] : null;
+    final device = body is Map && body['device'] is String ? body['device'] as String : 'هاتف';
+    if (given is! String || !_guard.check(peer, pin, given)) {
+      final code = _guard.locked(peer) ? LanError.locked : LanError.badPin;
+      return _send(req.response, code == LanError.locked ? 429 : 401, {'error': code});
+    }
+    final token = _tokens.issue(device.length > 40 ? device.substring(0, 40) : device);
+    _changes.add(null);
+    return _send(req.response, 200, {'token': token, 'name': name});
+  }
+
+  Future<void> _job(HttpRequest req) async {
+    final device = _device(req);
+    if (device == null) return _send(req.response, 401, {'error': LanError.unauthorized});
+    final job = LanJob.fromJson(await _json(req));
+    final printers = await delegate.printers();
+    final printer = printers.where((p) => p.id == job.printerId).firstOrNull;
+    if (printer == null) {
+      return _send(req.response, 404, {'error': LanError.unknownPrinter});
+    }
+    String? error;
+    try {
+      await delegate.print(job);
+    } on Object catch (e) {
+      error = '$e';
+    }
+    _record(
+      LanJobRecord(
+        at: _clock(),
+        device: device,
+        printerName: printer.name,
+        name: job.name,
+        copies: job.copies,
+        error: error,
+      ),
+    );
+    if (error != null) {
+      return _send(req.response, 500, {'error': LanError.printFailed, 'detail': error});
+    }
+    return _send(req.response, 200, {'status': 'done'});
+  }
+
+  void _record(LanJobRecord r) {
+    _log.insert(0, r);
+    if (_log.length > 50) _log.removeLast();
+    _changes.add(null);
+  }
+
+  String? _device(HttpRequest req) {
+    final h = req.headers.value(HttpHeaders.authorizationHeader);
+    if (h == null || !h.startsWith('Bearer ')) return null;
+    return _tokens.deviceFor(h.substring(7).trim());
+  }
+
+  static Future<Object?> _json(HttpRequest req) async {
+    final len = req.contentLength;
+    if (len > lanMaxBodyBytes) throw const LanException(LanError.tooLarge);
+    final bytes = BytesBuilder(copy: false);
+    await for (final chunk in req) {
+      bytes.add(chunk);
+      if (bytes.length > lanMaxBodyBytes) throw const LanException(LanError.tooLarge);
+    }
+    try {
+      return jsonDecode(utf8.decode(bytes.takeBytes()));
+    } on FormatException {
+      throw const LanException(LanError.badJob, 'json');
+    }
+  }
+
+  static Future<void> _send(HttpResponse res, int status, Map<String, Object?> body) async {
+    res.statusCode = status;
+    res.headers.contentType = ContentType.json;
+    res.write(jsonEncode(body));
+    await res.close();
+  }
+}
