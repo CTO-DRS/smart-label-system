@@ -89,7 +89,6 @@ class _HomePageState extends ConsumerState<HomePage> {
               ),
               top: SlsSpace.md,
             ),
-            box(const HomeGuide(), top: SlsSpace.lg),
             box(
               TextField(
                 key: const Key('home-search'),
@@ -113,6 +112,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               ),
               top: SlsSpace.lg,
             ),
+            if (q.isEmpty) box(const HomeGuide(), top: SlsSpace.lg),
             if (q.isEmpty)
               box(
                 HomeBento(actions: actions, lastDesignId: last?.id),

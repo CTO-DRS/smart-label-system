@@ -33,7 +33,7 @@ class SettingsPage extends ConsumerWidget {
               children: [
                 IconBadge(icon, size: 36),
                 const SizedBox(width: SlsSpace.md),
-                Text(title, style: t.titleMedium),
+                Flexible(child: Text(title, style: t.titleMedium)),
               ],
             ),
             const SizedBox(height: SlsSpace.lg),

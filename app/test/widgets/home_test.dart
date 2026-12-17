@@ -24,6 +24,7 @@ void main() {
 
   testWidgets('creating a blank label opens the editor and persists it', (tester) async {
     final db = await pumpApp(tester);
+    await scrollHomeTo(tester, find.byKey(const Key('qa-new')));
     await tester.tap(find.byKey(const Key('qa-new')));
     await settle(tester);
     await tester.enterText(find.byKey(const Key('new-name')), 'ملصق اختبار');
@@ -42,6 +43,7 @@ void main() {
 
   testWidgets('new label dialog rejects width over 104 mm', (tester) async {
     final db = await pumpApp(tester);
+    await scrollHomeTo(tester, find.byKey(const Key('qa-new')));
     await tester.tap(find.byKey(const Key('qa-new')));
     await settle(tester);
     await tester.enterText(find.byKey(const Key('new-w')), '120');

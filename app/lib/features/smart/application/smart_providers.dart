@@ -12,7 +12,7 @@ import '../../home/application/home_providers.dart';
 import '../../printing/application/printing_providers.dart';
 
 Future<Map<String, Object?>> _json(String name) async =>
-    (jsonDecode(await rootBundle.loadString('assets/smart/$name')) as Map).cast<String, Object?>();
+    (jsonDecode(await rootBundle.loadString('assets/smart/$name', cache: false)) as Map).cast<String, Object?>();
 
 /// The wizard's branching questions (`assets/smart/questions.json`).
 final questionGraphProvider = FutureProvider<QuestionGraph>(

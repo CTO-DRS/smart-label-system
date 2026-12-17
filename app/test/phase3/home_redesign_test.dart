@@ -55,11 +55,13 @@ void main() {
 
   testWidgets('bento tiles route to templates and data; printer tile to add printer', (t) async {
     final db = await pumpApp(t, settings: en);
+    await scrollHomeTo(t, find.byKey(const Key('qa-template')));
     await t.tap(find.byKey(const Key('qa-template')));
     await settle(t);
     expect(find.byKey(const ValueKey('cat-shipping')), findsOneWidget);
     await t.tap(find.text('Home').first);
     await settle(t);
+    await scrollHomeTo(t, find.byKey(const Key('qa-import')));
     await t.tap(find.byKey(const Key('qa-import')));
     await settle(t);
     expect(find.byKey(const Key('data-paste')), findsOneWidget);
