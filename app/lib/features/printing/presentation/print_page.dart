@@ -14,6 +14,7 @@ import '../application/print_service.dart';
 import '../application/printing_providers.dart';
 import 'bitmap_view.dart';
 import 'print_feedback.dart';
+import '../../lan/application/lan_providers.dart';
 import '../../smart/application/smart_providers.dart';
 import '../../smart/presentation/help_button.dart';
 
@@ -99,6 +100,13 @@ class _PrintPageState extends ConsumerState<PrintPage> {
     final l = AppLocalizations.of(context);
     final printers = ref.watch(printersProvider).value ?? const <PrinterSetup>[];
     final job = _job;
+    final lan = ref.watch(lanClientSupportedProvider);
+    final lanButton = OutlinedButton.icon(
+      key: const Key('lan-print'),
+      onPressed: () => context.go('/lan-print/${widget.designId}'),
+      icon: const Icon(Icons.computer_rounded),
+      label: Text(l.lanPrintViaPc),
+    );
     return Scaffold(
       appBar: AppBar(
         title: Text(l.printPreview),
@@ -112,9 +120,17 @@ class _PrintPageState extends ConsumerState<PrintPage> {
           ? EmptyState(
               icon: Icons.print_disabled_outlined,
               message: l.noPrinterSelected,
-              action: FilledButton(
-                onPressed: () => context.go('/printers/edit/new'),
-                child: Text(l.addPrinter),
+              action: Wrap(
+                spacing: SlsSpace.md,
+                runSpacing: SlsSpace.sm,
+                alignment: WrapAlignment.center,
+                children: [
+                  FilledButton(
+                    onPressed: () => context.go('/printers/edit/new'),
+                    child: Text(l.addPrinter),
+                  ),
+                  if (lan) lanButton,
+                ],
               ),
             )
           : ListView(
@@ -218,6 +234,7 @@ class _PrintPageState extends ConsumerState<PrintPage> {
                   icon: const Icon(Icons.print),
                   label: Text(l.print),
                 ),
+                if (lan) ...[const SizedBox(height: SlsSpace.sm), lanButton],
               ],
             ),
     );

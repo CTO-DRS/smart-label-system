@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../lan/application/lan_providers.dart';
+import '../../lan/presentation/lan_host_section.dart';
 import '../../../app/app_settings.dart';
 import '../../../app/providers.dart';
 import '../../../designsystem/brand.dart';
@@ -98,6 +100,8 @@ class SettingsPage extends ConsumerWidget {
                       group(Icons.straighten_rounded, l.units, [const UnitsSetting()]),
                       group(Icons.qr_code_scanner_rounded, l.scanSection, [const ScanSettings()]),
                       group(Icons.school_outlined, l.guidanceSection, [const GuidanceSettings()]),
+                      if (ref.watch(lanHostSupportedProvider))
+                        group(Icons.lan_outlined, l.lanHostSection, [const LanHostSection()]),
                       group(Icons.backup_outlined, l.backupRestore, [
                         Wrap(
                           spacing: SlsSpace.md,

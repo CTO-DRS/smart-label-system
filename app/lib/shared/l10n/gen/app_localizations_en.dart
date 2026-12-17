@@ -1508,4 +1508,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lastPrinted => 'Last printed';
+
+  @override
+  String get lanPrintViaPc => 'Print via PC';
+
+  @override
+  String get lanConnectTitle => 'Connect to the PC';
+
+  @override
+  String get lanConnectHint =>
+      'On the PC open Settings → Print host and turn it on, then scan the code or type the address and PIN. Both devices must be on the same network.';
+
+  @override
+  String get lanScanQr => 'Scan the PC\'s QR code';
+
+  @override
+  String get lanHostAddress => 'PC address (IP)';
+
+  @override
+  String get lanPort => 'Port';
+
+  @override
+  String get lanPin => 'PIN (6 digits)';
+
+  @override
+  String get lanConnect => 'Connect';
+
+  @override
+  String get lanBadAddress => 'Type a valid local address (like 192.168.1.20) and a 6-digit PIN.';
+
+  @override
+  String lanConnectedTo(String name) {
+    return 'Connected to $name';
+  }
+
+  @override
+  String get lanDisconnect => 'Disconnect';
+
+  @override
+  String get lanChoosePrinter => 'Choose one of the PC\'s printers';
+
+  @override
+  String get lanNoPrinters => 'The PC has no printers. Add one there first.';
+
+  @override
+  String get lanSend => 'Print on the PC';
+
+  @override
+  String lanSent(String copies, String printer) {
+    return 'Sent $copies copies to $printer';
+  }
+
+  @override
+  String get lanBadQr => 'This code is not a print host code.';
+
+  @override
+  String get lanErrBadPin => 'Wrong PIN.';
+
+  @override
+  String get lanErrLocked => 'Too many wrong tries. Wait 5 minutes.';
+
+  @override
+  String get lanErrRateLimited => 'Too many requests. Wait a minute.';
+
+  @override
+  String get lanErrUnreachable =>
+      'Can\'t reach the PC. Check both are on the same network and the print host is on.';
+
+  @override
+  String get lanErrUnauthorized => 'Pairing expired. Enter the PIN again.';
+
+  @override
+  String get lanErrTooWide => 'The label is wider than this printer\'s head.';
+
+  @override
+  String lanErrPrint(String detail) {
+    return 'Printing on the PC failed: $detail';
+  }
+
+  @override
+  String lanErrOther(String code) {
+    return 'Connection error ($code)';
+  }
+
+  @override
+  String get lanHostSection => 'Print host';
+
+  @override
+  String get lanHostSwitch => 'Share this PC\'s printers with phones on the same network';
+
+  @override
+  String get lanHostOffNote => 'Off by default. Local network only; a phone needs the PIN.';
+
+  @override
+  String get lanFirewallNote =>
+      'On first start Windows Firewall may ask: allow private networks only, not public ones.';
+
+  @override
+  String get lanHostPin => 'PIN';
+
+  @override
+  String get lanNewPin => 'New PIN';
+
+  @override
+  String get lanScanFromPhone => 'On the phone: Print → Print via PC → scan the code.';
+
+  @override
+  String lanPaired(String count) {
+    return 'Paired phones: $count';
+  }
+
+  @override
+  String get lanJobLog => 'Print requests';
+
+  @override
+  String get lanNoJobs => 'No requests yet.';
+
+  @override
+  String lanHostError(String error) {
+    return 'Couldn\'t start the host: $error';
+  }
+
+  @override
+  String get lanNoNetwork => 'This PC isn\'t on a local network.';
+
+  @override
+  String get lanApply => 'Apply';
 }

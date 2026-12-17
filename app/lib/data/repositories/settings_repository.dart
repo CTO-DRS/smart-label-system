@@ -15,6 +15,8 @@ class SettingsRepository {
   static const offLookup = 'scan.off_lookup'; // bool, default off
   static const recentFiles = 'files.recent'; // [{path, name, kind, at}]
   static const recovery = 'editor.recovery'; // {designId, name, json, at}
+  static const lanHost = 'lan.host_enabled'; // bool, default off
+  static const lanPort = 'lan.host_port'; // int, default 8787
 
   Future<Object?> read(String key) async {
     final row = await (_db.select(_db.settings)..where((s) => s.key.equals(key))).getSingleOrNull();

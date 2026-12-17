@@ -855,5 +855,87 @@
   "printLastLabel": "اطبع آخر ملصق",
   "librarySub": "أسعار وباركود جاهزة",
   "paletteSub": "Ctrl+K — ابحث عن أي أمر",
-  "lastPrinted": "آخر ما طُبع"
+  "lastPrinted": "آخر ما طُبع",
+  "lanPrintViaPc": "اطبع عبر الحاسوب",
+  "lanConnectTitle": "الاتصال بالحاسوب",
+  "lanConnectHint": "على الحاسوب افتح الإعدادات ← مضيف طباعة وشغّله، ثم امسح الرمز أو اكتب العنوان والرمز السري. يجب أن يكون الجهازان على نفس الشبكة.",
+  "lanScanQr": "امسح رمز QR من الحاسوب",
+  "lanHostAddress": "عنوان الحاسوب (IP)",
+  "lanPort": "المنفذ",
+  "lanPin": "الرمز السري (٦ أرقام)",
+  "lanConnect": "اتصل",
+  "lanBadAddress": "اكتب عنوان شبكة محلية صحيحاً (مثل 192.168.1.20) ورمزاً من ٦ أرقام.",
+  "lanConnectedTo": "متصل بـ {name}",
+  "@lanConnectedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lanDisconnect": "قطع الاتصال",
+  "lanChoosePrinter": "اختر طابعة من طابعات الحاسوب",
+  "lanNoPrinters": "لا توجد طابعات على الحاسوب. أضف طابعة هناك أولاً.",
+  "lanSend": "اطبع على الحاسوب",
+  "lanSent": "أُرسلت {copies} نسخة إلى {printer}",
+  "@lanSent": {
+    "placeholders": {
+      "copies": {
+        "type": "String"
+      },
+      "printer": {
+        "type": "String"
+      }
+    }
+  },
+  "lanBadQr": "هذا الرمز ليس رمز مضيف طباعة.",
+  "lanErrBadPin": "الرمز السري غير صحيح.",
+  "lanErrLocked": "محاولات خاطئة كثيرة. انتظر ٥ دقائق ثم حاول.",
+  "lanErrRateLimited": "طلبات كثيرة. انتظر دقيقة.",
+  "lanErrUnreachable": "تعذّر الوصول إلى الحاسوب. تأكد أن الجهازين على نفس الشبكة وأن مضيف الطباعة مفعّل.",
+  "lanErrUnauthorized": "انتهى الاقتران. أدخل الرمز السري من جديد.",
+  "lanErrTooWide": "الملصق أعرض من رأس هذه الطابعة.",
+  "lanErrPrint": "فشلت الطباعة على الحاسوب: {detail}",
+  "@lanErrPrint": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "lanErrOther": "خطأ في الاتصال ({code})",
+  "@lanErrOther": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "lanHostSection": "مضيف طباعة",
+  "lanHostSwitch": "شارك طابعات هذا الحاسوب مع الهواتف على نفس الشبكة",
+  "lanHostOffNote": "متوقف افتراضياً. يعمل على الشبكة المحلية فقط، ويحتاج الهاتف الرمز السري.",
+  "lanFirewallNote": "عند التشغيل الأول قد يسأل جدار حماية Windows: اسمح للشبكات الخاصة فقط، لا العامة.",
+  "lanHostPin": "الرمز السري",
+  "lanNewPin": "رمز جديد",
+  "lanScanFromPhone": "من الهاتف: الطباعة ← اطبع عبر الحاسوب ← امسح الرمز.",
+  "lanPaired": "هواتف مقترنة: {count}",
+  "@lanPaired": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lanJobLog": "سجل طلبات الطباعة",
+  "lanNoJobs": "لا طلبات بعد.",
+  "lanHostError": "تعذّر تشغيل المضيف: {error}",
+  "@lanHostError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lanNoNetwork": "الحاسوب غير متصل بشبكة محلية.",
+  "lanApply": "تطبيق"
 }

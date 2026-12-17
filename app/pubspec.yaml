@@ -18,6 +18,8 @@ dependencies:
   sls_integration: any
   sls_import: any
   sls_assistant: any
+  sls_lan: any
+  qr: ^3.0.0
   intl: any
   flutter_riverpod: ^3.0.0
   go_router: ^17.0.0

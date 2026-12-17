@@ -6,6 +6,7 @@ import '../designsystem/brand.dart';
 import '../designsystem/glass_surface.dart';
 import '../designsystem/tokens.dart';
 import '../features/home/presentation/create_sheet.dart';
+import '../features/lan/application/lan_providers.dart';
 import '../shared/l10n/gen/app_localizations.dart';
 import 'router.dart';
 
@@ -36,6 +37,8 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    // Windows: keep the print host alive (it restarts if the user left it on).
+    if (ref.read(lanHostSupportedProvider)) ref.listen(lanHostControllerProvider, (_, _) {});
     final items = [
       (Icons.space_dashboard_outlined, Icons.space_dashboard_rounded, l.home),
       (Icons.auto_awesome_mosaic_outlined, Icons.auto_awesome_mosaic, l.templates),

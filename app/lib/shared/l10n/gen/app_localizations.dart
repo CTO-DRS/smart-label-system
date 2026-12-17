@@ -2864,6 +2864,228 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'آخر ما طُبع'**
   String get lastPrinted;
+
+  /// No description provided for @lanPrintViaPc.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطبع عبر الحاسوب'**
+  String get lanPrintViaPc;
+
+  /// No description provided for @lanConnectTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتصال بالحاسوب'**
+  String get lanConnectTitle;
+
+  /// No description provided for @lanConnectHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'على الحاسوب افتح الإعدادات ← مضيف طباعة وشغّله، ثم امسح الرمز أو اكتب العنوان والرمز السري. يجب أن يكون الجهازان على نفس الشبكة.'**
+  String get lanConnectHint;
+
+  /// No description provided for @lanScanQr.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح رمز QR من الحاسوب'**
+  String get lanScanQr;
+
+  /// No description provided for @lanHostAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الحاسوب (IP)'**
+  String get lanHostAddress;
+
+  /// No description provided for @lanPort.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنفذ'**
+  String get lanPort;
+
+  /// No description provided for @lanPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز السري (٦ أرقام)'**
+  String get lanPin;
+
+  /// No description provided for @lanConnect.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصل'**
+  String get lanConnect;
+
+  /// No description provided for @lanBadAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عنوان شبكة محلية صحيحاً (مثل 192.168.1.20) ورمزاً من ٦ أرقام.'**
+  String get lanBadAddress;
+
+  /// No description provided for @lanConnectedTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'متصل بـ {name}'**
+  String lanConnectedTo(String name);
+
+  /// No description provided for @lanDisconnect.
+  ///
+  /// In ar, this message translates to:
+  /// **'قطع الاتصال'**
+  String get lanDisconnect;
+
+  /// No description provided for @lanChoosePrinter.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر طابعة من طابعات الحاسوب'**
+  String get lanChoosePrinter;
+
+  /// No description provided for @lanNoPrinters.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طابعات على الحاسوب. أضف طابعة هناك أولاً.'**
+  String get lanNoPrinters;
+
+  /// No description provided for @lanSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطبع على الحاسوب'**
+  String get lanSend;
+
+  /// No description provided for @lanSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسلت {copies} نسخة إلى {printer}'**
+  String lanSent(String copies, String printer);
+
+  /// No description provided for @lanBadQr.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الرمز ليس رمز مضيف طباعة.'**
+  String get lanBadQr;
+
+  /// No description provided for @lanErrBadPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز السري غير صحيح.'**
+  String get lanErrBadPin;
+
+  /// No description provided for @lanErrLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات خاطئة كثيرة. انتظر ٥ دقائق ثم حاول.'**
+  String get lanErrLocked;
+
+  /// No description provided for @lanErrRateLimited.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات كثيرة. انتظر دقيقة.'**
+  String get lanErrRateLimited;
+
+  /// No description provided for @lanErrUnreachable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الوصول إلى الحاسوب. تأكد أن الجهازين على نفس الشبكة وأن مضيف الطباعة مفعّل.'**
+  String get lanErrUnreachable;
+
+  /// No description provided for @lanErrUnauthorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى الاقتران. أدخل الرمز السري من جديد.'**
+  String get lanErrUnauthorized;
+
+  /// No description provided for @lanErrTooWide.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملصق أعرض من رأس هذه الطابعة.'**
+  String get lanErrTooWide;
+
+  /// No description provided for @lanErrPrint.
+  ///
+  /// In ar, this message translates to:
+  /// **'فشلت الطباعة على الحاسوب: {detail}'**
+  String lanErrPrint(String detail);
+
+  /// No description provided for @lanErrOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطأ في الاتصال ({code})'**
+  String lanErrOther(String code);
+
+  /// No description provided for @lanHostSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'مضيف طباعة'**
+  String get lanHostSection;
+
+  /// No description provided for @lanHostSwitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك طابعات هذا الحاسوب مع الهواتف على نفس الشبكة'**
+  String get lanHostSwitch;
+
+  /// No description provided for @lanHostOffNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف افتراضياً. يعمل على الشبكة المحلية فقط، ويحتاج الهاتف الرمز السري.'**
+  String get lanHostOffNote;
+
+  /// No description provided for @lanFirewallNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند التشغيل الأول قد يسأل جدار حماية Windows: اسمح للشبكات الخاصة فقط، لا العامة.'**
+  String get lanFirewallNote;
+
+  /// No description provided for @lanHostPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز السري'**
+  String get lanHostPin;
+
+  /// No description provided for @lanNewPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز جديد'**
+  String get lanNewPin;
+
+  /// No description provided for @lanScanFromPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الهاتف: الطباعة ← اطبع عبر الحاسوب ← امسح الرمز.'**
+  String get lanScanFromPhone;
+
+  /// No description provided for @lanPaired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هواتف مقترنة: {count}'**
+  String lanPaired(String count);
+
+  /// No description provided for @lanJobLog.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل طلبات الطباعة'**
+  String get lanJobLog;
+
+  /// No description provided for @lanNoJobs.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا طلبات بعد.'**
+  String get lanNoJobs;
+
+  /// No description provided for @lanHostError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تشغيل المضيف: {error}'**
+  String lanHostError(String error);
+
+  /// No description provided for @lanNoNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحاسوب غير متصل بشبكة محلية.'**
+  String get lanNoNetwork;
+
+  /// No description provided for @lanApply.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق'**
+  String get lanApply;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

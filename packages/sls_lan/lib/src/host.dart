@@ -162,7 +162,7 @@ class LanHost {
     } on Object catch (e) {
       error = '$e';
     }
-    _record(
+    record(
       LanJobRecord(
         at: _clock(),
         device: device,
@@ -178,7 +178,8 @@ class LanHost {
     return _send(req.response, 200, {'status': 'done'});
   }
 
-  void _record(LanJobRecord r) {
+  /// Adds a line to the job log (newest first, at most 50).
+  void record(LanJobRecord r) {
     _log.insert(0, r);
     if (_log.length > 50) _log.removeLast();
     _changes.add(null);

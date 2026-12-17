@@ -1507,4 +1507,131 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lastPrinted => 'آخر ما طُبع';
+
+  @override
+  String get lanPrintViaPc => 'اطبع عبر الحاسوب';
+
+  @override
+  String get lanConnectTitle => 'الاتصال بالحاسوب';
+
+  @override
+  String get lanConnectHint =>
+      'على الحاسوب افتح الإعدادات ← مضيف طباعة وشغّله، ثم امسح الرمز أو اكتب العنوان والرمز السري. يجب أن يكون الجهازان على نفس الشبكة.';
+
+  @override
+  String get lanScanQr => 'امسح رمز QR من الحاسوب';
+
+  @override
+  String get lanHostAddress => 'عنوان الحاسوب (IP)';
+
+  @override
+  String get lanPort => 'المنفذ';
+
+  @override
+  String get lanPin => 'الرمز السري (٦ أرقام)';
+
+  @override
+  String get lanConnect => 'اتصل';
+
+  @override
+  String get lanBadAddress => 'اكتب عنوان شبكة محلية صحيحاً (مثل 192.168.1.20) ورمزاً من ٦ أرقام.';
+
+  @override
+  String lanConnectedTo(String name) {
+    return 'متصل بـ $name';
+  }
+
+  @override
+  String get lanDisconnect => 'قطع الاتصال';
+
+  @override
+  String get lanChoosePrinter => 'اختر طابعة من طابعات الحاسوب';
+
+  @override
+  String get lanNoPrinters => 'لا توجد طابعات على الحاسوب. أضف طابعة هناك أولاً.';
+
+  @override
+  String get lanSend => 'اطبع على الحاسوب';
+
+  @override
+  String lanSent(String copies, String printer) {
+    return 'أُرسلت $copies نسخة إلى $printer';
+  }
+
+  @override
+  String get lanBadQr => 'هذا الرمز ليس رمز مضيف طباعة.';
+
+  @override
+  String get lanErrBadPin => 'الرمز السري غير صحيح.';
+
+  @override
+  String get lanErrLocked => 'محاولات خاطئة كثيرة. انتظر ٥ دقائق ثم حاول.';
+
+  @override
+  String get lanErrRateLimited => 'طلبات كثيرة. انتظر دقيقة.';
+
+  @override
+  String get lanErrUnreachable =>
+      'تعذّر الوصول إلى الحاسوب. تأكد أن الجهازين على نفس الشبكة وأن مضيف الطباعة مفعّل.';
+
+  @override
+  String get lanErrUnauthorized => 'انتهى الاقتران. أدخل الرمز السري من جديد.';
+
+  @override
+  String get lanErrTooWide => 'الملصق أعرض من رأس هذه الطابعة.';
+
+  @override
+  String lanErrPrint(String detail) {
+    return 'فشلت الطباعة على الحاسوب: $detail';
+  }
+
+  @override
+  String lanErrOther(String code) {
+    return 'خطأ في الاتصال ($code)';
+  }
+
+  @override
+  String get lanHostSection => 'مضيف طباعة';
+
+  @override
+  String get lanHostSwitch => 'شارك طابعات هذا الحاسوب مع الهواتف على نفس الشبكة';
+
+  @override
+  String get lanHostOffNote =>
+      'متوقف افتراضياً. يعمل على الشبكة المحلية فقط، ويحتاج الهاتف الرمز السري.';
+
+  @override
+  String get lanFirewallNote =>
+      'عند التشغيل الأول قد يسأل جدار حماية Windows: اسمح للشبكات الخاصة فقط، لا العامة.';
+
+  @override
+  String get lanHostPin => 'الرمز السري';
+
+  @override
+  String get lanNewPin => 'رمز جديد';
+
+  @override
+  String get lanScanFromPhone => 'من الهاتف: الطباعة ← اطبع عبر الحاسوب ← امسح الرمز.';
+
+  @override
+  String lanPaired(String count) {
+    return 'هواتف مقترنة: $count';
+  }
+
+  @override
+  String get lanJobLog => 'سجل طلبات الطباعة';
+
+  @override
+  String get lanNoJobs => 'لا طلبات بعد.';
+
+  @override
+  String lanHostError(String error) {
+    return 'تعذّر تشغيل المضيف: $error';
+  }
+
+  @override
+  String get lanNoNetwork => 'الحاسوب غير متصل بشبكة محلية.';
+
+  @override
+  String get lanApply => 'تطبيق';
 }
