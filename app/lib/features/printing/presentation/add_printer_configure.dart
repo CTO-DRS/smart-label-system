@@ -14,6 +14,7 @@ import '../application/printing_providers.dart';
 import 'add_printer_stock.dart';
 import 'print_feedback.dart';
 import 'printer_language_ui.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// Add printer, step 2: the suggestion with its confidence, every value
 /// overridable (language, model preset, DPI, head width, memory, label stock
@@ -155,6 +156,7 @@ class _AddPrinterConfigureState extends ConsumerState<AddPrinterConfigure> {
       appBar: AppBar(
         leading: BackButton(onPressed: widget.onBack),
         title: Text(l.configureTitle),
+        actions: const [HelpButton(screen: 'printers')],
       ),
       body: ListView(
         padding: const EdgeInsets.all(SlsSpace.xl),

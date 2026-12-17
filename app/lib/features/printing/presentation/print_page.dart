@@ -13,6 +13,7 @@ import '../application/print_service.dart';
 import '../application/printing_providers.dart';
 import 'bitmap_view.dart';
 import 'print_feedback.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// Print dialog with an exact 1-bit preview of what will be sent.
 class PrintPage extends ConsumerStatefulWidget {
@@ -100,6 +101,7 @@ class _PrintPageState extends ConsumerState<PrintPage> {
           icon: const BackButtonIcon(),
           onPressed: () => context.go('/editor/${widget.designId}'),
         ),
+        actions: const [HelpButton(screen: 'print')],
       ),
       body: printers.isEmpty && _printer == null
           ? EmptyState(

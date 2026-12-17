@@ -540,5 +540,83 @@
   "notPrintedTips": "جرّب لغة أخرى، أو «تعريف النظام» الذي يعمل مع أي طابعة لها تعريف، أو غيّر الدقة أو المقاس ثم اختبر مجدداً.",
   "printerVerified": "مُعتمدة",
   "testLabelSent": "أُرسل ملصق الاختبار",
-  "manualSetup": "إعداد يدوي متقدم"
+  "manualSetup": "إعداد يدوي متقدم",
+  "smartCreate": "إنشاء ذكي",
+  "smartCreateHint": "أجب عن أسئلة قصيرة ونصمّم لك",
+  "wizardNext": "التالي",
+  "wizardBack": "رجوع",
+  "wizardSkip": "تخطَّ",
+  "wizardFinish": "اعرض التصميمات",
+  "wizardStep": "سؤال {n} من {total}",
+  "@wizardStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardPreview": "معاينة مباشرة",
+  "wizardPickVariant": "اختر التصميم المناسب",
+  "wizardScore": "الملاءمة {score}٪",
+  "@wizardScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardBest": "الأفضل",
+  "openInEditor": "افتح في المحرر",
+  "printNow": "اطبع الآن",
+  "saveAsTemplate": "احفظ كقالب",
+  "templateSaved": "حُفظ في «قوالبي»",
+  "myTemplates": "قوالبي",
+  "myTemplatesEmpty": "لا توجد قوالب بعد. احفظ أي تصميم كقالب من «إنشاء ذكي».",
+  "textAnswerHint": "اكتب هنا",
+  "priceAmount": "المبلغ",
+  "barcodeValue": "رقم الباركود",
+  "generateStoreCode": "ولّد رقماً للمتجر",
+  "barcodeFixTo": "صحّح إلى {code}",
+  "@barcodeFixTo": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "barcodeLooksGood": "الرقم صحيح",
+  "dateValue": "التاريخ (سنة-شهر-يوم)",
+  "calendarGregorian": "ميلادي",
+  "calendarHijri": "هجري",
+  "sizeWidthMm": "العرض (مم)",
+  "sizeHeightMm": "الارتفاع (مم)",
+  "nextStepTitle": "الخطوة التالية",
+  "checklistTitle": "أول ملصق في 3 خطوات",
+  "checklistProgress": "{done} من 3",
+  "@checklistProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "tourDone": "فهمت",
+  "dismissTip": "إخفاء",
+  "coachShowMe": "أرني",
+  "coachDoIt": "نفّذها عني",
+  "coachNext": "التالي",
+  "help": "مساعدة",
+  "helpCenter": "مركز المساعدة",
+  "helpSearchHint": "ابحث في المساعدة…",
+  "helpNoResults": "لا توجد نتائج. جرّب كلمة أخرى.",
+  "guidanceSection": "الإرشاد",
+  "modeBeginner": "مبتدئ",
+  "modeExpert": "خبير",
+  "modeHint": "الخبير يخفي التلميحات التعليمية ويبقي التحذيرات المهمة.",
+  "resetTips": "إعادة ضبط التلميحات",
+  "tipsResetDone": "ستظهر التلميحات من جديد",
+  "noPrinterForPrint": "أضف طابعة أولاً للطباعة"
 }

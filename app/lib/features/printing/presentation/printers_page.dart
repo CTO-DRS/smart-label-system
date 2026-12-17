@@ -14,6 +14,7 @@ import '../application/print_service.dart';
 import '../application/printing_providers.dart';
 import 'print_feedback.dart';
 import 'printer_language_ui.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// Printers: one card per configured printer with its specs, state and the
 /// utility actions (test label, calibrate, configuration label).
@@ -35,6 +36,7 @@ class PrintersPage extends ConsumerWidget {
                 title: l.printers,
                 subtitle: count == 0 ? l.printersNone : l.printersCount(count),
                 actions: [
+                  const HelpButton(screen: 'printers'),
                   IconButton(
                     key: const Key('open-jobs'),
                     tooltip: l.printJobs,

@@ -8,6 +8,8 @@ import '../../../designsystem/surfaces.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/backup_actions.dart';
+import '../../smart/presentation/guidance_settings.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// Appearance, language, backup and about — one card per group.
 class SettingsPage extends ConsumerWidget {
@@ -46,7 +48,10 @@ class SettingsPage extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.only(bottom: 120),
           children: [
-            PageHeader(title: l.settings),
+            PageHeader(
+              title: l.settings,
+              actions: const [HelpButton(screen: 'settings')],
+            ),
             Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 720),
@@ -89,6 +94,7 @@ class SettingsPage extends ConsumerWidget {
                           onSelectionChanged: (s) => ctrl.setLocale(Locale(s.first)),
                         ),
                       ]),
+                      group(Icons.school_outlined, l.guidanceSection, [const GuidanceSettings()]),
                       group(Icons.backup_outlined, l.backupRestore, [
                         Wrap(
                           spacing: SlsSpace.md,

@@ -13,6 +13,7 @@ import '../../../shared/files/file_access.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/data_import_service.dart';
 import 'paste_dialog.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// Imported data sets (Excel / CSV / JSON / pasted tables).
 class DataSourcesPage extends ConsumerWidget {
@@ -26,6 +27,7 @@ class DataSourcesPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l.dataSources),
         actions: [
+          const HelpButton(screen: 'data'),
           IconButton(
             key: const Key('data-paste'),
             tooltip: l.pasteData,

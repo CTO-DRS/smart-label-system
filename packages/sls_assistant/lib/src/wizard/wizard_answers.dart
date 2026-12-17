@@ -98,7 +98,8 @@ class WizardAnswers {
     final d = date;
     if (d == null) return null;
     final parts = hijri ? hijriParts(d) : gregorianParts(d);
-    final v = formatDatePattern(parts, 'yyyy/MM/dd', const []) + (hijri ? (arabic ? 'هـ' : ' AH') : '');
+    final v =
+        formatDatePattern(parts, 'yyyy/MM/dd', const []) + (hijri ? (arabic ? 'هـ' : ' AH') : '');
     final exp = dateKind != 'production';
     if (arabic) return '${exp ? 'انتهاء' : 'إنتاج'}: $v';
     return '${exp ? 'EXP' : 'MFG'} $v';

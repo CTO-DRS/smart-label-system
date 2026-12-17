@@ -11,6 +11,7 @@ import '../application/printer_draft.dart';
 import 'add_printer_configure.dart';
 import 'print_feedback.dart';
 import 'printer_language_ui.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// Add printer, step 1: scan (Windows printers / Android USB) and suggest a
 /// language per printer with its confidence, or enter a network address.
@@ -68,6 +69,7 @@ class _AddPrinterPageState extends ConsumerState<AddPrinterPage> {
       appBar: AppBar(
         title: Text(l.addPrinter),
         actions: [
+          const HelpButton(screen: 'printers'),
           IconButton(
             key: const Key('rescan'),
             tooltip: l.rescan,

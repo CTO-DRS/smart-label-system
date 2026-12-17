@@ -15,6 +15,7 @@ import 'form_fields.dart';
 import 'print_feedback.dart';
 import 'printer_form_sections.dart';
 import 'printer_language_ui.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// Add or edit a printer and its label stock profile.
 class PrinterFormPage extends ConsumerStatefulWidget {
@@ -218,6 +219,7 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
       appBar: AppBar(
         title: Text(widget.printerId == 'new' ? l.addPrinter : l.editPrinter),
         actions: [
+          const HelpButton(screen: 'printers'),
           if (widget.printerId != 'new')
             IconButton(
               tooltip: l.deletePrinter,

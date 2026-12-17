@@ -55,7 +55,8 @@ abstract final class LayoutVariantEngine {
     final ship = a.purpose == LabelPurpose.shipping;
     final titleEn = a.english ? (a.nameEn ?? (a.arabic ? null : a.name)) : null;
     return [
-      if (a.arabic && a.name != null) (k: _K.title, w: ship ? 0.2 : 0.26, text: a.name!, bold: true),
+      if (a.arabic && a.name != null)
+        (k: _K.title, w: ship ? 0.2 : 0.26, text: a.name!, bold: true),
       if (titleEn != null) (k: _K.titleEn, w: 0.17, text: titleEn, bold: !a.arabic),
       if (a.address != null) (k: _K.address, w: 0.3, text: a.address!, bold: false),
       if (a.priceText != null) (k: _K.price, w: 0.26, text: a.priceText!, bold: true),
@@ -65,7 +66,15 @@ abstract final class LayoutVariantEngine {
     ];
   }
 
-  static void _place(RelativeLayout l, WizardAnswers a, _Block b, double x, double y, double w, double h) {
+  static void _place(
+    RelativeLayout l,
+    WizardAnswers a,
+    _Block b,
+    double x,
+    double y,
+    double w,
+    double h,
+  ) {
     if (b.k == _K.code) {
       if (a.qr) {
         l.qr(x, y, w < h ? w : h, sample: b.text);
@@ -78,7 +87,12 @@ abstract final class LayoutVariantEngine {
   }
 
   /// Blocks top to bottom; a QR takes a square column on the end side.
-  static RelativeLayout _column(WizardAnswers a, List<_Block> blocks, {double x0 = 0, double w = 1}) {
+  static RelativeLayout _column(
+    WizardAnswers a,
+    List<_Block> blocks, {
+    double x0 = 0,
+    double w = 1,
+  }) {
     final l = RelativeLayout(a.widthHmm, a.heightHmm);
     final qr = a.qr ? blocks.where((b) => b.k == _K.code).firstOrNull : null;
     final rows = blocks.where((b) => b != qr).toList();

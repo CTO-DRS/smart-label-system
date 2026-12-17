@@ -50,9 +50,9 @@ class DesignRepository {
   final int keepAutosaves;
   static const _codec = DocumentCodec();
 
-  Stream<List<DesignSummary>> watchRecent({int limit = 50}) {
+  Stream<List<DesignSummary>> watchRecent({int limit = 50, String kind = 'design'}) {
     final q = _db.select(_db.designs)
-      ..where((d) => d.deletedAt.isNull() & d.kind.equals('design'))
+      ..where((d) => d.deletedAt.isNull() & d.kind.equals(kind))
       ..orderBy([(d) => OrderingTerm.desc(d.updatedAt)])
       ..limit(limit);
     return q.watch().map((rows) => rows.map(_summary).toList());
@@ -100,7 +100,10 @@ class DesignRepository {
     return _codec.decode(row.documentJson);
   }
 
-  Future<void> create(LabelDocument doc, {String? categoryId}) async {
+  /// The user's own templates («قوالبي»): rows with `kind = 'template'`.
+  Stream<List<DesignSummary>> watchTemplates() => watchRecent(limit: 200, kind: 'template');
+
+  Future<void> create(LabelDocument doc, {String? categoryId, String kind = 'design'}) async {
     ensureValid(doc);
     final json = _codec.encode(doc);
     final now = _now();
@@ -111,6 +114,7 @@ class DesignRepository {
             DesignsCompanion.insert(
               id: doc.id,
               name: doc.name,
+              kind: Value(kind),
               categoryId: Value(categoryId),
               widthUm: doc.canvas.width * 10,
               heightUm: doc.canvas.height * 10,

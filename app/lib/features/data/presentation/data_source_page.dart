@@ -7,6 +7,7 @@ import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../home/application/home_providers.dart';
 import '../application/data_import_service.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// One data set: columns, a table preview with problem rows marked, and
 /// "print with a design".
@@ -26,6 +27,7 @@ class DataSourcePage extends ConsumerWidget {
         leading: IconButton(icon: const BackButtonIcon(), onPressed: () => context.go(Routes.data)),
         title: Text(s?.name ?? l.dataSource),
         actions: [
+          const HelpButton(screen: 'data'),
           IconButton(
             tooltip: l.deleteSource,
             icon: const Icon(Icons.delete_outline_rounded),

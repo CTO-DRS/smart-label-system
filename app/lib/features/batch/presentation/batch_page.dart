@@ -11,6 +11,8 @@ import '../../printing/presentation/print_feedback.dart';
 import '../application/batch_controller.dart';
 import '../application/batch_print_service.dart';
 import 'batch_settings.dart';
+import '../../smart/application/smart_providers.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// "N records × copies" with a record navigator over the exact merged
 /// labels, per-record checks, and printing in jobs after confirmation.
@@ -53,6 +55,7 @@ class _BatchPageState extends ConsumerState<BatchPage> {
     final s = ref.read(batchControllerProvider(widget.designId));
     final plan = s.plan;
     if (plan == null || s.printer == null || s.template == null) return;
+    ref.read(guidanceMemoryProvider.notifier).master('batch');
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -107,6 +110,7 @@ class _BatchPageState extends ConsumerState<BatchPage> {
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
         ),
         title: Text('${l.batchPrint} · ${s.template?.name ?? ''}'),
+        actions: const [HelpButton(screen: 'batch')],
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(

@@ -194,6 +194,28 @@ void main() {
     });
   });
 
+  test('manualRepeatCount ignores template and wizard designs', () {
+    LabelDocument d(Map<String, String> meta) =>
+        doc([TextElement(c('t'), text: 'x')]).copyWith(meta: meta);
+    expect(
+      manualRepeatCount([
+        d({}),
+        d({}),
+        d({}),
+        d({'generatedBy': 'wizard'}),
+      ]),
+      3,
+    );
+    expect(
+      manualRepeatCount([
+        d({'templateId': 'a'}),
+        d({'userTemplateId': 'b'}),
+      ]),
+      0,
+    );
+    expect(manualRepeatCount(const []), 0);
+  });
+
   group('FirstLabelChecklist', () {
     test('progress follows the facts', () {
       final none = FirstLabelChecklist.fromFacts(const {});

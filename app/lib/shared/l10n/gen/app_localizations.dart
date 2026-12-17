@@ -2030,6 +2030,288 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إعداد يدوي متقدم'**
   String get manualSetup;
+
+  /// No description provided for @smartCreate.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء ذكي'**
+  String get smartCreate;
+
+  /// No description provided for @smartCreateHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أجب عن أسئلة قصيرة ونصمّم لك'**
+  String get smartCreateHint;
+
+  /// No description provided for @wizardNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get wizardNext;
+
+  /// No description provided for @wizardBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get wizardBack;
+
+  /// No description provided for @wizardSkip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطَّ'**
+  String get wizardSkip;
+
+  /// No description provided for @wizardFinish.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرض التصميمات'**
+  String get wizardFinish;
+
+  /// No description provided for @wizardStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'سؤال {n} من {total}'**
+  String wizardStep(int n, int total);
+
+  /// No description provided for @wizardPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة مباشرة'**
+  String get wizardPreview;
+
+  /// No description provided for @wizardPickVariant.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر التصميم المناسب'**
+  String get wizardPickVariant;
+
+  /// No description provided for @wizardScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاءمة {score}٪'**
+  String wizardScore(int score);
+
+  /// No description provided for @wizardBest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأفضل'**
+  String get wizardBest;
+
+  /// No description provided for @openInEditor.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح في المحرر'**
+  String get openInEditor;
+
+  /// No description provided for @printNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطبع الآن'**
+  String get printNow;
+
+  /// No description provided for @saveAsTemplate.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ كقالب'**
+  String get saveAsTemplate;
+
+  /// No description provided for @templateSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ في «قوالبي»'**
+  String get templateSaved;
+
+  /// No description provided for @myTemplates.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوالبي'**
+  String get myTemplates;
+
+  /// No description provided for @myTemplatesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قوالب بعد. احفظ أي تصميم كقالب من «إنشاء ذكي».'**
+  String get myTemplatesEmpty;
+
+  /// No description provided for @textAnswerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب هنا'**
+  String get textAnswerHint;
+
+  /// No description provided for @priceAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ'**
+  String get priceAmount;
+
+  /// No description provided for @barcodeValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الباركود'**
+  String get barcodeValue;
+
+  /// No description provided for @generateStoreCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولّد رقماً للمتجر'**
+  String get generateStoreCode;
+
+  /// No description provided for @barcodeFixTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحّح إلى {code}'**
+  String barcodeFixTo(String code);
+
+  /// No description provided for @barcodeLooksGood.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم صحيح'**
+  String get barcodeLooksGood;
+
+  /// No description provided for @dateValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ (سنة-شهر-يوم)'**
+  String get dateValue;
+
+  /// No description provided for @calendarGregorian.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميلادي'**
+  String get calendarGregorian;
+
+  /// No description provided for @calendarHijri.
+  ///
+  /// In ar, this message translates to:
+  /// **'هجري'**
+  String get calendarHijri;
+
+  /// No description provided for @sizeWidthMm.
+  ///
+  /// In ar, this message translates to:
+  /// **'العرض (مم)'**
+  String get sizeWidthMm;
+
+  /// No description provided for @sizeHeightMm.
+  ///
+  /// In ar, this message translates to:
+  /// **'الارتفاع (مم)'**
+  String get sizeHeightMm;
+
+  /// No description provided for @nextStepTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة التالية'**
+  String get nextStepTitle;
+
+  /// No description provided for @checklistTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول ملصق في 3 خطوات'**
+  String get checklistTitle;
+
+  /// No description provided for @checklistProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من 3'**
+  String checklistProgress(int done);
+
+  /// No description provided for @tourDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهمت'**
+  String get tourDone;
+
+  /// No description provided for @dismissTip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء'**
+  String get dismissTip;
+
+  /// No description provided for @coachShowMe.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرني'**
+  String get coachShowMe;
+
+  /// No description provided for @coachDoIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفّذها عني'**
+  String get coachDoIt;
+
+  /// No description provided for @coachNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get coachNext;
+
+  /// No description provided for @help.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساعدة'**
+  String get help;
+
+  /// No description provided for @helpCenter.
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز المساعدة'**
+  String get helpCenter;
+
+  /// No description provided for @helpSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في المساعدة…'**
+  String get helpSearchHint;
+
+  /// No description provided for @helpNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج. جرّب كلمة أخرى.'**
+  String get helpNoResults;
+
+  /// No description provided for @guidanceSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإرشاد'**
+  String get guidanceSection;
+
+  /// No description provided for @modeBeginner.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبتدئ'**
+  String get modeBeginner;
+
+  /// No description provided for @modeExpert.
+  ///
+  /// In ar, this message translates to:
+  /// **'خبير'**
+  String get modeExpert;
+
+  /// No description provided for @modeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخبير يخفي التلميحات التعليمية ويبقي التحذيرات المهمة.'**
+  String get modeHint;
+
+  /// No description provided for @resetTips.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة ضبط التلميحات'**
+  String get resetTips;
+
+  /// No description provided for @tipsResetDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستظهر التلميحات من جديد'**
+  String get tipsResetDone;
+
+  /// No description provided for @noPrinterForPrint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف طابعة أولاً للطباعة'**
+  String get noPrinterForPrint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

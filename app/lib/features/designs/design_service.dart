@@ -55,6 +55,24 @@ class DesignService {
     return doc.id;
   }
 
+  /// Saves a copy of [doc] as one of the user's templates («قوالبي»).
+  Future<String> saveAsTemplate(LabelDocument doc) async {
+    final t = doc.copyWith(id: _uuid.v4(), meta: {...doc.meta, 'kind': 'template'});
+    if (!isValidSize(t.canvas.width, t.canvas.height)) throw RangeError('invalid label size');
+    await _designs.create(t, kind: 'template');
+    return t.id;
+  }
+
+  /// Starts a new design from one of the user's templates.
+  Future<String> createFromUserTemplate(String templateId) async {
+    final t = await _designs.load(templateId);
+    if (t == null) throw StateError('template $templateId not found');
+    final meta = {...t.meta}..remove('kind');
+    final doc = t.copyWith(id: _uuid.v4(), meta: {...meta, 'userTemplateId': templateId});
+    await _designs.create(doc);
+    return doc.id;
+  }
+
   Future<String> createFromTemplate(LabelTemplate t, {String? name}) async {
     final doc = t.instantiate(id: _uuid.v4(), name: name);
     await _designs.create(doc, categoryId: 'cat_${t.category.key}');

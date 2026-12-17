@@ -9,9 +9,18 @@ import '../../../shared/l10n/gen/app_localizations.dart';
 /// "What are we printing today?" — always on ink (the signature surface in
 /// both themes) with the last design coming off a paper roll.
 class HomeHero extends StatelessWidget {
-  const HomeHero({super.key, this.lastDesign, required this.onCreate, required this.onAssistant});
+  const HomeHero({
+    super.key,
+    this.lastDesign,
+    required this.onCreate,
+    required this.onAssistant,
+    required this.onSmart,
+  });
   final LabelDocument? lastDesign;
   final VoidCallback onCreate;
+
+  /// «+ إنشاء ذكي», the primary action (the wizard).
+  final VoidCallback onSmart;
   final VoidCallback onAssistant;
 
   @override
@@ -32,9 +41,9 @@ class HomeHero extends StatelessWidget {
           runSpacing: SlsSpace.sm,
           children: [
             PressableScale(
-              key: const Key('hero-new'),
-              semanticLabel: l.newBlankLabel,
-              onTap: onCreate,
+              key: const Key('hero-smart'),
+              semanticLabel: l.smartCreate,
+              onTap: onSmart,
               child: AccentSurface(
                 radius: SlsRadius.md,
                 padding: const EdgeInsets.symmetric(horizontal: SlsSpace.lg, vertical: SlsSpace.md),
@@ -43,10 +52,20 @@ class HomeHero extends StatelessWidget {
                   children: [
                     const Icon(Icons.add_rounded, color: SlsColors.ink),
                     const SizedBox(width: SlsSpace.xs),
-                    Text(l.newBlankLabel, style: t.labelLarge?.copyWith(color: SlsColors.ink)),
+                    Text(l.smartCreate, style: t.labelLarge?.copyWith(color: SlsColors.ink)),
                   ],
                 ),
               ),
+            ),
+            OutlinedButton.icon(
+              key: const Key('hero-new'),
+              onPressed: onCreate,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                side: const BorderSide(color: Color(0x40FFFFFF)),
+              ),
+              icon: const Icon(Icons.crop_free_rounded),
+              label: Text(l.newBlankLabel),
             ),
             OutlinedButton.icon(
               key: const Key('hero-assistant'),

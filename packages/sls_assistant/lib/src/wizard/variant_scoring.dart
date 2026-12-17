@@ -58,7 +58,12 @@ int _dots(num hmm, int dpi) => (hmm * dpi / 2540).floor();
 }
 
 /// Scores [doc] at [dpi]. [primaryId] is the element that should lead.
-VariantScore scoreLayout(LabelDocument doc, int dpi, {String? primaryId, Set<String> overflow = const {}}) {
+VariantScore scoreLayout(
+  LabelDocument doc,
+  int dpi, {
+  String? primaryId,
+  Set<String> overflow = const {},
+}) {
   final minPt = minFontPt(dpi);
   final fits = <double>[], legs = <double>[], issues = <String>[];
   final texts = doc.elements.whereType<TextElement>().toList();

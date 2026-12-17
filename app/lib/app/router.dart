@@ -13,6 +13,8 @@ import '../features/printing/presentation/add_printer_page.dart';
 import '../features/printing/presentation/printer_form_page.dart';
 import '../features/printing/presentation/printers_page.dart';
 import '../features/settings/presentation/settings_page.dart';
+import '../features/smart/presentation/help_page.dart';
+import '../features/smart/presentation/wizard_page.dart';
 import '../features/templates/presentation/templates_page.dart';
 import 'shell.dart';
 
@@ -23,6 +25,8 @@ abstract final class Routes {
   static const printers = '/printers';
   static const data = '/data';
   static const assistant = '/assistant';
+  static const create = '/create';
+  static const help = '/help';
   static String editor(String id) => '/editor/$id';
   static String batch(String id) => '/batch/$id';
   static String dataSource(String id) => '/data/$id';
@@ -56,6 +60,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      GoRoute(path: Routes.create, builder: (_, _) => const WizardPage()),
+      GoRoute(path: Routes.help, builder: (_, _) => const HelpPage()),
       GoRoute(
         path: Routes.assistant,
         builder: (_, state) => AssistantPage(initial: state.uri.queryParameters['q']),

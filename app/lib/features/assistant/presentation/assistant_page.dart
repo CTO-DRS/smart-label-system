@@ -10,6 +10,7 @@ import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/assistant_controller.dart';
 import 'plan_view.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// Request → plan → create design → editor (which opens the review sheet).
 /// Everything runs on the device; nothing prints from here.
@@ -76,6 +77,7 @@ class _AssistantPageState extends ConsumerState<AssistantPage> {
           onPressed: () => context.canPop() ? context.pop() : context.go(Routes.home),
         ),
         title: Text(l.assistantTitle),
+        actions: const [HelpButton(screen: 'assistant')],
       ),
       body: Center(
         child: ConstrainedBox(

@@ -19,6 +19,8 @@ import 'panels/layers_panel.dart';
 import 'panels/side_panel.dart';
 import 'shortcuts.dart';
 import 'toolbar/autosave_indicator.dart';
+import '../../smart/presentation/editor_tips.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// Full-screen label editor. Wide screens: layers | canvas | inspector.
 /// Narrow screens: canvas with layers/inspector in bottom sheets.
@@ -130,8 +132,9 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
         ),
         title: Text(doc?.name ?? l.editor, overflow: TextOverflow.ellipsis),
         actions: doc == null
-            ? null
+            ? const [HelpButton(screen: 'editor')]
             : [
+                const HelpButton(screen: 'editor'),
                 AutosaveIndicator(status: _ctrl.autosave.status),
                 IconButton(
                   key: const Key('review'),
@@ -186,7 +189,12 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
           view: _view,
           focusNode: _focus,
           onEditText: _editSelectedText,
-          child: wide ? _wideBody() : _narrowBody(l),
+          child: Column(
+            children: [
+              if (doc != null) EditorTips(document: doc, onReplace: _ctrl.replaceDocument),
+              Expanded(child: wide ? _wideBody() : _narrowBody(l)),
+            ],
+          ),
         ),
       },
     );

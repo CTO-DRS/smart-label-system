@@ -10,6 +10,7 @@ import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/printing_providers.dart';
 import 'print_feedback.dart';
+import '../../smart/presentation/help_button.dart';
 
 /// The print log, newest first, with reprint (same revision + profile).
 class PrintJobsPage extends ConsumerWidget {
@@ -35,6 +36,7 @@ class PrintJobsPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l.printJobs),
         leading: IconButton(icon: const BackButtonIcon(), onPressed: () => context.go('/printers')),
+        actions: const [HelpButton(screen: 'printers')],
       ),
       body: ref
           .watch(printJobsProvider)

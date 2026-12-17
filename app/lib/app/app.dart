@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../designsystem/themes.dart';
 import '../shared/l10n/gen/app_localizations.dart';
+import '../features/smart/presentation/coach_layer.dart';
 import 'app_settings.dart';
 import 'router.dart';
 
@@ -29,6 +30,7 @@ class SlsApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
+      builder: (context, child) => CoachLayer(router: router, child: child ?? const SizedBox()),
     );
   }
 }

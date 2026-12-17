@@ -1043,4 +1043,154 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manualSetup => 'Advanced manual setup';
+
+  @override
+  String get smartCreate => 'Smart create';
+
+  @override
+  String get smartCreateHint => 'Answer a few questions, we design it';
+
+  @override
+  String get wizardNext => 'Next';
+
+  @override
+  String get wizardBack => 'Back';
+
+  @override
+  String get wizardSkip => 'Skip';
+
+  @override
+  String get wizardFinish => 'Show designs';
+
+  @override
+  String wizardStep(int n, int total) {
+    return 'Question $n of $total';
+  }
+
+  @override
+  String get wizardPreview => 'Live preview';
+
+  @override
+  String get wizardPickVariant => 'Pick a design';
+
+  @override
+  String wizardScore(int score) {
+    return 'Fit $score%';
+  }
+
+  @override
+  String get wizardBest => 'Best';
+
+  @override
+  String get openInEditor => 'Open in editor';
+
+  @override
+  String get printNow => 'Print now';
+
+  @override
+  String get saveAsTemplate => 'Save as template';
+
+  @override
+  String get templateSaved => 'Saved to My templates';
+
+  @override
+  String get myTemplates => 'My templates';
+
+  @override
+  String get myTemplatesEmpty =>
+      'No templates yet. Save any design as a template from Smart create.';
+
+  @override
+  String get textAnswerHint => 'Type here';
+
+  @override
+  String get priceAmount => 'Amount';
+
+  @override
+  String get barcodeValue => 'Barcode number';
+
+  @override
+  String get generateStoreCode => 'Generate in-store code';
+
+  @override
+  String barcodeFixTo(String code) {
+    return 'Fix to $code';
+  }
+
+  @override
+  String get barcodeLooksGood => 'Number is valid';
+
+  @override
+  String get dateValue => 'Date (yyyy-mm-dd)';
+
+  @override
+  String get calendarGregorian => 'Gregorian';
+
+  @override
+  String get calendarHijri => 'Hijri';
+
+  @override
+  String get sizeWidthMm => 'Width (mm)';
+
+  @override
+  String get sizeHeightMm => 'Height (mm)';
+
+  @override
+  String get nextStepTitle => 'Next step';
+
+  @override
+  String get checklistTitle => 'First label in 3 steps';
+
+  @override
+  String checklistProgress(int done) {
+    return '$done of 3';
+  }
+
+  @override
+  String get tourDone => 'Got it';
+
+  @override
+  String get dismissTip => 'Dismiss';
+
+  @override
+  String get coachShowMe => 'Show me';
+
+  @override
+  String get coachDoIt => 'Do it for me';
+
+  @override
+  String get coachNext => 'Next';
+
+  @override
+  String get help => 'Help';
+
+  @override
+  String get helpCenter => 'Help center';
+
+  @override
+  String get helpSearchHint => 'Search help…';
+
+  @override
+  String get helpNoResults => 'No results. Try another word.';
+
+  @override
+  String get guidanceSection => 'Guidance';
+
+  @override
+  String get modeBeginner => 'Beginner';
+
+  @override
+  String get modeExpert => 'Expert';
+
+  @override
+  String get modeHint => 'Expert hides teaching tips; important warnings stay.';
+
+  @override
+  String get resetTips => 'Reset tips';
+
+  @override
+  String get tipsResetDone => 'Tips will show again';
+
+  @override
+  String get noPrinterForPrint => 'Add a printer first to print';
 }

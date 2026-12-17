@@ -7,6 +7,8 @@ import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../home/presentation/home_actions.dart';
 import 'template_card.dart';
+import '../../smart/presentation/help_button.dart';
+import '../../smart/presentation/my_templates.dart';
 
 /// Built-in template catalog filtered by category.
 class TemplatesPage extends ConsumerStatefulWidget {
@@ -16,13 +18,16 @@ class TemplatesPage extends ConsumerStatefulWidget {
 }
 
 class _TemplatesPageState extends ConsumerState<TemplatesPage> {
+  static const _mine = '_mine';
   String? _category;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final ar = Localizations.localeOf(context).languageCode == 'ar';
-    final list = _category == null ? TemplateCatalog.all : TemplateCatalog.inCategory(_category!);
+    final list = _category == null || _category == _mine
+        ? TemplateCatalog.all
+        : TemplateCatalog.inCategory(_category!);
     final actions = HomeActions(context, ref);
     return Scaffold(
       body: SafeArea(
@@ -33,6 +38,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
               title: l.templates,
               subtitle: l.templatesCount(TemplateCatalog.all.length),
               actions: [
+                const HelpButton(screen: 'templates'),
                 IconButton(
                   key: const Key('import-slabel'),
                   tooltip: l.importSlabel,
@@ -47,6 +53,14 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: SlsSpace.xl, vertical: SlsSpace.sm),
                 children: [
+                  ChoiceChip(
+                    key: const Key('cat-mine'),
+                    avatar: const Icon(Icons.bookmark_rounded, size: 18),
+                    label: Text(l.myTemplates),
+                    selected: _category == _mine,
+                    onSelected: (_) => setState(() => _category = _mine),
+                  ),
+                  const SizedBox(width: SlsSpace.sm),
                   ChoiceChip(
                     label: Text(l.allCategories),
                     selected: _category == null,
@@ -65,20 +79,23 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
                 ],
               ),
             ),
-            Expanded(
-              child: GridView.builder(
-                padding: const EdgeInsets.fromLTRB(SlsSpace.xl, SlsSpace.md, SlsSpace.xl, 120),
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 240,
-                  mainAxisExtent: 200,
-                  crossAxisSpacing: SlsSpace.md,
-                  mainAxisSpacing: SlsSpace.md,
+            if (_category == _mine)
+              const Expanded(child: MyTemplatesGrid())
+            else
+              Expanded(
+                child: GridView.builder(
+                  padding: const EdgeInsets.fromLTRB(SlsSpace.xl, SlsSpace.md, SlsSpace.xl, 120),
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 240,
+                    mainAxisExtent: 200,
+                    crossAxisSpacing: SlsSpace.md,
+                    mainAxisSpacing: SlsSpace.md,
+                  ),
+                  itemCount: list.length,
+                  itemBuilder: (_, i) =>
+                      TemplateCard(template: list[i], onTap: () => actions.fromTemplate(list[i])),
                 ),
-                itemCount: list.length,
-                itemBuilder: (_, i) =>
-                    TemplateCard(template: list[i], onTap: () => actions.fromTemplate(list[i])),
               ),
-            ),
           ],
         ),
       ),

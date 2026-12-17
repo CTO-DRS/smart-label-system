@@ -90,3 +90,19 @@ LabelDocument shrinkToStock(LabelDocument doc, int stockW, int stockH) {
     ],
   );
 }
+
+/// How many hand-made designs share the most common layout (same canvas
+/// size and element kinds). Designs from a template or the wizard don't
+/// count. Three or more suggests saving a template.
+int manualRepeatCount(Iterable<LabelDocument> docs) {
+  final counts = <String, int>{};
+  for (final d in docs) {
+    final m = d.meta;
+    if (m.containsKey('templateId') || m.containsKey('generatedBy')) continue;
+    if (m.containsKey('userTemplateId') || d.elements.isEmpty) continue;
+    final kinds = [for (final e in d.elements) e.runtimeType.toString()]..sort();
+    final sig = '${d.canvas.width}x${d.canvas.height}:${kinds.join(',')}';
+    counts[sig] = (counts[sig] ?? 0) + 1;
+  }
+  return counts.values.fold(0, (a, b) => a > b ? a : b);
+}

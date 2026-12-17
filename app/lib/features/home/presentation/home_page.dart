@@ -9,6 +9,8 @@ import '../../../designsystem/components.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/home_providers.dart';
+import '../../smart/presentation/guide_card.dart';
+import '../../smart/presentation/help_button.dart';
 import 'home_actions.dart';
 import 'home_bento.dart';
 import 'home_hero.dart';
@@ -67,6 +69,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   const BrandMark(size: 34),
                   const SizedBox(width: SlsSpace.sm),
                   Expanded(child: Text(l.appTitle, style: t.titleMedium)),
+                  const HelpButton(screen: 'home'),
                   IconButton(
                     key: const Key('home-settings'),
                     tooltip: l.settings,
@@ -82,9 +85,11 @@ class _HomePageState extends ConsumerState<HomePage> {
                 lastDesign: last?.document,
                 onCreate: actions.newBlank,
                 onAssistant: () => context.push(Routes.assistant),
+                onSmart: () => context.push(Routes.create),
               ),
               top: SlsSpace.md,
             ),
+            box(const HomeGuide(), top: SlsSpace.lg),
             box(
               TextField(
                 key: const Key('home-search'),

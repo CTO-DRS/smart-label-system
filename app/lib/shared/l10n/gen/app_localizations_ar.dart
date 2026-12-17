@@ -1043,4 +1043,153 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get manualSetup => 'إعداد يدوي متقدم';
+
+  @override
+  String get smartCreate => 'إنشاء ذكي';
+
+  @override
+  String get smartCreateHint => 'أجب عن أسئلة قصيرة ونصمّم لك';
+
+  @override
+  String get wizardNext => 'التالي';
+
+  @override
+  String get wizardBack => 'رجوع';
+
+  @override
+  String get wizardSkip => 'تخطَّ';
+
+  @override
+  String get wizardFinish => 'اعرض التصميمات';
+
+  @override
+  String wizardStep(int n, int total) {
+    return 'سؤال $n من $total';
+  }
+
+  @override
+  String get wizardPreview => 'معاينة مباشرة';
+
+  @override
+  String get wizardPickVariant => 'اختر التصميم المناسب';
+
+  @override
+  String wizardScore(int score) {
+    return 'الملاءمة $score٪';
+  }
+
+  @override
+  String get wizardBest => 'الأفضل';
+
+  @override
+  String get openInEditor => 'افتح في المحرر';
+
+  @override
+  String get printNow => 'اطبع الآن';
+
+  @override
+  String get saveAsTemplate => 'احفظ كقالب';
+
+  @override
+  String get templateSaved => 'حُفظ في «قوالبي»';
+
+  @override
+  String get myTemplates => 'قوالبي';
+
+  @override
+  String get myTemplatesEmpty => 'لا توجد قوالب بعد. احفظ أي تصميم كقالب من «إنشاء ذكي».';
+
+  @override
+  String get textAnswerHint => 'اكتب هنا';
+
+  @override
+  String get priceAmount => 'المبلغ';
+
+  @override
+  String get barcodeValue => 'رقم الباركود';
+
+  @override
+  String get generateStoreCode => 'ولّد رقماً للمتجر';
+
+  @override
+  String barcodeFixTo(String code) {
+    return 'صحّح إلى $code';
+  }
+
+  @override
+  String get barcodeLooksGood => 'الرقم صحيح';
+
+  @override
+  String get dateValue => 'التاريخ (سنة-شهر-يوم)';
+
+  @override
+  String get calendarGregorian => 'ميلادي';
+
+  @override
+  String get calendarHijri => 'هجري';
+
+  @override
+  String get sizeWidthMm => 'العرض (مم)';
+
+  @override
+  String get sizeHeightMm => 'الارتفاع (مم)';
+
+  @override
+  String get nextStepTitle => 'الخطوة التالية';
+
+  @override
+  String get checklistTitle => 'أول ملصق في 3 خطوات';
+
+  @override
+  String checklistProgress(int done) {
+    return '$done من 3';
+  }
+
+  @override
+  String get tourDone => 'فهمت';
+
+  @override
+  String get dismissTip => 'إخفاء';
+
+  @override
+  String get coachShowMe => 'أرني';
+
+  @override
+  String get coachDoIt => 'نفّذها عني';
+
+  @override
+  String get coachNext => 'التالي';
+
+  @override
+  String get help => 'مساعدة';
+
+  @override
+  String get helpCenter => 'مركز المساعدة';
+
+  @override
+  String get helpSearchHint => 'ابحث في المساعدة…';
+
+  @override
+  String get helpNoResults => 'لا توجد نتائج. جرّب كلمة أخرى.';
+
+  @override
+  String get guidanceSection => 'الإرشاد';
+
+  @override
+  String get modeBeginner => 'مبتدئ';
+
+  @override
+  String get modeExpert => 'خبير';
+
+  @override
+  String get modeHint => 'الخبير يخفي التلميحات التعليمية ويبقي التحذيرات المهمة.';
+
+  @override
+  String get resetTips => 'إعادة ضبط التلميحات';
+
+  @override
+  String get tipsResetDone => 'ستظهر التلميحات من جديد';
+
+  @override
+  String get noPrinterForPrint => 'أضف طابعة أولاً للطباعة';
 }
