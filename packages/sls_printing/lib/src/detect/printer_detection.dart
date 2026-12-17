@@ -25,7 +25,9 @@ class PrinterSuggestion {
   final String vendor;
 
   /// `driver` (Windows driver name), `name` (queue name), `usb` (vendor
-  /// id), `usb_product` (vendor id + product name) or `fallback`.
+  /// id), `usb_product` (vendor id + product name), `bt_name` (Bluetooth
+  /// name table), `bt_driver_name` (Bluetooth name matched a driver-name
+  /// rule), `fallback` or `bt_fallback`.
   final String source;
 
   /// The table entry that matched (glob or hex vendor id).
@@ -80,7 +82,7 @@ class _UsbVendor {
 /// confidence. Rules are tried in file order, so specific patterns come
 /// first. Pure Dart; the caller loads and decodes the JSON.
 class DetectionTable {
-  DetectionTable._(this._driverRules, this._usb, this._fallback);
+  DetectionTable._(this._driverRules, this._usb, this._fallback, this._btRules, this._btFallback);
 
   factory DetectionTable.fromJson(Map<String, Object?> j) {
     final rules = [
@@ -97,12 +99,35 @@ class DetectionTable {
       ]);
     }
     final f = (j['fallback']! as Map).cast<String, Object?>();
-    return DetectionTable._(rules, usb, _Rule.parse({...f, 'pattern': '*'}));
+    final fallback = _Rule.parse({...f, 'pattern': '*'});
+    final bt = [
+      for (final r in ((j['bluetoothNameRules'] as List?) ?? const []).cast<Map<String, Object?>>())
+        _Rule.parse(r),
+    ];
+    final btf = (j['bluetoothFallback'] as Map?)?.cast<String, Object?>();
+    for (final r in [...bt, if (btf != null) _Rule.parse({...btf, 'pattern': '*'})]) {
+      if (r.confidence >= 0.5) throw FormatException('Bluetooth rule ${r.pattern} must stay low (<0.5)');
+      if (r.language == PrinterLanguage.systemDriver) {
+        throw FormatException('Bluetooth rule ${r.pattern}: SPP cannot use the system driver');
+      }
+    }
+    return DetectionTable._(
+      rules,
+      usb,
+      fallback,
+      bt,
+      btf == null ? null : _Rule.parse({...btf, 'pattern': '*'}),
+    );
   }
 
   final List<_Rule> _driverRules;
   final Map<int, _UsbVendor> _usb;
   final _Rule _fallback;
+  final List<_Rule> _btRules;
+  final _Rule? _btFallback;
+
+  /// Driver-name rules reused for Bluetooth names are scaled to stay low.
+  static const bluetoothDriverScale = 0.5;
 
   /// USB vendor ids the table knows.
   Set<int> get knownVendorIds => _usb.keys.toSet();
@@ -134,6 +159,26 @@ class DetectionTable {
       }
     }
     return _suggest(v.rule, 'usb');
+  }
+
+  /// Suggestion for a Bluetooth Classic (SPP) device from its name only.
+  /// Always low confidence: names are user-changeable and many cheap
+  /// printers share generic names, so the user confirms with a test label.
+  /// Order: the Bluetooth name table, then a driver-name rule scaled by
+  /// [bluetoothDriverScale] (rules for the system driver are skipped, since
+  /// SPP sends raw bytes), then the Bluetooth fallback.
+  PrinterSuggestion forBluetooth(String? name) {
+    if (name != null && name.trim().isNotEmpty) {
+      for (final r in _btRules) {
+        if (globMatch(r.pattern, name)) return _suggest(r, 'bt_name');
+      }
+      final r = _firstMatch(name);
+      if (r != null && r.language != PrinterLanguage.systemDriver) {
+        return _suggest(r, 'bt_driver_name', scale: bluetoothDriverScale);
+      }
+    }
+    final f = _btFallback;
+    return f == null ? _suggest(_fallback, 'fallback') : _suggest(f, 'bt_fallback');
   }
 
   /// A printer reached only by address (manual IP): nothing to match.

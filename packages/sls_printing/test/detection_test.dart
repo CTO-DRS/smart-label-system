@@ -132,4 +132,58 @@ void main() {
       ];
     expect(() => DetectionTable.fromJson(bad), throwsFormatException);
   });
+
+  group('Bluetooth names (SPP)', () {
+    test('name table: Sunmi InnerPrinter, MTP-II/PT-210, generic names', () {
+      final inner = t.forBluetooth('InnerPrinter');
+      expect((inner.language, inner.vendor, inner.source), (PrinterLanguage.escpos, 'Sunmi', 'bt_name'));
+      expect(t.forBluetooth('MTP-II').pattern, 'MTP-II*');
+      expect(t.forBluetooth('mpt-ii').language, PrinterLanguage.escpos);
+      expect(t.forBluetooth('PT-210_A1B2').vendor, 'GOOJPRT');
+      expect(t.forBluetooth('Printer001').confidence, 0.3);
+      expect(t.forBluetooth('BlueTooth Printer').confidence, 0.25);
+    });
+
+    test('driver-name rules apply at half confidence, system driver skipped', () {
+      final tsc = t.forBluetooth('TSC Alpha-3R');
+      expect((tsc.language, tsc.source, tsc.confidence), (PrinterLanguage.tspl, 'bt_driver_name', 0.42));
+      final brother = t.forBluetooth('Brother QL-820NWB');
+      expect(brother.source, 'bt_fallback');
+      expect(brother.language, isNot(PrinterLanguage.systemDriver));
+    });
+
+    test('unknown or missing names: low ESC/POS fallback with a note', () {
+      for (final n in ['Headphones', '', null]) {
+        final s = t.forBluetooth(n);
+        expect((s.language, s.source, s.confidence), (PrinterLanguage.escpos, 'bt_fallback', 0.2));
+        expect(s.noteFor('ar'), contains('TSPL'));
+      }
+    });
+
+    test('every Bluetooth suggestion is low confidence', () {
+      for (final n in ['InnerPrinter', 'MTP-II', 'Printer001', 'ZDesigner ZD421', 'EPSON TM-P20', 'x']) {
+        expect(t.forBluetooth(n).level, ConfidenceLevel.low, reason: n);
+      }
+    });
+
+    test('table rejects high-confidence or system-driver Bluetooth rules', () {
+      Map<String, Object?> base(Map<String, Object?> rule) => {
+        'driverRules': <Object>[],
+        'usbVendors': <Object>[],
+        'fallback': {'language': 'systemDriver', 'confidence': 0.3},
+        'bluetoothNameRules': [rule],
+      };
+      expect(
+        () => DetectionTable.fromJson(base({'pattern': 'X*', 'language': 'escpos', 'confidence': 0.6})),
+        throwsFormatException,
+      );
+      expect(
+        () => DetectionTable.fromJson(base({'pattern': 'X*', 'language': 'systemDriver', 'confidence': 0.2})),
+        throwsFormatException,
+      );
+      final noBt = DetectionTable.fromJson(base({'pattern': 'X*', 'language': 'tspl', 'confidence': 0.4})
+        ..remove('bluetoothNameRules'));
+      expect(noBt.forBluetooth('X1').source, 'fallback');
+    });
+  });
 }

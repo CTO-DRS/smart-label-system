@@ -1,6 +1,6 @@
 {
  "version": 1,
- "about": "Printer detection table for Smart Label System. Driver globs are case-insensitive whole-name matches tried top to bottom (specific first). Confidence values are the project's judgement, not measurements. USB vendor ids are from the linux-usb.org usb.ids list (http://www.linux-usb.org/usb.ids). Godex and Xprinter have no vendor id there and are matched by name only.",
+ "about": "Printer detection table for Smart Label System. Driver globs are case-insensitive whole-name matches tried top to bottom (specific first). Confidence values are the project's judgement, not measurements. USB vendor ids are from the linux-usb.org usb.ids list (http://www.linux-usb.org/usb.ids). Godex and Xprinter have no vendor id there and are matched by name only. Bluetooth (SPP, Android) rules match the device name only and are always low confidence (<0.5, the user confirms with a test label); each lists its sources. Names not in bluetoothNameRules fall back to the driver-name rules at half confidence (system-driver rules skipped), then bluetoothFallback.",
  "driverRules": [
   {
    "pattern": "ZDesigner*2844-Z*",
@@ -406,5 +406,104 @@
   "confidence": 0.3,
   "note": "Unknown printer: print through its system driver.",
   "noteAr": "طابعة غير معروفة: الطباعة عبر تعريفها في النظام."
+ },
+ "bluetoothNameRules": [
+  {
+   "pattern": "InnerPrinter",
+   "vendor": "Sunmi",
+   "language": "escpos",
+   "confidence": 0.45,
+   "note": "Built-in printer of Sunmi POS devices: a virtual, always-paired Bluetooth device that takes Sunmi ESC/POS.",
+   "noteAr": "الطابعة المدمجة في أجهزة Sunmi: جهاز بلوتوث افتراضي مقترن دائماً ويقبل أوامر ESC/POS.",
+   "sources": [
+    "https://file.cdn.sunmi.com/SUNMIDOCS/SunmiPrinter-Developer-Docs-1-1.pdf"
+   ]
+  },
+  {
+   "pattern": "MTP-II*",
+   "vendor": "",
+   "language": "escpos",
+   "confidence": 0.4,
+   "note": "58 mm portable receipt printer (Hanin MPT-II; GOOJPRT PT-210 also pairs as MTP-II). ESC/POS raster.",
+   "noteAr": "طابعة إيصالات محمولة 58 مم (Hanin MPT-II، وتظهر GOOJPRT PT-210 أيضاً باسم MTP-II). ESC/POS.",
+   "sources": [
+    "https://megapos.com.ua/download/MPT-II_UM_v1.2.pdf",
+    "https://parzibyte.me/blog/posts/conectar-impresora-pt-210-mtp-ii-android/"
+   ]
+  },
+  {
+   "pattern": "MPT-II*",
+   "vendor": "",
+   "language": "escpos",
+   "confidence": 0.4,
+   "note": "58 mm portable receipt printer (Hanin MPT-II; GOOJPRT PT-210 also pairs as MTP-II). ESC/POS raster.",
+   "noteAr": "طابعة إيصالات محمولة 58 مم (Hanin MPT-II، وتظهر GOOJPRT PT-210 أيضاً باسم MTP-II). ESC/POS.",
+   "sources": [
+    "https://megapos.com.ua/download/MPT-II_UM_v1.2.pdf"
+   ]
+  },
+  {
+   "pattern": "MTP-2*",
+   "vendor": "",
+   "language": "escpos",
+   "confidence": 0.4,
+   "note": "58 mm portable receipt printer (Hanin MPT-II; GOOJPRT PT-210 also pairs as MTP-II). ESC/POS raster.",
+   "noteAr": "طابعة إيصالات محمولة 58 مم (Hanin MPT-II، وتظهر GOOJPRT PT-210 أيضاً باسم MTP-II). ESC/POS.",
+   "sources": [
+    "https://www.food-connect.fr/en/printers/goojprt-pt-210"
+   ]
+  },
+  {
+   "pattern": "PT-210*",
+   "vendor": "GOOJPRT",
+   "language": "escpos",
+   "confidence": 0.4,
+   "note": "GOOJPRT PT-210 58 mm portable receipt printer, ESC/POS.",
+   "noteAr": "طابعة إيصالات محمولة 58 مم ‏GOOJPRT PT-210‏، ESC/POS.",
+   "sources": [
+    "https://www.food-connect.fr/en/printers/goojprt-pt-210",
+    "https://parzibyte.me/blog/posts/conectar-impresora-pt-210-mtp-ii-android/"
+   ]
+  },
+  {
+   "pattern": "PT210*",
+   "vendor": "GOOJPRT",
+   "language": "escpos",
+   "confidence": 0.4,
+   "note": "GOOJPRT PT-210 58 mm portable receipt printer, ESC/POS.",
+   "noteAr": "طابعة إيصالات محمولة 58 مم ‏GOOJPRT PT-210‏، ESC/POS.",
+   "sources": [
+    "https://www.food-connect.fr/en/printers/goojprt-pt-210"
+   ]
+  },
+  {
+   "pattern": "Printer001",
+   "vendor": "",
+   "language": "escpos",
+   "confidence": 0.3,
+   "note": "Factory default Bluetooth name of some POS-58/POS-80 receipt printers; many models share it.",
+   "noteAr": "الاسم الافتراضي لبلوتوث بعض طابعات إيصالات POS-58/POS-80، وتشترك فيه طرازات كثيرة.",
+   "sources": [
+    "https://texnognosia.gr/n260h/n260hpdf14"
+   ]
+  },
+  {
+   "pattern": "BlueTooth Printer*",
+   "vendor": "",
+   "language": "escpos",
+   "confidence": 0.25,
+   "note": "Generic name used by many cheap thermal printers; the language is a guess.",
+   "noteAr": "اسم عام تستخدمه طابعات حرارية رخيصة كثيرة؛ اللغة تخمين.",
+   "sources": [
+    "https://rollansoft.com/easy-thermal-print/en/guides/connect-bluetooth-thermal-printer-android"
+   ]
+  }
+ ],
+ "bluetoothFallback": {
+  "vendor": "",
+  "language": "escpos",
+  "confidence": 0.2,
+  "note": "Unknown Bluetooth printer. Most cheap Bluetooth printers are ESC/POS receipt printers, but label printers may speak TSPL: print the test label and change the language if it is wrong.",
+  "noteAr": "طابعة بلوتوث غير معروفة. معظم طابعات البلوتوث الرخيصة طابعات إيصالات بلغة ESC/POS، لكن طابعات الملصقات قد تتحدث TSPL: اطبع ملصق الاختبار وغيّر اللغة إن كانت خاطئة."
  }
 }
