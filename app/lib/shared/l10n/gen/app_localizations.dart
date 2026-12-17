@@ -774,7 +774,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutBody.
   ///
   /// In ar, this message translates to:
-  /// **'الإصدار 0.4.0 (تجريبي): تصميم الملصقات وطباعتها دون إنترنت على أي طابعة. لم تُجرَّب الطباعة على طابعات حقيقية بعد.'**
+  /// **'الإصدار 0.5.0 (تجريبي): تصميم الملصقات وطباعتها دون إنترنت على أي طابعة. لم تُجرَّب الطباعة على طابعات حقيقية بعد.'**
   String get aboutBody;
 
   /// No description provided for @chooseFile.
@@ -3158,6 +3158,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'صوّر ملصقاً قديماً وحوّله إلى تصميم'**
   String get fromPhotoSub;
+
+  /// No description provided for @transportBluetooth.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلوتوث (أندرويد)'**
+  String get transportBluetooth;
+
+  /// No description provided for @btAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان البلوتوث (MAC)'**
+  String get btAddress;
+
+  /// No description provided for @sourceBluetooth.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلوتوث'**
+  String get sourceBluetooth;
+
+  /// No description provided for @btSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طابعات البلوتوث'**
+  String get btSectionTitle;
+
+  /// No description provided for @btSectionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرن الطابعة أولاً من إعدادات البلوتوث في الهاتف (الرمز غالباً 0000 أو 1234). ندعم البلوتوث الكلاسيكي (SPP) فقط، لا طابعات BLE. الاقتراح من اسم الجهاز فقط، فأكّده بملصق الاختبار.'**
+  String get btSectionHint;
+
+  /// No description provided for @btNonePaired.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أجهزة بلوتوث مقترنة.'**
+  String get btNonePaired;
+
+  /// No description provided for @btNearbyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أجهزة قريبة (غير مقترنة)'**
+  String get btNearbyTitle;
+
+  /// No description provided for @btNoneNearby.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نجد أجهزة بلوتوث قريبة.'**
+  String get btNoneNearby;
+
+  /// No description provided for @btSearchNearby.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن أجهزة قريبة'**
+  String get btSearchNearby;
+
+  /// No description provided for @btSearching.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ البحث…'**
+  String get btSearching;
+
+  /// No description provided for @btProblemUnsupported.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الجهاز لا يدعم البلوتوث.'**
+  String get btProblemUnsupported;
+
+  /// No description provided for @btProblemOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'البلوتوث مغلق. شغّله من إعدادات الهاتف ثم أعد الفحص.'**
+  String get btProblemOff;
+
+  /// No description provided for @btProblemDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسمح للتطبيق باستخدام الأجهزة القريبة. اسمح به من إعدادات التطبيق ثم أعد الفحص.'**
+  String get btProblemDenied;
+
+  /// No description provided for @btProblemFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر فحص البلوتوث: {detail}'**
+  String btProblemFailed(String detail);
+
+  /// No description provided for @btBleSkipped.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُخفي {count} جهاز BLE فقط (غير مدعوم).'**
+  String btBleSkipped(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

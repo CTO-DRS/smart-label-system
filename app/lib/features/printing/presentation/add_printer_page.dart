@@ -6,14 +6,17 @@ import 'package:sls_core/sls_core.dart';
 import '../../../designsystem/surfaces.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
+import '../application/bluetooth_discovery.dart';
 import '../application/printer_discovery.dart';
 import '../application/printer_draft.dart';
 import 'add_printer_configure.dart';
+import 'add_printer_bluetooth.dart';
+import 'found_printer_card.dart';
 import 'print_feedback.dart';
-import 'printer_language_ui.dart';
 import '../../smart/presentation/help_button.dart';
 
-/// Add printer, step 1: scan (Windows printers / Android USB) and suggest a
+/// Add printer, step 1: scan (Windows printers / Android USB / Android
+/// Bluetooth SPP) and suggest a
 /// language per printer with its confidence, or enter a network address.
 /// Picking one opens step 2 ([AddPrinterConfigure]).
 class AddPrinterPage extends ConsumerStatefulWidget {
@@ -73,7 +76,9 @@ class _AddPrinterPageState extends ConsumerState<AddPrinterPage> {
           IconButton(
             key: const Key('rescan'),
             tooltip: l.rescan,
-            onPressed: () => ref.invalidate(discoveredPrintersProvider),
+            onPressed: () => ref
+              ..invalidate(discoveredPrintersProvider)
+              ..invalidate(pairedBluetoothProvider),
             icon: const Icon(Icons.refresh_rounded),
           ),
           const SizedBox(width: SlsSpace.sm),
@@ -111,11 +116,12 @@ class _AddPrinterPageState extends ConsumerState<AddPrinterPage> {
                 ? [Text(l.scanNoneFound)]
                 : [
                     for (final d in list) ...[
-                      _FoundCard(d, onTap: () => _pick(d)),
+                      FoundPrinterCard(d, onTap: () => _pick(d)),
                       const SizedBox(height: SlsSpace.md),
                     ],
                   ],
           ),
+          AddPrinterBluetoothSection(onPick: _pick),
           const SizedBox(height: SlsSpace.lg),
           SlsCard(
             child: Column(
@@ -179,62 +185,6 @@ class _AddPrinterPageState extends ConsumerState<AddPrinterPage> {
               label: Text(l.manualSetup),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _FoundCard extends StatelessWidget {
-  const _FoundCard(this.d, {required this.onTap});
-  final DiscoveredPrinter d;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
-    final f = d.found, s = d.suggestion;
-    final (icon, source) = switch (f.source) {
-      DiscoverySource.windows => (Icons.print_rounded, l.sourceWindows),
-      DiscoverySource.usb => (Icons.usb_rounded, l.sourceUsb),
-      DiscoverySource.network => (Icons.lan_outlined, l.sourceNetwork),
-    };
-    final detail = [source, if (f.driverName?.isNotEmpty == true) f.driverName!].join(' · ');
-    return SlsCard(
-      key: Key('found-${f.name}'),
-      onTap: onTap,
-      child: Row(
-        children: [
-          IconBadge(icon),
-          const SizedBox(width: SlsSpace.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(f.name, style: t.titleMedium),
-                Text(detail, style: t.bodySmall),
-                const SizedBox(height: SlsSpace.xs),
-                Wrap(
-                  spacing: SlsSpace.sm,
-                  runSpacing: SlsSpace.xs,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    SpecChip(
-                      l.suggestedLanguage(languageLabel(l, s.language)),
-                      icon: Icons.auto_awesome_rounded,
-                    ),
-                    ConfidencePill(s),
-                  ],
-                ),
-                if (s.noteFor(Localizations.localeOf(context).languageCode) case final note?) ...[
-                  const SizedBox(height: SlsSpace.xs),
-                  Text(note, style: t.bodySmall),
-                ],
-              ],
-            ),
-          ),
-          const Icon(Icons.chevron_right_rounded),
         ],
       ),
     );

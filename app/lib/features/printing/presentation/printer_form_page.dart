@@ -120,6 +120,7 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
       },
       TransportKind.usb => {TransportParams.usbDevice: v(TransportParams.usbDevice)},
       TransportKind.system => const {},
+      TransportKind.bluetooth => {TransportParams.btAddress: v(TransportParams.btAddress).toUpperCase()},
     };
   }
 
@@ -187,9 +188,11 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
     try {
       final found = await discoverPrinters(_transport);
       if (!mounted) return;
-      final key = _transport == TransportKind.usb
-          ? TransportParams.usbDevice
-          : TransportParams.printerName;
+      final key = switch (_transport) {
+        TransportKind.usb => TransportParams.usbDevice,
+        TransportKind.bluetooth => TransportParams.btAddress,
+        _ => TransportParams.printerName,
+      };
       final pick = await showDialog<String>(
         context: context,
         builder: (ctx) => SimpleDialog(

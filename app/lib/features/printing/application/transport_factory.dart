@@ -14,12 +14,13 @@ abstract final class TransportParams {
   static const comPort = 'comPort'; // serial
   static const baud = 'baud'; // serial
   static const usbDevice = 'usbDevice'; // Android USB
+  static const btAddress = 'btAddress'; // Android Bluetooth SPP (MAC)
 }
 
 /// Which transports exist on this OS.
 List<TransportKind> availableTransports() => [
   if (Platform.isWindows) ...[TransportKind.winspool, TransportKind.serial],
-  if (Platform.isAndroid) ...[TransportKind.usb, TransportKind.system],
+  if (Platform.isAndroid) ...[TransportKind.usb, TransportKind.bluetooth, TransportKind.system],
   TransportKind.tcp,
 ];
 
@@ -60,6 +61,11 @@ PrinterTransport transportFor(PrinterInfo p) {
         throw TransportException('USB host printing is implemented for Android only');
       }
       return AndroidUsbTransport(need(TransportParams.usbDevice));
+    case TransportKind.bluetooth:
+      if (!Platform.isAndroid) {
+        throw TransportException('Bluetooth printing is implemented for Android only');
+      }
+      return AndroidBluetoothTransport(need(TransportParams.btAddress));
     case TransportKind.system:
       throw TransportException('${p.displayName} prints through the system driver, not raw bytes');
   }
@@ -80,13 +86,20 @@ SystemLabelPrinter systemPrinterFor(PrinterInfo p) {
 }
 
 /// Printers the OS can list for [kind] as (value to store, label):
-/// Windows spooler queues, or Android USB devices. Empty for the others.
+/// Windows spooler queues, Android USB devices or paired Bluetooth devices
+/// (BLE-only ones skipped). Empty for the others.
 Future<List<(String, String)>> discoverPrinters(TransportKind kind) async {
   if (kind == TransportKind.winspool && Platform.isWindows) {
     return [for (final n in listWindowsPrinters()) (n, n)];
   }
   if (kind == TransportKind.usb && Platform.isAndroid) {
     return [for (final d in await listUsbPrinters()) (d.device, d.label)];
+  }
+  if (kind == TransportKind.bluetooth && Platform.isAndroid) {
+    return [
+      for (final d in await listPairedBluetooth())
+        if (!d.bleOnly) (d.address, '${d.label} (${d.address})'),
+    ];
   }
   return const [];
 }

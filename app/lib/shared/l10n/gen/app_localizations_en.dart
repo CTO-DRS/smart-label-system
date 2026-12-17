@@ -360,7 +360,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Version 0.4.0 (pre-release): offline label design and printing for any printer. Not yet verified on real printers.';
+      'Version 0.5.0 (pre-release): offline label design and printing for any printer. Not yet verified on real printers.';
 
   @override
   String get chooseFile => 'Choose a file';
@@ -1673,4 +1673,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fromPhotoSub => 'Photograph an old label and turn it into a design';
+
+  @override
+  String get transportBluetooth => 'Bluetooth (Android)';
+
+  @override
+  String get btAddress => 'Bluetooth address (MAC)';
+
+  @override
+  String get sourceBluetooth => 'Bluetooth';
+
+  @override
+  String get btSectionTitle => 'Bluetooth printers';
+
+  @override
+  String get btSectionHint =>
+      'Pair the printer in the phone\'s Bluetooth settings first (the PIN is often 0000 or 1234). Only Bluetooth Classic (SPP) is supported, not BLE printers. The suggestion comes from the device name only, so confirm it with the test label.';
+
+  @override
+  String get btNonePaired => 'No paired Bluetooth devices.';
+
+  @override
+  String get btNearbyTitle => 'Nearby (not paired)';
+
+  @override
+  String get btNoneNearby => 'No nearby Bluetooth devices found.';
+
+  @override
+  String get btSearchNearby => 'Search nearby';
+
+  @override
+  String get btSearching => 'Searching…';
+
+  @override
+  String get btProblemUnsupported => 'This device has no Bluetooth.';
+
+  @override
+  String get btProblemOff => 'Bluetooth is off. Turn it on in the phone settings, then rescan.';
+
+  @override
+  String get btProblemDenied =>
+      'The app is not allowed to use nearby devices. Allow it in the app settings, then rescan.';
+
+  @override
+  String btProblemFailed(String detail) {
+    return 'Bluetooth scan failed: $detail';
+  }
+
+  @override
+  String btBleSkipped(int count) {
+    return '$count BLE-only device(s) hidden (not supported).';
+  }
 }

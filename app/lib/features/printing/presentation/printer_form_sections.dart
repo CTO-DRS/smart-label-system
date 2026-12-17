@@ -50,6 +50,7 @@ class ConnectionFields extends StatelessWidget {
                   TransportKind.tcp => l.transportTcp,
                   TransportKind.serial => l.transportSerial,
                   TransportKind.system => l.transportSystem,
+                  TransportKind.bluetooth => l.transportBluetooth,
                 }),
               ),
           ],
@@ -70,8 +71,11 @@ class ConnectionFields extends StatelessWidget {
             field(TransportParams.baud, l.baudRate, validator: num),
           ],
           TransportKind.system => <Widget>[],
+          TransportKind.bluetooth => [field(TransportParams.btAddress, l.btAddress, validator: req)],
         },
-        if (transport == TransportKind.winspool || transport == TransportKind.usb)
+        if (transport == TransportKind.winspool ||
+            transport == TransportKind.usb ||
+            transport == TransportKind.bluetooth)
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: OutlinedButton.icon(

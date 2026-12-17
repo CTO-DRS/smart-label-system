@@ -12,7 +12,7 @@ import '../../../data/repositories/preset_repository.dart';
 import 'transport_factory.dart';
 
 /// Where a found printer came from.
-enum DiscoverySource { windows, usb, network }
+enum DiscoverySource { windows, usb, network, bluetooth }
 
 /// What the OS reports about a printer, before any suggestion.
 class FoundPrinter {
@@ -27,13 +27,14 @@ class FoundPrinter {
 
   final DiscoverySource source;
 
-  /// Windows queue name, USB product label, or `host:port`.
+  /// Windows queue name, USB product label, Bluetooth name, or `host:port`.
   final String name;
   final String? driverName;
   final int? vendorId;
   final String? productName;
 
-  /// Windows printer name, Android USB device path, or `host:port`.
+  /// Windows printer name, Android USB device path, Bluetooth MAC, or
+  /// `host:port`.
   final String? address;
 }
 
@@ -92,6 +93,7 @@ DiscoveredPrinter suggest(FoundPrinter f, DetectionTable t) =>
       DiscoverySource.windows => t.forWindowsPrinter(queueName: f.name, driverName: f.driverName),
       DiscoverySource.usb => t.forUsb(f.vendorId ?? 0, productName: f.productName ?? f.name),
       DiscoverySource.network => t.forNetwork(),
+      DiscoverySource.bluetooth => t.forBluetooth(f.productName),
     });
 
 /// A printer entered by address (raw TCP, port 9100 by default).
@@ -108,6 +110,10 @@ FoundPrinter networkPrinter(String host, {int port = 9100}) =>
       return system
           ? (TransportKind.system, const <String, String>{})
           : (TransportKind.usb, {TransportParams.usbDevice: f.address ?? ''});
+    case DiscoverySource.bluetooth:
+      return system
+          ? (TransportKind.system, const <String, String>{})
+          : (TransportKind.bluetooth, {TransportParams.btAddress: f.address ?? ''});
     case DiscoverySource.network:
       if (system) return (TransportKind.system, const <String, String>{});
       final parts = (f.address ?? f.name).split(':');

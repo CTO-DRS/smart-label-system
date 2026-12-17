@@ -359,7 +359,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'الإصدار 0.4.0 (تجريبي): تصميم الملصقات وطباعتها دون إنترنت على أي طابعة. لم تُجرَّب الطباعة على طابعات حقيقية بعد.';
+      'الإصدار 0.5.0 (تجريبي): تصميم الملصقات وطباعتها دون إنترنت على أي طابعة. لم تُجرَّب الطباعة على طابعات حقيقية بعد.';
 
   @override
   String get chooseFile => 'اختر ملفاً';
@@ -1673,4 +1673,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fromPhotoSub => 'صوّر ملصقاً قديماً وحوّله إلى تصميم';
+
+  @override
+  String get transportBluetooth => 'بلوتوث (أندرويد)';
+
+  @override
+  String get btAddress => 'عنوان البلوتوث (MAC)';
+
+  @override
+  String get sourceBluetooth => 'بلوتوث';
+
+  @override
+  String get btSectionTitle => 'طابعات البلوتوث';
+
+  @override
+  String get btSectionHint =>
+      'اقرن الطابعة أولاً من إعدادات البلوتوث في الهاتف (الرمز غالباً 0000 أو 1234). ندعم البلوتوث الكلاسيكي (SPP) فقط، لا طابعات BLE. الاقتراح من اسم الجهاز فقط، فأكّده بملصق الاختبار.';
+
+  @override
+  String get btNonePaired => 'لا توجد أجهزة بلوتوث مقترنة.';
+
+  @override
+  String get btNearbyTitle => 'أجهزة قريبة (غير مقترنة)';
+
+  @override
+  String get btNoneNearby => 'لم نجد أجهزة بلوتوث قريبة.';
+
+  @override
+  String get btSearchNearby => 'ابحث عن أجهزة قريبة';
+
+  @override
+  String get btSearching => 'جارٍ البحث…';
+
+  @override
+  String get btProblemUnsupported => 'هذا الجهاز لا يدعم البلوتوث.';
+
+  @override
+  String get btProblemOff => 'البلوتوث مغلق. شغّله من إعدادات الهاتف ثم أعد الفحص.';
+
+  @override
+  String get btProblemDenied =>
+      'لم يُسمح للتطبيق باستخدام الأجهزة القريبة. اسمح به من إعدادات التطبيق ثم أعد الفحص.';
+
+  @override
+  String btProblemFailed(String detail) {
+    return 'تعذّر فحص البلوتوث: $detail';
+  }
+
+  @override
+  String btBleSkipped(int count) {
+    return 'أُخفي $count جهاز BLE فقط (غير مدعوم).';
+  }
 }

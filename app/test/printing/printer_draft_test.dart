@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sls_app/data/repositories/preset_repository.dart';
 import 'package:sls_app/data/repositories/settings_repository.dart';
+import 'package:sls_app/features/printing/application/bluetooth_discovery.dart';
 import 'package:sls_app/features/printing/application/printer_discovery.dart';
 import 'package:sls_app/features/printing/application/printer_draft.dart';
 import 'package:sls_printing/sls_printing.dart';
@@ -65,6 +66,16 @@ void main() {
     final net = networkPrinter('10.0.0.9', port: 6101);
     final n = connectionFor(net, PrinterLanguage.zpl);
     expect((n.$1, n.$2['host'], n.$2['port']), (TransportKind.tcp, '10.0.0.9', '6101'));
+  });
+
+  test('Bluetooth: low suggestion from the name, SPP connection by MAC', () {
+    final bt = bluetoothPrinter('DC:0D:51:5F:43:3E', name: 'MTP-II');
+    final d = draftFor(bt);
+    expect(d.language, PrinterLanguage.escpos);
+    final c = connectionFor(bt, d.language);
+    expect((c.$1, c.$2['btAddress']), (TransportKind.bluetooth, 'DC:0D:51:5F:43:3E'));
+    expect(connectionFor(bt, PrinterLanguage.systemDriver).$1, TransportKind.system);
+    expect(bluetoothPrinter('AA:BB:CC:DD:EE:FF').name, 'AA:BB:CC:DD:EE:FF');
   });
 
   test('ESC/POS draft gets a receipt stock that fits the head', () {

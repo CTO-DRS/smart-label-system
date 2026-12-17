@@ -12,7 +12,8 @@ enum PrinterLanguage { epl2, zpl, raster, tspl, escpos, cpcl, systemDriver }
 /// How bytes reach the printer. `system` = the OS print system (used with
 /// [PrinterLanguage.systemDriver] on Android; on Windows the driver path uses
 /// the `winspool` printer name).
-enum TransportKind { winspool, usb, tcp, serial, system }
+/// Stored by name; new kinds are appended (`bluetooth` = Android SPP, v0.5.0).
+enum TransportKind { winspool, usb, tcp, serial, system, bluetooth }
 
 /// Media sensing type.
 enum MediaType { gap, blackMark, continuous }
