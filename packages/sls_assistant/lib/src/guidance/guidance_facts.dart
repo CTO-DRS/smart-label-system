@@ -1,5 +1,6 @@
 import 'package:sls_core/sls_core.dart';
 
+import '../products/product_fill.dart';
 import '../wizard/barcode_tools.dart';
 
 /// Fact names the guidance rules test. The app fills a `Map<String,
@@ -51,7 +52,10 @@ Map<String, Object?> documentFacts(
       break;
     }
   }
-  final empty = requiredFields.where((f) => '${record[f] ?? ''}'.trim().isEmpty).length;
+  // Required data fields with no value, plus text boxes marked «مطلوب».
+  final empty =
+      requiredFields.where((f) => '${record[f] ?? ''}'.trim().isEmpty).length +
+      emptyRequired(doc, record: record).length;
   final lang = printerLanguage?.toLowerCase();
   final c = doc.canvas;
   final over = stockW != null && stockH != null && (c.width > stockW || c.height > stockH);

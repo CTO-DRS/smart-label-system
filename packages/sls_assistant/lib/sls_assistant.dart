@@ -20,6 +20,8 @@ export 'src/intent/assistant_plan.dart';
 export 'src/intent/design_generator.dart';
 export 'src/intent/intent.dart';
 export 'src/intent/intent_parser.dart';
+export 'src/palette/command_palette.dart';
+export 'src/products/product_fill.dart';
 export 'src/provider/assistant_provider.dart';
 export 'src/wizard/barcode_tools.dart';
 export 'src/wizard/layout_variants.dart';

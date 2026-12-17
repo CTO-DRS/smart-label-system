@@ -143,6 +143,7 @@ class DocumentCodec {
         common,
         text: p.str('text'),
         maxLines: p.intOrNull('maxLines'),
+        required: p.boolean('required'),
       ),
       ElementKind.image => ImageElement(
         common,

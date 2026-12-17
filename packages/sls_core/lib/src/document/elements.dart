@@ -3,6 +3,8 @@ import 'package:meta/meta.dart';
 import 'frame.dart';
 import 'style.dart';
 
+part 'element_shapes.dart';
+
 /// Element kinds, also used as the `kind` discriminator in JSON.
 enum ElementKind { text, image, barcode, qr, rect, ellipse, line }
 
@@ -141,27 +143,36 @@ bool _mapEq(Map<String, Object?> a, Map<String, Object?> b) {
 }
 
 class TextElement extends LabelElement {
-  const TextElement(super.common, {required this.text, this.maxLines});
+  const TextElement(super.common, {required this.text, this.maxLines, this.required = false});
 
   final String text;
 
   /// `null` = unlimited (wraps inside the frame).
   final int? maxLines;
 
+  /// Marked «مطلوب» in the editor: printing is blocked while it is empty.
+  final bool required;
+
   @override
   ElementKind get kind => ElementKind.text;
 
   @override
-  TextElement rebuild(ElementCommon common) => TextElement(common, text: text, maxLines: maxLines);
+  TextElement rebuild(ElementCommon common) =>
+      TextElement(common, text: text, maxLines: maxLines, required: required);
 
-  TextElement copyWith({String? text, int? Function()? maxLines}) => TextElement(
+  TextElement copyWith({String? text, int? Function()? maxLines, bool? required}) => TextElement(
     common,
     text: text ?? this.text,
     maxLines: maxLines == null ? this.maxLines : maxLines(),
+    required: required ?? this.required,
   );
 
   @override
-  Map<String, Object?> propsJson() => {'text': text, if (maxLines != null) 'maxLines': maxLines};
+  Map<String, Object?> propsJson() => {
+    'text': text,
+    if (maxLines != null) 'maxLines': maxLines,
+    if (required) 'required': true,
+  };
 }
 
 enum ImageFit { contain, cover, fill }
@@ -246,51 +257,4 @@ class QrElement extends LabelElement {
 
   @override
   Map<String, Object?> propsJson() => {'data': data, 'ec': errorCorrection.name};
-}
-
-class RectElement extends LabelElement {
-  const RectElement(super.common, {this.cornerRadius = 0});
-
-  /// Corner radius in hmm.
-  final int cornerRadius;
-
-  @override
-  ElementKind get kind => ElementKind.rect;
-
-  @override
-  RectElement rebuild(ElementCommon common) => RectElement(common, cornerRadius: cornerRadius);
-
-  RectElement copyWith({int? cornerRadius}) =>
-      RectElement(common, cornerRadius: cornerRadius ?? this.cornerRadius);
-
-  @override
-  Map<String, Object?> propsJson() => {'radius': cornerRadius};
-}
-
-class EllipseElement extends LabelElement {
-  const EllipseElement(super.common);
-
-  @override
-  ElementKind get kind => ElementKind.ellipse;
-
-  @override
-  EllipseElement rebuild(ElementCommon common) => EllipseElement(common);
-
-  @override
-  Map<String, Object?> propsJson() => const {};
-}
-
-/// A straight line from the frame's top-left to its bottom-right corner.
-/// A horizontal line has height 0; a vertical line has width 0.
-class LineElement extends LabelElement {
-  const LineElement(super.common);
-
-  @override
-  ElementKind get kind => ElementKind.line;
-
-  @override
-  LineElement rebuild(ElementCommon common) => LineElement(common);
-
-  @override
-  Map<String, Object?> propsJson() => const {};
 }

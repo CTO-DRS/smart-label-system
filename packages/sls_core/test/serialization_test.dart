@@ -7,6 +7,21 @@ import 'fixtures.dart';
 
 void main() {
   const codec = DocumentCodec();
+  test('text «required» flag round-trips and is omitted when false', () {
+    const common = ElementCommon(id: 't', frame: Frame(x: 0, y: 0, width: 100, height: 100));
+    const on = TextElement(common, text: '', required: true);
+    final j = DocumentCodec.elementToJson(on);
+    expect((j['props'] as Map)['required'], isTrue);
+    expect(DocumentCodec.elementToJson(const TextElement(common, text: ''))['props'], {'text': ''});
+    final d = LabelDocument(
+      id: 'd',
+      name: 'd',
+      canvas: const LabelCanvas(width: 1000, height: 1000),
+      elements: const [on],
+    );
+    expect((codec.decode(codec.encode(d)).elements.single as TextElement).required, isTrue);
+    expect(on == on.copyWith(required: false), isFalse);
+  });
   test('round trip preserves every field', () {
     final d = sampleDoc();
     final json = codec.encode(d);

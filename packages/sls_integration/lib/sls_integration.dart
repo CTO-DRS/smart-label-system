@@ -3,3 +3,4 @@
 library;
 
 export 'src/contracts.dart';
+export 'src/open_food_facts.dart';

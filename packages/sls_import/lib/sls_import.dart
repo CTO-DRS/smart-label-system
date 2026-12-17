@@ -9,6 +9,8 @@ export 'src/import_contracts.dart';
 export 'src/json/json_importer.dart';
 export 'src/mapping/column_mapper.dart';
 export 'src/mapping/synonyms.dart';
+export 'src/products/product_record.dart';
+export 'src/products/product_table.dart';
 export 'src/table_result.dart';
 export 'src/xls/biff_reader.dart';
 export 'src/xls/xls_importer.dart';
