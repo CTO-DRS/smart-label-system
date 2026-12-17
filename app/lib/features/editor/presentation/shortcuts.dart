@@ -7,8 +7,9 @@ import 'canvas/canvas_view_controller.dart';
 /// Desktop keyboard shortcuts (Windows; also any hardware keyboard).
 /// Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z) undo/redo, Ctrl+C/V/D copy/paste/duplicate,
 /// Ctrl+G / Ctrl+Shift+G group/ungroup, Ctrl+A select all, Delete remove,
-/// arrows nudge 1 mm (Shift: 0.1 mm), Esc deselect, Ctrl +/-/0 zoom,
-/// Enter / F2 edit the selected text in place. While a text field has focus
+/// arrows nudge 1 mm (Shift: 10 mm, Alt: 0.1 mm), Esc deselect, Ctrl +/-/0
+/// zoom, Ctrl+S save now, Ctrl+P print, Enter / F2 edit the selected text in
+/// place. Ctrl+K/N/O are global (see `GlobalShortcuts`). While a text field has focus
 /// no shortcut fires and every key reaches the field.
 class EditorShortcuts extends StatelessWidget {
   const EditorShortcuts({
@@ -18,14 +19,19 @@ class EditorShortcuts extends StatelessWidget {
     required this.focusNode,
     required this.child,
     this.onEditText,
+    this.onSave,
+    this.onPrint,
   });
   final EditorController ctrl;
   final CanvasViewController view;
   final FocusNode focusNode;
   final Widget child;
   final VoidCallback? onEditText;
+  final VoidCallback? onSave;
+  final VoidCallback? onPrint;
 
   static const _mm = 100;
+  static const _big = 1000;
   static const _fine = 10;
 
   Future<void> _copy() async {
@@ -60,17 +66,25 @@ class EditorShortcuts extends StatelessWidget {
       const SingleActivator(LogicalKeyboardKey.delete): ctrl.deleteSelection,
       const SingleActivator(LogicalKeyboardKey.backspace): ctrl.deleteSelection,
       const SingleActivator(LogicalKeyboardKey.escape): ctrl.clearSelection,
-      const SingleActivator(LogicalKeyboardKey.arrowLeft): () => ctrl.nudge(-_mm, 0),
-      const SingleActivator(LogicalKeyboardKey.arrowRight): () => ctrl.nudge(_mm, 0),
-      const SingleActivator(LogicalKeyboardKey.arrowUp): () => ctrl.nudge(0, -_mm),
-      const SingleActivator(LogicalKeyboardKey.arrowDown): () => ctrl.nudge(0, _mm),
-      const SingleActivator(LogicalKeyboardKey.arrowLeft, shift: true): () => ctrl.nudge(-_fine, 0),
-      const SingleActivator(LogicalKeyboardKey.arrowRight, shift: true): () => ctrl.nudge(_fine, 0),
-      const SingleActivator(LogicalKeyboardKey.arrowUp, shift: true): () => ctrl.nudge(0, -_fine),
-      const SingleActivator(LogicalKeyboardKey.arrowDown, shift: true): () => ctrl.nudge(0, _fine),
+      for (final (step, shift, alt) in const [
+        (_mm, false, false),
+        (_big, true, false),
+        (_fine, false, true),
+      ]) ...{
+        SingleActivator(LogicalKeyboardKey.arrowLeft, shift: shift, alt: alt): () =>
+            ctrl.nudge(-step, 0),
+        SingleActivator(LogicalKeyboardKey.arrowRight, shift: shift, alt: alt): () =>
+            ctrl.nudge(step, 0),
+        SingleActivator(LogicalKeyboardKey.arrowUp, shift: shift, alt: alt): () =>
+            ctrl.nudge(0, -step),
+        SingleActivator(LogicalKeyboardKey.arrowDown, shift: shift, alt: alt): () =>
+            ctrl.nudge(0, step),
+      },
       const SingleActivator(LogicalKeyboardKey.equal, control: true): () => view.zoomBy(1.25),
       const SingleActivator(LogicalKeyboardKey.minus, control: true): () => view.zoomBy(0.8),
       const SingleActivator(LogicalKeyboardKey.digit0, control: true): view.fit,
+      const SingleActivator(LogicalKeyboardKey.keyS, control: true): ?onSave,
+      const SingleActivator(LogicalKeyboardKey.keyP, control: true): ?onPrint,
       if (onEditText != null) ...{
         const SingleActivator(LogicalKeyboardKey.enter): onEditText!,
         const SingleActivator(LogicalKeyboardKey.f2): onEditText!,

@@ -6,6 +6,7 @@ import '../designsystem/themes.dart';
 import '../shared/l10n/gen/app_localizations.dart';
 import '../features/smart/presentation/coach_layer.dart';
 import 'app_settings.dart';
+import 'global_shortcuts.dart';
 import 'router.dart';
 
 class SlsApp extends ConsumerWidget {
@@ -30,7 +31,10 @@ class SlsApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
-      builder: (context, child) => CoachLayer(router: router, child: child ?? const SizedBox()),
+      builder: (context, child) => GlobalShortcuts(
+        router: router,
+        child: CoachLayer(router: router, child: child ?? const SizedBox()),
+      ),
     );
   }
 }

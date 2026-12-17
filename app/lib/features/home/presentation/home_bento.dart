@@ -11,12 +11,22 @@ import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../printing/application/printing_providers.dart';
 import 'home_actions.dart';
 
-/// Bento grid of the main actions. Two columns on phones, four on wide
+/// Bento grid of the main actions. Two columns on phones, three on wide
 /// screens; the printer tile spans the full width and shows its state.
 class HomeBento extends ConsumerWidget {
-  const HomeBento({super.key, required this.actions, this.lastDesignId});
+  const HomeBento({
+    super.key,
+    required this.actions,
+    this.lastDesignId,
+    this.printed = false,
+    this.onPalette,
+  });
   final HomeActions actions;
+
+  /// The last printed design (or, before any print, the last edited one).
   final String? lastDesignId;
+  final bool printed;
+  final VoidCallback? onPalette;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -47,15 +57,29 @@ class HomeBento extends ConsumerWidget {
       _Tile(
         key: const Key('qa-print-last'),
         icon: Icons.print_rounded,
-        title: l.printLast,
-        subtitle: lastDesignId == null ? l.noLastDesign : l.lastDesign,
+        title: l.printLastLabel,
+        subtitle: lastDesignId == null ? l.noLastDesign : (printed ? l.lastPrinted : l.lastDesign),
         onTap: lastDesignId == null ? null : () => context.push('/print/$lastDesignId'),
+      ),
+      _Tile(
+        key: const Key('qa-library'),
+        icon: Icons.inventory_2_rounded,
+        title: l.productLibrary,
+        subtitle: l.librarySub,
+        onTap: () => context.go(Routes.library),
+      ),
+      _Tile(
+        key: const Key('qa-palette'),
+        icon: Icons.manage_search_rounded,
+        title: l.paletteTitle,
+        subtitle: l.paletteSub,
+        onTap: onPalette,
       ),
     ];
     final printerTile = _PrinterTile(printers: printers);
     return LayoutBuilder(
       builder: (_, box) {
-        final cols = box.maxWidth >= 720 ? 4 : 2;
+        final cols = box.maxWidth >= 720 ? 3 : 2;
         const gap = SlsSpace.md;
         final w = (box.maxWidth - gap * (cols - 1)) / cols;
         return Wrap(

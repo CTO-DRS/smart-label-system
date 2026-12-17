@@ -38,6 +38,7 @@ class LabeledField extends StatelessWidget {
       controller: controller,
       decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
       validator: validator,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
     ),
   );
 }

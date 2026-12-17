@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sls_core/sls_core.dart';
+
+import '../../../../app/app_settings.dart';
 
 /// Text field that commits on submit or focus loss and validates input.
 /// Shows [errorText] inline instead of applying invalid values.
@@ -80,7 +83,9 @@ class _CommitFieldState extends State<CommitField> {
 }
 
 /// Millimetre input backed by an integer hmm value.
-class MmField extends StatelessWidget {
+/// A length field in the unit chosen in settings (mm or inch); the value
+/// stays in hundredths of a millimetre.
+class MmField extends ConsumerWidget {
   const MmField({
     super.key,
     required this.label,
@@ -98,19 +103,28 @@ class MmField extends StatelessWidget {
   final void Function(int hmm) onChanged;
 
   @override
-  Widget build(BuildContext context) => CommitField(
-    label: label,
-    value: formatMm(Hmm(value)),
-    keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
-    onCommit: (t) {
-      final v = parseMm(t);
-      if (v == null || (min != null && v.value < min!) || (max != null && v.value > max!)) {
-        return invalidText;
-      }
-      onChanged(v.value);
-      return null;
-    },
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final inch = ref.watch(appSettingsProvider.select((s) => s.unit)) == LengthUnit.inch;
+    int? parse(String t) {
+      if (!inch) return parseMm(t)?.value;
+      final n = num.tryParse(normalizeDigits(t.trim()).replaceAll('٫', '.'));
+      return n == null ? null : (n * 2540).round();
+    }
+
+    return CommitField(
+      label: inch ? '$label (in)' : label,
+      value: inch ? (value / 2540).toStringAsFixed(3) : formatMm(Hmm(value)),
+      keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+      onCommit: (t) {
+        final v = parse(t);
+        if (v == null || (min != null && v < min!) || (max != null && v > max!)) {
+          return invalidText;
+        }
+        onChanged(v);
+        return null;
+      },
+    );
+  }
 }
 
 /// Two widgets side by side with a gap.

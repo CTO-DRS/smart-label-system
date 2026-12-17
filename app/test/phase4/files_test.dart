@@ -159,10 +159,13 @@ void main() {
     );
     GoRouter.of(t.element(find.byType(Scaffold).first)).go(Routes.settings);
     await settle(t);
+    await t.ensureVisible(find.text('Export backup'));
+    await settle(t);
     await t.tap(find.text('Export backup'));
     await settle(t);
     expect(fake.saved.single.name, endsWith('.slbackup'));
     fake.toOpen = PickedFile('x.slbackup', fake.saved.single.bytes);
+    await t.ensureVisible(find.text('Restore backup'));
     await t.tap(find.text('Restore backup'));
     await settle(t);
     expect(fake.opened.last, ['slbackup']);

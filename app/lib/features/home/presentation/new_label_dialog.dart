@@ -31,6 +31,12 @@ class _NewLabelDialogState extends State<_NewLabelDialog> {
     super.dispose();
   }
 
+  /// Inline message under a size field while typing.
+  String? _mmError(AppLocalizations l, String v) {
+    if (v.trim().isEmpty) return l.vRequired;
+    return parseMm(v) == null ? l.vNumber : null;
+  }
+
   void _submit() {
     final l = AppLocalizations.of(context);
     final w = parseMm(_w.text), h = parseMm(_h.text);
@@ -65,7 +71,11 @@ class _NewLabelDialogState extends State<_NewLabelDialog> {
                     key: const Key('new-w'),
                     controller: _w,
                     keyboardType: TextInputType.number,
-                    decoration: InputDecoration(labelText: l.widthMm),
+                    onChanged: (_) => setState(() => _error = null),
+                    decoration: InputDecoration(
+                      labelText: l.widthMm,
+                      errorText: _mmError(l, _w.text),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -74,7 +84,11 @@ class _NewLabelDialogState extends State<_NewLabelDialog> {
                     key: const Key('new-h'),
                     controller: _h,
                     keyboardType: TextInputType.number,
-                    decoration: InputDecoration(labelText: l.heightMm),
+                    onChanged: (_) => setState(() => _error = null),
+                    decoration: InputDecoration(
+                      labelText: l.heightMm,
+                      errorText: _mmError(l, _h.text),
+                    ),
                   ),
                 ),
               ],

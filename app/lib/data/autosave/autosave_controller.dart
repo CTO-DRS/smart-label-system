@@ -15,11 +15,19 @@ enum AutosaveStatus { idle, pending, saving, saved, error }
 ///   and runs right after with the newest document.
 /// - Each write is a single DB transaction (see [DesignRepository.save]).
 /// - [flush] writes immediately (call on page exit / app pause).
+/// - [maxWait]: while edits keep coming (a long drag), a save still happens
+///   at least every 10 s instead of waiting for a pause.
 class AutosaveController {
-  AutosaveController(this._save, {this.debounce = const Duration(milliseconds: 800)});
+  AutosaveController(
+    this._save, {
+    this.debounce = const Duration(milliseconds: 800),
+    this.maxWait = const Duration(seconds: 10),
+  });
 
   final Future<int> Function(LabelDocument doc) _save;
   final Duration debounce;
+  final Duration maxWait;
+  DateTime? _firstPending;
 
   final ValueNotifier<AutosaveStatus> status = ValueNotifier(AutosaveStatus.idle);
   Object? lastError;
@@ -33,8 +41,13 @@ class AutosaveController {
     if (_disposed) return;
     _pending = doc;
     status.value = AutosaveStatus.pending;
+    final now = DateTime.now();
+    final first = _firstPending ??= now;
+    final left = maxWait - now.difference(first);
     _timer?.cancel();
-    _timer = Timer(debounce, () => unawaited(_drain()));
+    _timer = Timer(left < debounce ? (left.isNegative ? Duration.zero : left) : debounce, () {
+      unawaited(_drain());
+    });
   }
 
   Future<void> flush() async {
@@ -50,6 +63,7 @@ class AutosaveController {
     final doc = _pending;
     if (doc == null) return;
     _pending = null;
+    _firstPending = null;
     final run = _write(doc);
     _running = run;
     await run;

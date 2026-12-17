@@ -2312,6 +2312,558 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أضف طابعة أولاً للطباعة'**
   String get noPrinterForPrint;
+
+  /// No description provided for @paletteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث الأوامر'**
+  String get paletteTitle;
+
+  /// No description provided for @paletteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب أمراً أو صفحة أو اسم ملف… (Ctrl+K)'**
+  String get paletteHint;
+
+  /// No description provided for @paletteEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج. جرّب كلمة أخرى.'**
+  String get paletteEmpty;
+
+  /// No description provided for @paletteActions.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوامر'**
+  String get paletteActions;
+
+  /// No description provided for @paletteGoTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'اذهب إلى'**
+  String get paletteGoTo;
+
+  /// No description provided for @paletteRecentFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف حديث'**
+  String get paletteRecentFile;
+
+  /// No description provided for @paletteDesign.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصميم'**
+  String get paletteDesign;
+
+  /// No description provided for @newLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصق جديد'**
+  String get newLabel;
+
+  /// No description provided for @openFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح ملفاً'**
+  String get openFile;
+
+  /// No description provided for @printLastNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تطبع أي ملصق بعد.'**
+  String get printLastNone;
+
+  /// No description provided for @productLibrary.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة المنتجات'**
+  String get productLibrary;
+
+  /// No description provided for @addPrinterAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف طابعة'**
+  String get addPrinterAction;
+
+  /// No description provided for @importDataAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'استورد بيانات'**
+  String get importDataAction;
+
+  /// No description provided for @savedNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ'**
+  String get savedNow;
+
+  /// No description provided for @recentFiles.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفات حديثة'**
+  String get recentFiles;
+
+  /// No description provided for @recentFileMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف لم يعد موجوداً: {name}'**
+  String recentFileMissing(String name);
+
+  /// No description provided for @dropHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفلت الملف هنا'**
+  String get dropHere;
+
+  /// No description provided for @dropUnsupported.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الملف غير مدعوم: {name}'**
+  String dropUnsupported(String name);
+
+  /// No description provided for @dropImageNeedsEditor.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح تصميماً ثم أفلت الصورة عليه.'**
+  String get dropImageNeedsEditor;
+
+  /// No description provided for @dataImportedNamed.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُورد «{name}»'**
+  String dataImportedNamed(String name);
+
+  /// No description provided for @imageAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضيفت الصورة'**
+  String get imageAdded;
+
+  /// No description provided for @deletedLayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف العنصر'**
+  String get deletedLayer;
+
+  /// No description provided for @deletedLayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذفت {n} عناصر'**
+  String deletedLayers(int n);
+
+  /// No description provided for @deletedPrinter.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذفت الطابعة «{name}»'**
+  String deletedPrinter(String name);
+
+  /// No description provided for @deletedProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف المنتج «{name}»'**
+  String deletedProduct(String name);
+
+  /// No description provided for @deletedProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف {n} منتجات'**
+  String deletedProducts(int n);
+
+  /// No description provided for @recoveryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة آخر تعديل غير محفوظ؟'**
+  String get recoveryTitle;
+
+  /// No description provided for @recoveryBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُغلق التطبيق قبل حفظ تعديلاتك على «{name}» ({time}).'**
+  String recoveryBody(String name, String time);
+
+  /// No description provided for @recoveryRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعد التعديل'**
+  String get recoveryRestore;
+
+  /// No description provided for @recoveryDiscard.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاهل'**
+  String get recoveryDiscard;
+
+  /// No description provided for @recoveryDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُعيد آخر تعديل'**
+  String get recoveryDone;
+
+  /// No description provided for @units.
+  ///
+  /// In ar, this message translates to:
+  /// **'وحدة القياس'**
+  String get units;
+
+  /// No description provided for @unitsMm.
+  ///
+  /// In ar, this message translates to:
+  /// **'مليمتر'**
+  String get unitsMm;
+
+  /// No description provided for @unitsInch.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنش'**
+  String get unitsInch;
+
+  /// No description provided for @scanSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الماسح والمنتجات'**
+  String get scanSection;
+
+  /// No description provided for @offLookup.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن اسم المنتج في Open Food Facts'**
+  String get offLookup;
+
+  /// No description provided for @offPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند التفعيل يُرسل رقم الباركود فقط (دون أي بيانات أخرى) إلى خادم Open Food Facts العام عبر الإنترنت لجلب اسم المنتج. معطّل افتراضياً، والتطبيق يعمل كاملاً دونه.'**
+  String get offPrivacy;
+
+  /// No description provided for @offFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'من Open Food Facts: {name}'**
+  String offFound(String name);
+
+  /// No description provided for @offNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُعثر على المنتج في Open Food Facts'**
+  String get offNotFound;
+
+  /// No description provided for @offFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال بـ Open Food Facts'**
+  String get offFailed;
+
+  /// No description provided for @scanBarcode.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح الباركود بالكاميرا'**
+  String get scanBarcode;
+
+  /// No description provided for @scanManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل الرقم يدوياً'**
+  String get scanManual;
+
+  /// No description provided for @scanTorch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإضاءة'**
+  String get scanTorch;
+
+  /// No description provided for @scanNoCamera.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد كاميرا أو لم يُسمح بها. أدخل الرقم يدوياً.'**
+  String get scanNoCamera;
+
+  /// No description provided for @scanFoundInLibrary.
+  ///
+  /// In ar, this message translates to:
+  /// **'وُجد في المكتبة: {name}'**
+  String scanFoundInLibrary(String name);
+
+  /// No description provided for @libraryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد منتجات بعد. أضف منتجاً أو استورد ملف Excel/CSV.'**
+  String get libraryEmpty;
+
+  /// No description provided for @librarySearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث بالاسم أو الباركود أو الرمز'**
+  String get librarySearch;
+
+  /// No description provided for @addProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف منتجاً'**
+  String get addProduct;
+
+  /// No description provided for @editProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّل المنتج'**
+  String get editProduct;
+
+  /// No description provided for @importProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'استورد منتجات'**
+  String get importProducts;
+
+  /// No description provided for @exportProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'صدّر CSV'**
+  String get exportProducts;
+
+  /// No description provided for @productsImported.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيف {n} منتجاً'**
+  String productsImported(int n);
+
+  /// No description provided for @productsImportedSkipped.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيف {n} منتجاً، وتُرك {bad} صفاً به أخطاء'**
+  String productsImportedSkipped(int n, int bad);
+
+  /// No description provided for @productsExported.
+  ///
+  /// In ar, this message translates to:
+  /// **'صُدّرت المنتجات إلى {path}'**
+  String productsExported(String path);
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} محدد'**
+  String selectedCount(int n);
+
+  /// No description provided for @batchFromProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطبع المحدد'**
+  String get batchFromProducts;
+
+  /// No description provided for @pickDesignForBatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر تصميم الملصق للطباعة'**
+  String get pickDesignForBatch;
+
+  /// No description provided for @pickProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر من المكتبة'**
+  String get pickProduct;
+
+  /// No description provided for @fillFromProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'املأ من منتج'**
+  String get fillFromProduct;
+
+  /// No description provided for @filledFromProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'مُلئ من «{name}»'**
+  String filledFromProduct(String name);
+
+  /// No description provided for @nothingToFill.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حقول تطابق المنتج (اسم، سعر، باركود…)'**
+  String get nothingToFill;
+
+  /// No description provided for @productName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المنتج'**
+  String get productName;
+
+  /// No description provided for @productSku.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز (SKU)'**
+  String get productSku;
+
+  /// No description provided for @productBarcode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الباركود'**
+  String get productBarcode;
+
+  /// No description provided for @productPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر'**
+  String get productPrice;
+
+  /// No description provided for @productCurrency.
+  ///
+  /// In ar, this message translates to:
+  /// **'العملة'**
+  String get productCurrency;
+
+  /// No description provided for @productUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوحدة'**
+  String get productUnit;
+
+  /// No description provided for @productExpiryDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاحية (بالأيام)'**
+  String get productExpiryDays;
+
+  /// No description provided for @productNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات'**
+  String get productNotes;
+
+  /// No description provided for @productImage.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة'**
+  String get productImage;
+
+  /// No description provided for @productDuplicateBarcode.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الباركود مستخدم لمنتج آخر: {name}'**
+  String productDuplicateBarcode(String name);
+
+  /// No description provided for @vRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get vRequired;
+
+  /// No description provided for @vNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رقماً صحيحاً، مثل 12.50'**
+  String get vNumber;
+
+  /// No description provided for @vPositive.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن يكون الرقم أكبر من صفر'**
+  String get vPositive;
+
+  /// No description provided for @vWholeDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عدد أيام صحيحاً بين 0 و 3650'**
+  String get vWholeDays;
+
+  /// No description provided for @vCurrency.
+  ///
+  /// In ar, this message translates to:
+  /// **'العملة ثلاثة أحرف إنجليزية، مثل SAR'**
+  String get vCurrency;
+
+  /// No description provided for @vBarcodeDigits.
+  ///
+  /// In ar, this message translates to:
+  /// **'الباركود يحتوي رموزاً غير مسموحة'**
+  String get vBarcodeDigits;
+
+  /// No description provided for @vBarcodeCheck.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم التحقق الأخير غير صحيح — راجع الرقم'**
+  String get vBarcodeCheck;
+
+  /// No description provided for @vTooLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'النص أطول من المسموح'**
+  String get vTooLong;
+
+  /// No description provided for @vRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'القيمة بين {min} و {max}'**
+  String vRange(String min, String max);
+
+  /// No description provided for @vIp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عنوان IP صحيحاً، مثل 192.168.1.50'**
+  String get vIp;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In ar, this message translates to:
+  /// **'حقل مطلوب'**
+  String get requiredField;
+
+  /// No description provided for @requiredFieldHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُطبع الملصقات وهذا الحقل فارغ'**
+  String get requiredFieldHint;
+
+  /// No description provided for @requiredEmptyBlock.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل الحقول المطلوبة قبل الطباعة: {names}'**
+  String requiredEmptyBlock(String names);
+
+  /// No description provided for @requiredEmptyBatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} سجلات ينقصها حقل مطلوب ({names}). أكملها ثم اطبع.'**
+  String requiredEmptyBatch(int n, String names);
+
+  /// No description provided for @shortcutsHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختصارات لوحة المفاتيح'**
+  String get shortcutsHelp;
+
+  /// No description provided for @camScanTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجّه الكاميرا نحو الباركود'**
+  String get camScanTitle;
+
+  /// No description provided for @camScanHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضع الباركود داخل الإطار، يُقرأ تلقائياً'**
+  String get camScanHint;
+
+  /// No description provided for @printLastLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطبع آخر ملصق'**
+  String get printLastLabel;
+
+  /// No description provided for @librarySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسعار وباركود جاهزة'**
+  String get librarySub;
+
+  /// No description provided for @paletteSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'Ctrl+K — ابحث عن أي أمر'**
+  String get paletteSub;
+
+  /// No description provided for @lastPrinted.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر ما طُبع'**
+  String get lastPrinted;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

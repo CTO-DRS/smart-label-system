@@ -8,6 +8,7 @@ import '../../../designsystem/surfaces.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/backup_actions.dart';
+import 'input_settings.dart';
 import '../../smart/presentation/guidance_settings.dart';
 import '../../smart/presentation/help_button.dart';
 
@@ -94,6 +95,8 @@ class SettingsPage extends ConsumerWidget {
                           onSelectionChanged: (s) => ctrl.setLocale(Locale(s.first)),
                         ),
                       ]),
+                      group(Icons.straighten_rounded, l.units, [const UnitsSetting()]),
+                      group(Icons.qr_code_scanner_rounded, l.scanSection, [const ScanSettings()]),
                       group(Icons.school_outlined, l.guidanceSection, [const GuidanceSettings()]),
                       group(Icons.backup_outlined, l.backupRestore, [
                         Wrap(

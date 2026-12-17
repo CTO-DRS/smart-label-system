@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sls_assistant/sls_assistant.dart';
@@ -9,10 +10,12 @@ import '../../../data/repositories/design_repository.dart';
 import '../../../data/repositories/settings_repository.dart';
 import '../../data/application/data_import_service.dart';
 import '../../home/application/home_providers.dart';
+import '../../library/application/library_providers.dart';
 import '../../printing/application/printing_providers.dart';
 
 Future<Map<String, Object?>> _json(String name) async =>
-    (jsonDecode(await rootBundle.loadString('assets/smart/$name', cache: false)) as Map).cast<String, Object?>();
+    (jsonDecode(await rootBundle.loadString('assets/smart/$name', cache: false)) as Map)
+        .cast<String, Object?>();
 
 /// The wizard's branching questions (`assets/smart/questions.json`).
 final questionGraphProvider = FutureProvider<QuestionGraph>(
@@ -68,8 +71,17 @@ final homeFactsProvider = Provider<Map<String, Object?>?>((ref) {
   final sources = ref.watch(dataSourcesProvider).value;
   if (printers == null || designs == null || jobs == null || sources == null) return null;
   final def = printers.where((p) => p.isDefault).firstOrNull ?? printers.firstOrNull;
+  final products = ref.watch(productsProvider('')).value;
+  final live = {for (final d in designs) d.id};
   return {
     Facts.screen: 'home',
+    Facts.products: products?.length,
+    Facts.keyboard: const {
+      TargetPlatform.windows,
+      TargetPlatform.linux,
+      TargetPlatform.macOS,
+    }.contains(defaultTargetPlatform),
+    Facts.lastPrinted: jobs.any((j) => live.contains(j.designId)),
     Facts.printers: printers.length,
     Facts.printerVerified: def?.isVerified ?? false,
     Facts.printerLanguage: def?.info.language.name,

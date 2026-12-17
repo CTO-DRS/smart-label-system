@@ -69,6 +69,16 @@ class WizardSession {
     return WizardSession._(graph, Map.unmodifiable(a), [...history, q.id], q.nextId(a), previous);
   }
 
+  /// Pre-answers questions (e.g. from a library product) without moving:
+  /// each one shows the value when reached. Unknown ids are ignored.
+  WizardSession prefill(Map<String, Object?> values) {
+    final a = {...answers};
+    for (final e in values.entries) {
+      if (graph.questions.containsKey(e.key) && e.value != null) a[e.key] = e.value;
+    }
+    return WizardSession._(graph, Map.unmodifiable(a), history, current, previous);
+  }
+
   /// Returns to the previous question, keeping its answer as the prefill.
   WizardSession back() {
     if (history.isEmpty) return this;

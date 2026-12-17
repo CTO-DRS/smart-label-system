@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:path/path.dart' as p;
 import 'package:sls_import/sls_import.dart';
 
+import '../../smart/application/smart_providers.dart';
 import '../../../app/router.dart';
 import '../../../data/repositories/data_source_repository.dart';
 import '../../../designsystem/brand.dart';
@@ -94,6 +95,7 @@ Future<void> _importBytes(BuildContext context, WidgetRef ref, String name, List
   final messenger = ScaffoldMessenger.of(context);
   try {
     final id = await ref.read(dataImportServiceProvider).importBytes(name, bytes);
+    ref.read(guidanceMemoryProvider.notifier).master('import');
     if (context.mounted) context.go(Routes.dataSource(id));
   } on ImportException catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(l.operationFailed(e.code))));

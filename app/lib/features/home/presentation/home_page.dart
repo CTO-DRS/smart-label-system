@@ -8,7 +8,11 @@ import '../../../designsystem/brand.dart';
 import '../../../designsystem/components.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
+import '../../files/recent_files_card.dart';
+import '../../palette/command_palette.dart';
+import '../../recovery/recovery_banner.dart';
 import '../application/home_providers.dart';
+import '../application/print_last.dart';
 import '../../smart/presentation/guide_card.dart';
 import '../../smart/presentation/help_button.dart';
 import 'home_actions.dart';
@@ -43,6 +47,8 @@ class _HomePageState extends ConsumerState<HomePage> {
     final c = Theme.of(context).colorScheme;
     final recent = ref.watch(recentDesignsProvider).value;
     final last = recent?.firstOrNull;
+    final printedId = ref.watch(lastPrintedDesignProvider);
+    void palette() => showCommandPalette(context, ref);
     final q = _q.trim().toLowerCase();
     final ar = Localizations.localeOf(context).languageCode == 'ar';
     final templates = q.isEmpty
@@ -69,6 +75,12 @@ class _HomePageState extends ConsumerState<HomePage> {
                   const BrandMark(size: 34),
                   const SizedBox(width: SlsSpace.sm),
                   Expanded(child: Text(l.appTitle, style: t.titleMedium)),
+                  IconButton(
+                    key: const Key('home-palette'),
+                    tooltip: '${l.paletteTitle} (Ctrl+K)',
+                    icon: const Icon(Icons.manage_search_rounded),
+                    onPressed: palette,
+                  ),
                   const HelpButton(screen: 'home'),
                   IconButton(
                     key: const Key('home-settings'),
@@ -80,6 +92,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               ),
               top: SlsSpace.md,
             ),
+            box(const RecoveryBanner(), top: 0),
             box(
               HomeHero(
                 lastDesign: last?.document,
@@ -115,9 +128,15 @@ class _HomePageState extends ConsumerState<HomePage> {
             if (q.isEmpty) box(const HomeGuide(), top: SlsSpace.lg),
             if (q.isEmpty)
               box(
-                HomeBento(actions: actions, lastDesignId: last?.id),
+                HomeBento(
+                  actions: actions,
+                  lastDesignId: printedId ?? last?.id,
+                  printed: printedId != null,
+                  onPalette: palette,
+                ),
                 top: SlsSpace.lg,
               ),
+            if (q.isEmpty) box(const RecentFilesCard(), top: 0),
             box(
               SectionHeader(
                 l.featuredTemplates,

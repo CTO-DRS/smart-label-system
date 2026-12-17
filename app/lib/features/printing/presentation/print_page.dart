@@ -9,10 +9,12 @@ import '../../../data/repositories/printer_repository.dart';
 import '../../../designsystem/components.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
+import '../application/required_check.dart';
 import '../application/print_service.dart';
 import '../application/printing_providers.dart';
 import 'bitmap_view.dart';
 import 'print_feedback.dart';
+import '../../smart/application/smart_providers.dart';
 import '../../smart/presentation/help_button.dart';
 
 /// Print dialog with an exact 1-bit preview of what will be sent.
@@ -76,11 +78,14 @@ class _PrintPageState extends ConsumerState<PrintPage> {
 
   Future<void> _print() async {
     final l = AppLocalizations.of(context);
-    final job = _job;
+    final job = _job, doc = _doc;
     if (job == null) return;
+    if (doc != null && !await ensureRequiredFilled(context, doc)) return;
+    if (!mounted) return;
     setState(() => _busy = true);
     try {
       await ref.read(printServiceProvider).printDesign(job);
+      ref.read(guidanceMemoryProvider.notifier).master('print');
       if (mounted) showSnack(context, l.sentBytes('${job.bytes.length}'));
     } on Object catch (e) {
       if (mounted) showSnack(context, printErrorText(l, e));

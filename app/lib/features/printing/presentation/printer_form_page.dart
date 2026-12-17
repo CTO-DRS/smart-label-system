@@ -13,6 +13,7 @@ import '../application/printing_providers.dart';
 import '../application/transport_factory.dart';
 import 'form_fields.dart';
 import 'print_feedback.dart';
+import 'printer_delete.dart';
 import 'printer_form_sections.dart';
 import 'printer_language_ui.dart';
 import '../../smart/presentation/help_button.dart';
@@ -224,10 +225,7 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
             IconButton(
               tooltip: l.deletePrinter,
               icon: const Icon(Icons.delete_outline),
-              onPressed: () async {
-                await ref.read(printerRepositoryProvider).delete(widget.printerId);
-                if (context.mounted) context.go('/printers');
-              },
+              onPressed: () => deletePrinterWithUndo(context, ref, widget.printerId),
             ),
           FilledButton(key: const Key('save-printer'), onPressed: _save, child: Text(l.save)),
           const SizedBox(width: SlsSpace.md),

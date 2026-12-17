@@ -6,6 +6,7 @@ import '../../../../shared/l10n/gen/app_localizations.dart';
 import '../../application/editor_controller.dart';
 import 'binding_editor.dart';
 import 'fields.dart';
+import 'scan_barcode_button.dart';
 
 /// First validation error for [e] using the core validator (no duplicated
 /// rules in the UI), or null.
@@ -75,6 +76,14 @@ List<Widget> kindFields(
         maxLines: 3,
         onCommit: (v) => apply(e.copyWith(text: v), l.invalidValue),
       ),
+      SwitchListTile(
+        key: Key('required-${e.id}'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(l.requiredField),
+        subtitle: Text(l.requiredFieldHint),
+        value: e.required,
+        onChanged: (v) => ctrl.run(UpdateElements([e.copyWith(required: v)])),
+      ),
       CommitField(
         label: l.fontSize,
         value: st.fontSizePt.toStringAsFixed(
@@ -139,6 +148,7 @@ List<Widget> kindFields(
         textDirection: TextDirection.ltr,
         onCommit: (v) => apply(e.copyWith(data: v), l.invalidBarcode),
       ),
+      ScanBarcodeButton(element: e, ctrl: ctrl),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
         title: Text(l.showText),

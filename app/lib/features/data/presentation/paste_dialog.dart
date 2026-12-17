@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sls_import/sls_import.dart';
 
+import '../../smart/application/smart_providers.dart';
 import '../../../app/router.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
@@ -21,6 +22,7 @@ Future<void> pasteAndImport(BuildContext context, WidgetRef ref) async {
   final messenger = ScaffoldMessenger.of(context);
   try {
     final id = await ref.read(dataImportServiceProvider).importText(r.$2, title);
+    ref.read(guidanceMemoryProvider.notifier).master('import');
     if (context.mounted) context.go(Routes.dataSource(id));
   } on ImportException catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(l.operationFailed(e.code))));

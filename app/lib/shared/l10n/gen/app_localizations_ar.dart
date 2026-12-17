@@ -1192,4 +1192,319 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noPrinterForPrint => 'أضف طابعة أولاً للطباعة';
+
+  @override
+  String get paletteTitle => 'بحث الأوامر';
+
+  @override
+  String get paletteHint => 'اكتب أمراً أو صفحة أو اسم ملف… (Ctrl+K)';
+
+  @override
+  String get paletteEmpty => 'لا نتائج. جرّب كلمة أخرى.';
+
+  @override
+  String get paletteActions => 'أوامر';
+
+  @override
+  String get paletteGoTo => 'اذهب إلى';
+
+  @override
+  String get paletteRecentFile => 'ملف حديث';
+
+  @override
+  String get paletteDesign => 'تصميم';
+
+  @override
+  String get newLabel => 'ملصق جديد';
+
+  @override
+  String get openFile => 'افتح ملفاً';
+
+  @override
+  String get printLastNone => 'لم تطبع أي ملصق بعد.';
+
+  @override
+  String get productLibrary => 'مكتبة المنتجات';
+
+  @override
+  String get addPrinterAction => 'أضف طابعة';
+
+  @override
+  String get importDataAction => 'استورد بيانات';
+
+  @override
+  String get savedNow => 'حُفظ';
+
+  @override
+  String get recentFiles => 'ملفات حديثة';
+
+  @override
+  String recentFileMissing(String name) {
+    return 'الملف لم يعد موجوداً: $name';
+  }
+
+  @override
+  String get dropHere => 'أفلت الملف هنا';
+
+  @override
+  String dropUnsupported(String name) {
+    return 'نوع الملف غير مدعوم: $name';
+  }
+
+  @override
+  String get dropImageNeedsEditor => 'افتح تصميماً ثم أفلت الصورة عليه.';
+
+  @override
+  String dataImportedNamed(String name) {
+    return 'استُورد «$name»';
+  }
+
+  @override
+  String get imageAdded => 'أضيفت الصورة';
+
+  @override
+  String get deletedLayer => 'حُذف العنصر';
+
+  @override
+  String deletedLayers(int n) {
+    return 'حُذفت $n عناصر';
+  }
+
+  @override
+  String deletedPrinter(String name) {
+    return 'حُذفت الطابعة «$name»';
+  }
+
+  @override
+  String deletedProduct(String name) {
+    return 'حُذف المنتج «$name»';
+  }
+
+  @override
+  String deletedProducts(int n) {
+    return 'حُذف $n منتجات';
+  }
+
+  @override
+  String get recoveryTitle => 'استعادة آخر تعديل غير محفوظ؟';
+
+  @override
+  String recoveryBody(String name, String time) {
+    return 'أُغلق التطبيق قبل حفظ تعديلاتك على «$name» ($time).';
+  }
+
+  @override
+  String get recoveryRestore => 'استعد التعديل';
+
+  @override
+  String get recoveryDiscard => 'تجاهل';
+
+  @override
+  String get recoveryDone => 'استُعيد آخر تعديل';
+
+  @override
+  String get units => 'وحدة القياس';
+
+  @override
+  String get unitsMm => 'مليمتر';
+
+  @override
+  String get unitsInch => 'إنش';
+
+  @override
+  String get scanSection => 'الماسح والمنتجات';
+
+  @override
+  String get offLookup => 'ابحث عن اسم المنتج في Open Food Facts';
+
+  @override
+  String get offPrivacy =>
+      'عند التفعيل يُرسل رقم الباركود فقط (دون أي بيانات أخرى) إلى خادم Open Food Facts العام عبر الإنترنت لجلب اسم المنتج. معطّل افتراضياً، والتطبيق يعمل كاملاً دونه.';
+
+  @override
+  String offFound(String name) {
+    return 'من Open Food Facts: $name';
+  }
+
+  @override
+  String get offNotFound => 'لم يُعثر على المنتج في Open Food Facts';
+
+  @override
+  String get offFailed => 'تعذّر الاتصال بـ Open Food Facts';
+
+  @override
+  String get scanBarcode => 'امسح الباركود بالكاميرا';
+
+  @override
+  String get scanManual => 'أدخل الرقم يدوياً';
+
+  @override
+  String get scanTorch => 'الإضاءة';
+
+  @override
+  String get scanNoCamera => 'لا توجد كاميرا أو لم يُسمح بها. أدخل الرقم يدوياً.';
+
+  @override
+  String scanFoundInLibrary(String name) {
+    return 'وُجد في المكتبة: $name';
+  }
+
+  @override
+  String get libraryEmpty => 'لا توجد منتجات بعد. أضف منتجاً أو استورد ملف Excel/CSV.';
+
+  @override
+  String get librarySearch => 'ابحث بالاسم أو الباركود أو الرمز';
+
+  @override
+  String get addProduct => 'أضف منتجاً';
+
+  @override
+  String get editProduct => 'عدّل المنتج';
+
+  @override
+  String get importProducts => 'استورد منتجات';
+
+  @override
+  String get exportProducts => 'صدّر CSV';
+
+  @override
+  String productsImported(int n) {
+    return 'أُضيف $n منتجاً';
+  }
+
+  @override
+  String productsImportedSkipped(int n, int bad) {
+    return 'أُضيف $n منتجاً، وتُرك $bad صفاً به أخطاء';
+  }
+
+  @override
+  String productsExported(String path) {
+    return 'صُدّرت المنتجات إلى $path';
+  }
+
+  @override
+  String selectedCount(int n) {
+    return '$n محدد';
+  }
+
+  @override
+  String get batchFromProducts => 'اطبع المحدد';
+
+  @override
+  String get pickDesignForBatch => 'اختر تصميم الملصق للطباعة';
+
+  @override
+  String get pickProduct => 'اختر من المكتبة';
+
+  @override
+  String get fillFromProduct => 'املأ من منتج';
+
+  @override
+  String filledFromProduct(String name) {
+    return 'مُلئ من «$name»';
+  }
+
+  @override
+  String get nothingToFill => 'لا توجد حقول تطابق المنتج (اسم، سعر، باركود…)';
+
+  @override
+  String get productName => 'اسم المنتج';
+
+  @override
+  String get productSku => 'الرمز (SKU)';
+
+  @override
+  String get productBarcode => 'الباركود';
+
+  @override
+  String get productPrice => 'السعر';
+
+  @override
+  String get productCurrency => 'العملة';
+
+  @override
+  String get productUnit => 'الوحدة';
+
+  @override
+  String get productExpiryDays => 'الصلاحية (بالأيام)';
+
+  @override
+  String get productNotes => 'ملاحظات';
+
+  @override
+  String get productImage => 'صورة';
+
+  @override
+  String productDuplicateBarcode(String name) {
+    return 'هذا الباركود مستخدم لمنتج آخر: $name';
+  }
+
+  @override
+  String get vRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get vNumber => 'اكتب رقماً صحيحاً، مثل 12.50';
+
+  @override
+  String get vPositive => 'يجب أن يكون الرقم أكبر من صفر';
+
+  @override
+  String get vWholeDays => 'اكتب عدد أيام صحيحاً بين 0 و 3650';
+
+  @override
+  String get vCurrency => 'العملة ثلاثة أحرف إنجليزية، مثل SAR';
+
+  @override
+  String get vBarcodeDigits => 'الباركود يحتوي رموزاً غير مسموحة';
+
+  @override
+  String get vBarcodeCheck => 'رقم التحقق الأخير غير صحيح — راجع الرقم';
+
+  @override
+  String get vTooLong => 'النص أطول من المسموح';
+
+  @override
+  String vRange(String min, String max) {
+    return 'القيمة بين $min و $max';
+  }
+
+  @override
+  String get vIp => 'اكتب عنوان IP صحيحاً، مثل 192.168.1.50';
+
+  @override
+  String get requiredField => 'حقل مطلوب';
+
+  @override
+  String get requiredFieldHint => 'لن تُطبع الملصقات وهذا الحقل فارغ';
+
+  @override
+  String requiredEmptyBlock(String names) {
+    return 'أكمل الحقول المطلوبة قبل الطباعة: $names';
+  }
+
+  @override
+  String requiredEmptyBatch(int n, String names) {
+    return '$n سجلات ينقصها حقل مطلوب ($names). أكملها ثم اطبع.';
+  }
+
+  @override
+  String get shortcutsHelp => 'اختصارات لوحة المفاتيح';
+
+  @override
+  String get camScanTitle => 'وجّه الكاميرا نحو الباركود';
+
+  @override
+  String get camScanHint => 'ضع الباركود داخل الإطار، يُقرأ تلقائياً';
+
+  @override
+  String get printLastLabel => 'اطبع آخر ملصق';
+
+  @override
+  String get librarySub => 'أسعار وباركود جاهزة';
+
+  @override
+  String get paletteSub => 'Ctrl+K — ابحث عن أي أمر';
+
+  @override
+  String get lastPrinted => 'آخر ما طُبع';
 }

@@ -22,6 +22,9 @@ abstract final class Facts {
   static const manualRepeats = 'layout.manualRepeats'; // int
   static const arabicText = 'doc.arabic'; // bool
   static const arabicBitmap = 'arabic.bitmap'; // bool, derived
+  static const products = 'products'; // int, library size
+  static const keyboard = 'device.keyboard'; // bool, desktop with keys
+  static const lastPrinted = 'print.last'; // bool, something to reprint
 }
 
 final _arabic = RegExp('[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]');

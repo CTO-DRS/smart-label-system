@@ -7,7 +7,10 @@ import '../../../designsystem/label_preview.dart';
 import '../../../designsystem/surfaces.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
+import '../../library/presentation/product_picker.dart';
+import '../../scan/barcode_scanner.dart';
 import '../application/smart_providers.dart';
+import 'wizard_product.dart';
 import 'help_button.dart';
 import 'question_input.dart';
 import 'wizard_results.dart';
@@ -26,6 +29,9 @@ class _WizardPageState extends ConsumerState<WizardPage> {
 
   void _enter(WizardSession s) {
     final q = s.question;
+    if (s.isDone && !(_s?.isDone ?? false)) {
+      ref.read(guidanceMemoryProvider.notifier).master('wizard');
+    }
     setState(() {
       _s = s;
       _draft = q == null ? null : (s.answers[q.id] ?? s.defaultFor(q));
@@ -44,6 +50,17 @@ class _WizardPageState extends ConsumerState<WizardPage> {
     final q = s.question!;
     final skip = _empty(_draft) && q.skippable;
     _enter(skip ? s.skip() : s.answer(_draft));
+  }
+
+  Future<void> _scan() async {
+    final r = await scanAndLookup(context, ref);
+    final s = _s;
+    if (r == null || s == null || !mounted) return;
+    if (r.product != null) {
+      _enter(s.prefill(wizardAnswersOf(r.product!)));
+    } else {
+      setState(() => _draft = barcodeAnswerOf(r.code));
+    }
   }
 
   Map<String, Object?> get _live {
@@ -72,7 +89,19 @@ class _WizardPageState extends ConsumerState<WizardPage> {
           onPressed: () => context.go('/'),
         ),
         title: Text(l.smartCreate),
-        actions: const [HelpButton(screen: 'create')],
+        actions: [
+          if (s != null && !s.isDone)
+            IconButton(
+              key: const Key('wizard-pick-product'),
+              tooltip: l.pickProduct,
+              icon: const Icon(Icons.inventory_2_outlined),
+              onPressed: () async {
+                final p = await pickProduct(context, ref);
+                if (p != null && _s != null) _enter(_s!.prefill(wizardAnswersOf(p)));
+              },
+            ),
+          const HelpButton(screen: 'create'),
+        ],
       ),
       body: s == null
           ? const Center(child: CircularProgressIndicator())
@@ -128,6 +157,7 @@ class _WizardPageState extends ConsumerState<WizardPage> {
                       value: _draft,
                       onChanged: (v) => setState(() => _draft = v),
                       onSubmit: _next,
+                      onScan: ref.watch(barcodeScannerProvider).available ? _scan : null,
                     ),
                     const SizedBox(height: SlsSpace.xl),
                     Text(l.wizardPreview, style: t.labelLarge),

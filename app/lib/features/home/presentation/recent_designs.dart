@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:sls_core/sls_core.dart';
 
+import '../../../app/app_settings.dart';
 import '../../../app/router.dart';
 import '../../../data/repositories/design_repository.dart';
 import '../../../designsystem/brand.dart';
@@ -76,13 +76,14 @@ class RecentDesignsSliver extends ConsumerWidget {
   );
 }
 
-class _DesignCard extends StatelessWidget {
+class _DesignCard extends ConsumerWidget {
   const _DesignCard({required this.design, required this.actions});
   final DesignSummary design;
   final HomeActions actions;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unit = ref.watch(appSettingsProvider.select((s) => s.unit));
     final l = AppLocalizations.of(context);
     final c = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
@@ -139,7 +140,7 @@ class _DesignCard extends StatelessWidget {
                           style: t.titleSmall,
                         ),
                         Text(
-                          '${formatMm(Hmm(d.width))}×${formatMm(Hmm(d.height))} ${l.mm} · ${fmt.format(d.updatedAt)}',
+                          '${formatSize(d.width, d.height, unit)}${unit == LengthUnit.mm ? ' ${l.mm}' : ''} · ${fmt.format(d.updatedAt)}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: t.bodySmall,

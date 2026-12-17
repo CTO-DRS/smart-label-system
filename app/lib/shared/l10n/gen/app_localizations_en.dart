@@ -1193,4 +1193,319 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noPrinterForPrint => 'Add a printer first to print';
+
+  @override
+  String get paletteTitle => 'Command palette';
+
+  @override
+  String get paletteHint => 'Type a command, page or file… (Ctrl+K)';
+
+  @override
+  String get paletteEmpty => 'No results. Try another word.';
+
+  @override
+  String get paletteActions => 'Actions';
+
+  @override
+  String get paletteGoTo => 'Go to';
+
+  @override
+  String get paletteRecentFile => 'Recent file';
+
+  @override
+  String get paletteDesign => 'Design';
+
+  @override
+  String get newLabel => 'New label';
+
+  @override
+  String get openFile => 'Open a file';
+
+  @override
+  String get printLastNone => 'You have not printed a label yet.';
+
+  @override
+  String get productLibrary => 'Product library';
+
+  @override
+  String get addPrinterAction => 'Add printer';
+
+  @override
+  String get importDataAction => 'Import data';
+
+  @override
+  String get savedNow => 'Saved';
+
+  @override
+  String get recentFiles => 'Recent files';
+
+  @override
+  String recentFileMissing(String name) {
+    return 'File no longer exists: $name';
+  }
+
+  @override
+  String get dropHere => 'Drop the file here';
+
+  @override
+  String dropUnsupported(String name) {
+    return 'Unsupported file: $name';
+  }
+
+  @override
+  String get dropImageNeedsEditor => 'Open a design, then drop the image on it.';
+
+  @override
+  String dataImportedNamed(String name) {
+    return 'Imported “$name”';
+  }
+
+  @override
+  String get imageAdded => 'Image added';
+
+  @override
+  String get deletedLayer => 'Element deleted';
+
+  @override
+  String deletedLayers(int n) {
+    return '$n elements deleted';
+  }
+
+  @override
+  String deletedPrinter(String name) {
+    return 'Printer “$name” deleted';
+  }
+
+  @override
+  String deletedProduct(String name) {
+    return 'Product “$name” deleted';
+  }
+
+  @override
+  String deletedProducts(int n) {
+    return '$n products deleted';
+  }
+
+  @override
+  String get recoveryTitle => 'Restore your last unsaved change?';
+
+  @override
+  String recoveryBody(String name, String time) {
+    return 'The app closed before your changes to “$name” were saved ($time).';
+  }
+
+  @override
+  String get recoveryRestore => 'Restore';
+
+  @override
+  String get recoveryDiscard => 'Discard';
+
+  @override
+  String get recoveryDone => 'Last change restored';
+
+  @override
+  String get units => 'Units';
+
+  @override
+  String get unitsMm => 'Millimetres';
+
+  @override
+  String get unitsInch => 'Inches';
+
+  @override
+  String get scanSection => 'Scanner & products';
+
+  @override
+  String get offLookup => 'Look up product names on Open Food Facts';
+
+  @override
+  String get offPrivacy =>
+      'When on, only the bar code number (nothing else) is sent over the internet to the public Open Food Facts server to fetch the product name. Off by default; the app works fully without it.';
+
+  @override
+  String offFound(String name) {
+    return 'From Open Food Facts: $name';
+  }
+
+  @override
+  String get offNotFound => 'Not found on Open Food Facts';
+
+  @override
+  String get offFailed => 'Could not reach Open Food Facts';
+
+  @override
+  String get scanBarcode => 'Scan bar code with the camera';
+
+  @override
+  String get scanManual => 'Enter the number manually';
+
+  @override
+  String get scanTorch => 'Torch';
+
+  @override
+  String get scanNoCamera => 'No camera, or permission was denied. Enter the number manually.';
+
+  @override
+  String scanFoundInLibrary(String name) {
+    return 'Found in the library: $name';
+  }
+
+  @override
+  String get libraryEmpty => 'No products yet. Add one or import an Excel/CSV file.';
+
+  @override
+  String get librarySearch => 'Search by name, bar code or code';
+
+  @override
+  String get addProduct => 'Add product';
+
+  @override
+  String get editProduct => 'Edit product';
+
+  @override
+  String get importProducts => 'Import products';
+
+  @override
+  String get exportProducts => 'Export CSV';
+
+  @override
+  String productsImported(int n) {
+    return '$n products added';
+  }
+
+  @override
+  String productsImportedSkipped(int n, int bad) {
+    return '$n products added, $bad rows with errors skipped';
+  }
+
+  @override
+  String productsExported(String path) {
+    return 'Products exported to $path';
+  }
+
+  @override
+  String selectedCount(int n) {
+    return '$n selected';
+  }
+
+  @override
+  String get batchFromProducts => 'Print selected';
+
+  @override
+  String get pickDesignForBatch => 'Pick the label design to print';
+
+  @override
+  String get pickProduct => 'Pick from library';
+
+  @override
+  String get fillFromProduct => 'Fill from product';
+
+  @override
+  String filledFromProduct(String name) {
+    return 'Filled from “$name”';
+  }
+
+  @override
+  String get nothingToFill => 'No fields match the product (name, price, bar code…)';
+
+  @override
+  String get productName => 'Product name';
+
+  @override
+  String get productSku => 'Code (SKU)';
+
+  @override
+  String get productBarcode => 'Bar code';
+
+  @override
+  String get productPrice => 'Price';
+
+  @override
+  String get productCurrency => 'Currency';
+
+  @override
+  String get productUnit => 'Unit';
+
+  @override
+  String get productExpiryDays => 'Shelf life (days)';
+
+  @override
+  String get productNotes => 'Notes';
+
+  @override
+  String get productImage => 'Picture';
+
+  @override
+  String productDuplicateBarcode(String name) {
+    return 'This bar code is already used by: $name';
+  }
+
+  @override
+  String get vRequired => 'This field is required';
+
+  @override
+  String get vNumber => 'Enter a valid number, e.g. 12.50';
+
+  @override
+  String get vPositive => 'Must be greater than zero';
+
+  @override
+  String get vWholeDays => 'Enter whole days between 0 and 3650';
+
+  @override
+  String get vCurrency => 'Currency is three letters, e.g. SAR';
+
+  @override
+  String get vBarcodeDigits => 'The bar code has characters that are not allowed';
+
+  @override
+  String get vBarcodeCheck => 'The last (check) digit is wrong — check the number';
+
+  @override
+  String get vTooLong => 'Text is too long';
+
+  @override
+  String vRange(String min, String max) {
+    return 'Value must be between $min and $max';
+  }
+
+  @override
+  String get vIp => 'Enter a valid IP address, e.g. 192.168.1.50';
+
+  @override
+  String get requiredField => 'Required field';
+
+  @override
+  String get requiredFieldHint => 'Labels will not print while this is empty';
+
+  @override
+  String requiredEmptyBlock(String names) {
+    return 'Fill the required fields before printing: $names';
+  }
+
+  @override
+  String requiredEmptyBatch(int n, String names) {
+    return '$n records miss a required field ($names). Complete them, then print.';
+  }
+
+  @override
+  String get shortcutsHelp => 'Keyboard shortcuts';
+
+  @override
+  String get camScanTitle => 'Point the camera at the bar code';
+
+  @override
+  String get camScanHint => 'Keep the bar code inside the frame; it reads automatically';
+
+  @override
+  String get printLastLabel => 'Print last label';
+
+  @override
+  String get librarySub => 'Prices and bar codes, ready';
+
+  @override
+  String get paletteSub => 'Ctrl+K — find any command';
+
+  @override
+  String get lastPrinted => 'Last printed';
 }

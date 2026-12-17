@@ -42,7 +42,13 @@ void main() {
 
     go(t, '/settings');
     await settle(t);
-    await t.ensureVisible(find.byKey(const Key('guidance-mode')));
+    await t.runAsync(
+      () => Scrollable.ensureVisible(
+        t.element(find.byKey(const Key('guidance-mode'))),
+        alignment: 0.5,
+      ),
+    );
+    await settle(t);
     await t.tap(find.text('خبير'));
     await settle(t);
     go(t, '/');
@@ -53,7 +59,13 @@ void main() {
     go(t, '/settings');
     await settle(t);
     await tapKey(t, 'reset-tips');
-    await t.ensureVisible(find.byKey(const Key('guidance-mode')));
+    await t.runAsync(
+      () => Scrollable.ensureVisible(
+        t.element(find.byKey(const Key('guidance-mode'))),
+        alignment: 0.5,
+      ),
+    );
+    await settle(t);
     await t.tap(find.text('مبتدئ'));
     await settle(t);
     go(t, '/');

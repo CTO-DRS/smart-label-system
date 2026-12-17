@@ -7,6 +7,7 @@ import '../features/data/presentation/data_source_page.dart';
 import '../features/data/presentation/data_sources_page.dart';
 import '../features/editor/presentation/editor_page.dart';
 import '../features/home/presentation/home_page.dart';
+import '../features/library/presentation/library_page.dart';
 import '../features/printing/presentation/print_jobs_page.dart';
 import '../features/printing/presentation/print_page.dart';
 import '../features/printing/presentation/add_printer_page.dart';
@@ -27,6 +28,7 @@ abstract final class Routes {
   static const assistant = '/assistant';
   static const create = '/create';
   static const help = '/help';
+  static const library = '/library';
   static String editor(String id) => '/editor/$id';
   static String batch(String id) => '/batch/$id';
   static String dataSource(String id) => '/data/$id';
@@ -48,6 +50,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: Routes.settings, builder: (_, _) => const SettingsPage()),
           GoRoute(path: Routes.printers, builder: (_, _) => const PrintersPage()),
           GoRoute(path: Routes.data, builder: (_, _) => const DataSourcesPage()),
+          GoRoute(path: Routes.library, builder: (_, _) => const LibraryPage()),
           GoRoute(
             path: '/data/:id',
             builder: (_, state) => DataSourcePage(sourceId: state.pathParameters['id']!),

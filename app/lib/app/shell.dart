@@ -22,6 +22,7 @@ class AppShell extends ConsumerWidget {
     Routes.templates,
     Routes.data,
     Routes.printers,
+    Routes.library,
     Routes.settings,
   ];
 
@@ -40,6 +41,7 @@ class AppShell extends ConsumerWidget {
       (Icons.auto_awesome_mosaic_outlined, Icons.auto_awesome_mosaic, l.templates),
       (Icons.table_chart_outlined, Icons.table_chart_rounded, l.data),
       (Icons.print_outlined, Icons.print_rounded, l.printers),
+      (Icons.inventory_2_outlined, Icons.inventory_2_rounded, l.productLibrary),
       (Icons.tune_outlined, Icons.tune_rounded, l.settings),
     ];
     void go(int i) {

@@ -17,11 +17,15 @@ class QuestionInput extends StatelessWidget {
     required this.value,
     required this.onChanged,
     required this.onSubmit,
+    this.onScan,
   });
   final Question question;
   final Object? value;
   final ValueChanged<Object?> onChanged;
   final VoidCallback onSubmit;
+
+  /// Camera scan for the bar code question (Android only).
+  final VoidCallback? onScan;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +73,13 @@ class QuestionInput extends StatelessWidget {
           kb: const TextInputType.numberWithOptions(decimal: true),
         );
       case QuestionType.barcode:
-        return _BarcodeInput(q: q, value: _m(value), onChanged: onChanged, chips: chips);
+        return _BarcodeInput(
+          q: q,
+          value: _m(value),
+          onChanged: onChanged,
+          chips: chips,
+          onScan: onScan,
+        );
       case QuestionType.date:
         final m = _m(value);
         void set(String k, Object? v) => onChanged({...m, k: v});
@@ -142,7 +152,9 @@ class _BarcodeInput extends StatelessWidget {
     required this.value,
     required this.onChanged,
     required this.chips,
+    this.onScan,
   });
+  final VoidCallback? onScan;
   final Question q;
   final Map<String, Object?> value;
   final ValueChanged<Object?> onChanged;
@@ -160,6 +172,16 @@ class _BarcodeInput extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         chips(type, (v) => onChanged({'type': v, 'value': code})),
+        if (onScan != null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const Key('ans-scan'),
+              onPressed: onScan,
+              icon: const Icon(Icons.qr_code_scanner_rounded),
+              label: Text(l.scanBarcode),
+            ),
+          ),
         if (type != 'none') ...[
           const SizedBox(height: SlsSpace.md),
           _TextBox(

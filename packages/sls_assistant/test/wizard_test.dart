@@ -257,4 +257,15 @@ void main() {
       expect(minFontPt(600), 5);
     });
   });
+  test('prefill answers later questions without moving', () {
+    final s = WizardSession.start(assetGraph()).prefill({
+      'name': 'أرز',
+      'price': {'amount': '24.50', 'currency': 'SAR'},
+      'nope': 1,
+    });
+    expect(s.question!.id, 'purpose');
+    expect(s.history, isEmpty);
+    expect(s.answers.keys, containsAll(['name', 'price']));
+    expect(s.answers.containsKey('nope'), isFalse);
+  });
 }

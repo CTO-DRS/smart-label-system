@@ -110,6 +110,20 @@ void main() {
       expect(ids({Facts.manualRepeats: 3}, m: fresh.recordMastery('template')), isEmpty);
     });
 
+    test('v0.4.0 usability tips fade with mastery', () {
+      expect(ids({Facts.lastPrinted: true}, screen: 'home'), ['print_last']);
+      final printed = fresh.recordMastery('print').recordMastery('print').recordMastery('print');
+      expect(ids({Facts.lastPrinted: true}, screen: 'home', m: printed), isEmpty);
+      final lib = {Facts.printed: 3, Facts.products: 0};
+      expect(ids(lib, screen: 'home'), ['library_suggest']);
+      expect(ids({...lib, Facts.products: 2}, screen: 'home'), isEmpty);
+      expect(ids(lib, screen: 'home', m: fresh.recordMastery('library')), isEmpty);
+      final kb = {Facts.keyboard: true, Facts.designs: 1};
+      expect(ids(kb, screen: 'home'), ['palette_tip']);
+      expect(ids(kb, screen: 'home', m: fresh.recordMastery('palette')), isEmpty);
+      expect(ids(kb, screen: 'home', m: fresh.withExpert(true)), isEmpty);
+    });
+
     test('screens filter; null screen returns all', () {
       final f = {Facts.oversize: true, Facts.stockSize: '40×30', Facts.requiredEmpty: 2};
       expect(ids(f, screen: 'editor'), ['label_oversize', 'required_empty']);

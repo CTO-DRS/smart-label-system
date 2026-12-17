@@ -77,6 +77,28 @@
       "title": {"ar": "احفظه قالباً", "en": "Save it as a template"},
       "body": {"ar": "صمّمت هذا الترتيب يدوياً عدة مرات. احفظه في «قوالبي» لتبدأ منه بنقرة.", "en": "You built this layout by hand several times. Save it to My templates."},
       "action": {"kind": "fix", "arg": "saveTemplate", "label": {"ar": "احفظ كقالب", "en": "Save as template"}}
+    },
+    {
+      "id": "print_last", "level": "tip", "priority": 35, "screens": ["home"],
+      "when": [{"fact": "print.last", "op": "truthy"}],
+      "untilMastered": {"key": "print", "count": 3},
+      "title": {"ar": "اطبع آخر ملصق بنقرة", "en": "Reprint in one tap"},
+      "body": {"ar": "«اطبع آخر ملصق» في الرئيسية يفتح آخر ما طبعته مباشرة (Ctrl+P على ويندوز).", "en": "Print last label on Home opens what you printed last (Ctrl+P on Windows)."}
+    },
+    {
+      "id": "library_suggest", "level": "tip", "priority": 45, "screens": ["home"],
+      "when": [{"fact": "printed", "op": "gte", "value": 3}, {"fact": "products", "op": "eq", "value": 0}],
+      "untilMastered": {"key": "library", "count": 1},
+      "title": {"ar": "احفظ منتجاتك مرة واحدة", "en": "Save your products once"},
+      "body": {"ar": "أضف منتجاتك إلى «مكتبة المنتجات» أو استوردها من Excel، ثم املأ أي ملصق منها بنقرة.", "en": "Add your products to the Product library or import them from Excel, then fill any label from them in one tap."},
+      "action": {"kind": "route", "arg": "/library", "label": {"ar": "افتح المكتبة", "en": "Open library"}}
+    },
+    {
+      "id": "palette_tip", "level": "tip", "priority": 30, "screens": ["home"], "beginnerOnly": true,
+      "when": [{"fact": "device.keyboard", "op": "truthy"}, {"fact": "designs", "op": "gte", "value": 1}],
+      "untilMastered": {"key": "palette", "count": 1},
+      "title": {"ar": "اضغط Ctrl+K", "en": "Press Ctrl+K"},
+      "body": {"ar": "ابحث عن أي أمر أو صفحة أو ملف بالعربي أو الإنجليزي دون أن تبحث في القوائم.", "en": "Find any command, page or file in Arabic or English without hunting through menus."}
     }
   ],
   "coach": [

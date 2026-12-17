@@ -8,6 +8,7 @@ import 'package:sls_layout/sls_layout.dart';
 import '../../../app/providers.dart';
 import '../../../data/autosave/autosave_controller.dart';
 import '../../designs/thumbnail_service.dart';
+import '../../recovery/recovery_journal.dart';
 import '../domain/interaction.dart';
 import 'element_factory.dart';
 import 'replace_document.dart';
@@ -64,6 +65,7 @@ class EditorController extends Notifier<EditorViewState> {
 
   EditorEngine? _engine;
   late final AutosaveController autosave;
+  late final RecoveryJournal _journal;
   late final ElementFactory _factory;
 
   Map<String, Frame>? _dragStart;
@@ -74,12 +76,15 @@ class EditorController extends Notifier<EditorViewState> {
   EditorViewState build() {
     final repo = ref.read(designRepositoryProvider);
     final thumbs = ref.read(thumbnailServiceProvider);
+    _journal = ref.read(recoveryJournalProvider);
     autosave = AutosaveController((doc) async {
       final rev = await repo.save(doc);
+      unawaited(_journal.saved(doc));
       if (thumbs != null) unawaited(thumbs.refresh(doc));
       return rev;
     });
     ref.onDispose(autosave.dispose);
+    ref.onDispose(deletions.close);
     _load();
     return const EditorViewState();
   }
@@ -110,7 +115,10 @@ class EditorController extends Notifier<EditorViewState> {
   }
 
   void _changed(bool changed, {List<Guide> guides = const []}) {
-    if (changed) autosave.schedule(engine.document);
+    if (changed) {
+      autosave.schedule(engine.document);
+      _journal.record(engine.document);
+    }
     _emit(guides: guides);
   }
 
@@ -147,7 +155,16 @@ class EditorController extends Notifier<EditorViewState> {
     return id;
   }
 
-  void deleteSelection() => _changed(engine.deleteSelection());
+  /// How many elements each delete removed (the page shows «تراجع»).
+  final deletions = StreamController<int>.broadcast();
+
+  void deleteSelection() {
+    final n = engine.state.selectedElements.where((e) => !e.locked).length;
+    final ok = engine.deleteSelection();
+    _changed(ok);
+    if (ok) deletions.add(n == 0 ? 1 : n);
+  }
+
   void duplicateSelection() => _changed(engine.duplicateSelection());
   void groupSelection() => _changed(engine.groupSelection());
   void ungroupSelection() => _changed(engine.ungroupSelection());

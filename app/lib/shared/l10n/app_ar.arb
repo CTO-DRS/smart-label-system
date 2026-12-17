@@ -618,5 +618,242 @@
   "modeHint": "الخبير يخفي التلميحات التعليمية ويبقي التحذيرات المهمة.",
   "resetTips": "إعادة ضبط التلميحات",
   "tipsResetDone": "ستظهر التلميحات من جديد",
-  "noPrinterForPrint": "أضف طابعة أولاً للطباعة"
+  "noPrinterForPrint": "أضف طابعة أولاً للطباعة",
+  "paletteTitle": "بحث الأوامر",
+  "paletteHint": "اكتب أمراً أو صفحة أو اسم ملف… (Ctrl+K)",
+  "paletteEmpty": "لا نتائج. جرّب كلمة أخرى.",
+  "paletteActions": "أوامر",
+  "paletteGoTo": "اذهب إلى",
+  "paletteRecentFile": "ملف حديث",
+  "paletteDesign": "تصميم",
+  "newLabel": "ملصق جديد",
+  "openFile": "افتح ملفاً",
+  "printLastNone": "لم تطبع أي ملصق بعد.",
+  "productLibrary": "مكتبة المنتجات",
+  "addPrinterAction": "أضف طابعة",
+  "importDataAction": "استورد بيانات",
+  "savedNow": "حُفظ",
+  "recentFiles": "ملفات حديثة",
+  "recentFileMissing": "الملف لم يعد موجوداً: {name}",
+  "@recentFileMissing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dropHere": "أفلت الملف هنا",
+  "dropUnsupported": "نوع الملف غير مدعوم: {name}",
+  "@dropUnsupported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dropImageNeedsEditor": "افتح تصميماً ثم أفلت الصورة عليه.",
+  "dataImportedNamed": "استُورد «{name}»",
+  "@dataImportedNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "imageAdded": "أضيفت الصورة",
+  "deletedLayer": "حُذف العنصر",
+  "deletedLayers": "حُذفت {n} عناصر",
+  "@deletedLayers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "deletedPrinter": "حُذفت الطابعة «{name}»",
+  "@deletedPrinter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedProduct": "حُذف المنتج «{name}»",
+  "@deletedProduct": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedProducts": "حُذف {n} منتجات",
+  "@deletedProducts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryTitle": "استعادة آخر تعديل غير محفوظ؟",
+  "recoveryBody": "أُغلق التطبيق قبل حفظ تعديلاتك على «{name}» ({time}).",
+  "@recoveryBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryRestore": "استعد التعديل",
+  "recoveryDiscard": "تجاهل",
+  "recoveryDone": "استُعيد آخر تعديل",
+  "units": "وحدة القياس",
+  "unitsMm": "مليمتر",
+  "unitsInch": "إنش",
+  "scanSection": "الماسح والمنتجات",
+  "offLookup": "ابحث عن اسم المنتج في Open Food Facts",
+  "offPrivacy": "عند التفعيل يُرسل رقم الباركود فقط (دون أي بيانات أخرى) إلى خادم Open Food Facts العام عبر الإنترنت لجلب اسم المنتج. معطّل افتراضياً، والتطبيق يعمل كاملاً دونه.",
+  "offFound": "من Open Food Facts: {name}",
+  "@offFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "offNotFound": "لم يُعثر على المنتج في Open Food Facts",
+  "offFailed": "تعذّر الاتصال بـ Open Food Facts",
+  "scanBarcode": "امسح الباركود بالكاميرا",
+  "scanManual": "أدخل الرقم يدوياً",
+  "scanTorch": "الإضاءة",
+  "scanNoCamera": "لا توجد كاميرا أو لم يُسمح بها. أدخل الرقم يدوياً.",
+  "scanFoundInLibrary": "وُجد في المكتبة: {name}",
+  "@scanFoundInLibrary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryEmpty": "لا توجد منتجات بعد. أضف منتجاً أو استورد ملف Excel/CSV.",
+  "librarySearch": "ابحث بالاسم أو الباركود أو الرمز",
+  "addProduct": "أضف منتجاً",
+  "editProduct": "عدّل المنتج",
+  "importProducts": "استورد منتجات",
+  "exportProducts": "صدّر CSV",
+  "productsImported": "أُضيف {n} منتجاً",
+  "@productsImported": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "productsImportedSkipped": "أُضيف {n} منتجاً، وتُرك {bad} صفاً به أخطاء",
+  "@productsImportedSkipped": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "bad": {
+        "type": "int"
+      }
+    }
+  },
+  "productsExported": "صُدّرت المنتجات إلى {path}",
+  "@productsExported": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedCount": "{n} محدد",
+  "@selectedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "batchFromProducts": "اطبع المحدد",
+  "pickDesignForBatch": "اختر تصميم الملصق للطباعة",
+  "pickProduct": "اختر من المكتبة",
+  "fillFromProduct": "املأ من منتج",
+  "filledFromProduct": "مُلئ من «{name}»",
+  "@filledFromProduct": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToFill": "لا توجد حقول تطابق المنتج (اسم، سعر، باركود…)",
+  "productName": "اسم المنتج",
+  "productSku": "الرمز (SKU)",
+  "productBarcode": "الباركود",
+  "productPrice": "السعر",
+  "productCurrency": "العملة",
+  "productUnit": "الوحدة",
+  "productExpiryDays": "الصلاحية (بالأيام)",
+  "productNotes": "ملاحظات",
+  "productImage": "صورة",
+  "productDuplicateBarcode": "هذا الباركود مستخدم لمنتج آخر: {name}",
+  "@productDuplicateBarcode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vRequired": "هذا الحقل مطلوب",
+  "vNumber": "اكتب رقماً صحيحاً، مثل 12.50",
+  "vPositive": "يجب أن يكون الرقم أكبر من صفر",
+  "vWholeDays": "اكتب عدد أيام صحيحاً بين 0 و 3650",
+  "vCurrency": "العملة ثلاثة أحرف إنجليزية، مثل SAR",
+  "vBarcodeDigits": "الباركود يحتوي رموزاً غير مسموحة",
+  "vBarcodeCheck": "رقم التحقق الأخير غير صحيح — راجع الرقم",
+  "vTooLong": "النص أطول من المسموح",
+  "vRange": "القيمة بين {min} و {max}",
+  "@vRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "vIp": "اكتب عنوان IP صحيحاً، مثل 192.168.1.50",
+  "requiredField": "حقل مطلوب",
+  "requiredFieldHint": "لن تُطبع الملصقات وهذا الحقل فارغ",
+  "requiredEmptyBlock": "أكمل الحقول المطلوبة قبل الطباعة: {names}",
+  "@requiredEmptyBlock": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "requiredEmptyBatch": "{n} سجلات ينقصها حقل مطلوب ({names}). أكملها ثم اطبع.",
+  "@requiredEmptyBatch": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutsHelp": "اختصارات لوحة المفاتيح",
+  "camScanTitle": "وجّه الكاميرا نحو الباركود",
+  "camScanHint": "ضع الباركود داخل الإطار، يُقرأ تلقائياً",
+  "printLastLabel": "اطبع آخر ملصق",
+  "librarySub": "أسعار وباركود جاهزة",
+  "paletteSub": "Ctrl+K — ابحث عن أي أمر",
+  "lastPrinted": "آخر ما طُبع"
 }

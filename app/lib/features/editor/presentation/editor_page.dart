@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +14,7 @@ import '../application/editor_controller.dart';
 import 'package:sls_core/sls_core.dart';
 
 import 'canvas/canvas_view_controller.dart';
+import 'editor_actions.dart';
 import 'canvas/inline_text_editor.dart';
 import 'canvas/canvas_area.dart';
 import 'panels/inspector_panel.dart';
@@ -44,11 +47,14 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
   bool _reviewShown = false;
 
   EditorController get _ctrl => ref.read(editorControllerProvider(widget.designId).notifier);
+  EditorActions get _act => EditorActions(context, ref, widget.designId);
+  StreamSubscription<int>? _deletes;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _deletes = _act.listenDeletes();
   }
 
   @override
@@ -61,6 +67,7 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _deletes?.cancel();
     _view.dispose();
     _focus.dispose();
     super.dispose();
@@ -164,17 +171,17 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
                   key: const Key('print'),
                   tooltip: l.print,
                   icon: const Icon(Icons.print_rounded),
-                  onPressed: () async {
-                    await _ctrl.flush();
-                    if (context.mounted) context.go('/print/${widget.designId}');
-                  },
+                  onPressed: _act.print,
                 ),
                 PopupMenuButton<String>(
+                  key: const Key('editor-menu'),
                   onSelected: (v) {
                     if (v == 'export') _export();
                     if (v == 'batch') context.go('/batch/${widget.designId}');
+                    if (v == 'fill') _act.fillWithProduct();
                   },
                   itemBuilder: (_) => [
+                    PopupMenuItem(value: 'fill', child: Text(l.fillFromProduct)),
                     PopupMenuItem(value: 'batch', child: Text(l.batchPrint)),
                     PopupMenuItem(value: 'export', child: Text(l.exportSlabel)),
                   ],
@@ -189,6 +196,8 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
           view: _view,
           focusNode: _focus,
           onEditText: _editSelectedText,
+          onSave: _act.saveNow,
+          onPrint: _act.print,
           child: Column(
             children: [
               if (doc != null) EditorTips(document: doc, onReplace: _ctrl.replaceDocument),

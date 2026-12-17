@@ -4,6 +4,7 @@ import 'package:sls_core/sls_core.dart';
 import 'package:sls_printing/sls_printing.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../smart/application/smart_providers.dart';
 import '../../../designsystem/components.dart';
 import '../../../designsystem/surfaces.dart';
 import '../../../designsystem/tokens.dart';
@@ -100,6 +101,7 @@ class _AddPrinterConfigureState extends ConsumerState<AddPrinterConfigure> {
       } else {
         await repo.save(setup);
       }
+      ref.read(guidanceMemoryProvider.notifier).master('printer');
       widget.onDone();
     } on Object catch (e) {
       if (mounted) showSnack(context, printErrorText(l, e));
