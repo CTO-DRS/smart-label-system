@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "articles": [
+    {"id": "first_label", "screen": "home", "tags": ["بداية", "start", "اول", "ملصق"],
+     "title": {"ar": "أول ملصق في 3 خطوات", "en": "Your first label in 3 steps"},
+     "body": {"ar": "1) أضف طابعتك من «الطابعات» واطبع ملصق تجربة. 2) اضغط «إنشاء ذكي» وأجب عن الأسئلة ثم اختر تصميماً. 3) اضغط «اطبع الآن».", "en": "1) Add your printer and print a test label. 2) Tap Smart create, answer the questions and pick a design. 3) Tap Print now."}},
+    {"id": "smart_create", "screen": "create", "tags": ["معالج", "wizard", "اسئلة", "تصميم"],
+     "title": {"ar": "الإنشاء الذكي", "en": "Smart create"},
+     "body": {"ar": "سؤال واحد في كل شاشة. يمكنك التخطي أو الرجوع، والمعاينة تتحدث فوراً. في النهاية نقترح 2–3 تصميمات مرتبة حسب الوضوح والملاءمة.", "en": "One question per screen. Skip or go back anytime; the preview updates live. At the end we suggest 2–3 designs ranked by fit and legibility."}},
+    {"id": "add_printer", "screen": "printers", "tags": ["طابعه", "printer", "اضافه", "usb", "شبكه"],
+     "title": {"ar": "إضافة طابعة", "en": "Adding a printer"},
+     "body": {"ar": "اضغط «إضافة طابعة»، نبحث في USB والشبكة ونقترح اللغة (TSPL أو ZPL أو EPL2…) ومقاس اللفة. اطبع ملصق تجربة ثم أكّد النتيجة.", "en": "Tap Add printer. We scan USB and network, suggest the language and roll size. Print a test label and confirm."}},
+    {"id": "barcode_check", "screen": "editor", "tags": ["باركود", "barcode", "ean", "رقم التحقق", "check digit"],
+     "title": {"ar": "الباركود ورقم التحقق", "en": "Barcodes and check digits"},
+     "body": {"ar": "آخر رقم في EAN-13 هو رقم تحقق يُحسب من باقي الأرقام. إن كان خاطئاً نقترح الرقم الصحيح. لا تملك رقماً؟ نولّد رقماً داخلياً يبدأ بـ 2 لا يتعارض مع منتجات حقيقية.", "en": "The last EAN-13 digit is a check digit. If it’s wrong we suggest the right one. No number? We generate an in-store code starting with 2."}},
+    {"id": "arabic_printing", "tags": ["عربي", "arabic", "zpl", "epl2", "صوره", "bitmap"],
+     "title": {"ar": "طباعة العربية على طابعات ZPL و EPL2", "en": "Arabic on ZPL and EPL2 printers"},
+     "body": {"ar": "هذه اللغات لا تدعم تشكيل الحروف العربية، لذلك نحوّل النص العربي إلى صورة دقيقة قبل الإرسال. النتيجة مطابقة للمعاينة لكن الطباعة أبطأ قليلاً.", "en": "These languages can’t shape Arabic, so Arabic text is sent as an exact bitmap. Output matches the preview; printing is slightly slower."}},
+    {"id": "batch_print", "screen": "batch", "tags": ["دفعه", "batch", "اكسل", "excel", "csv"],
+     "title": {"ar": "الطباعة الدفعية من Excel", "en": "Batch printing from Excel"},
+     "body": {"ar": "استورد ملف Excel أو CSV من «البيانات»، اربط الأعمدة بحقول التصميم، راجع السجلات ثم اطبع ملصقاً لكل صف.", "en": "Import Excel or CSV in Data, map columns to fields, review records and print one label per row."}},
+    {"id": "templates", "screen": "templates", "tags": ["قالب", "قوالبي", "template"],
+     "title": {"ar": "قوالبي", "en": "My templates"},
+     "body": {"ar": "احفظ أي تصميم كقالب من نتيجة الإنشاء الذكي أو من المحرر، وابدأ منه لاحقاً بنقرة.", "en": "Save any design as a template from Smart create or the editor and start from it later."}},
+    {"id": "label_size", "tags": ["مقاس", "size", "لفه", "roll", "صغر"],
+     "title": {"ar": "الملصق أكبر من اللفة", "en": "Label bigger than the roll"},
+     "body": {"ar": "إن كان مقاس التصميم أكبر من اللفة المحمّلة نعرض «صغّره ليناسب» لتصغير كل العناصر بنفس النسبة.", "en": "If the design is bigger than the loaded roll, Shrink to fit scales everything proportionally."}},
+    {"id": "modes", "screen": "settings", "tags": ["مبتدئ", "خبير", "expert", "beginner", "تلميحات"],
+     "title": {"ar": "وضع المبتدئ والخبير", "en": "Beginner and expert modes"},
+     "body": {"ar": "في وضع الخبير نخفي التلميحات التعليمية ونبقي التحذيرات المهمة. «إعادة ضبط التلميحات» تعيد كل ما أخفيته.", "en": "Expert mode hides teaching tips but keeps important warnings. Reset tips brings back everything you dismissed."}}
+  ]
+}

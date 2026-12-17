@@ -35,7 +35,14 @@ void main() {
         () => QuestionGraph.fromJson({
           'start': 'a',
           'questions': [
-            {'id': 'a', 'type': 'text', 'title': 'A', 'next': [{'when': {}, 'goto': 'zz'}]},
+            {
+              'id': 'a',
+              'type': 'text',
+              'title': 'A',
+              'next': [
+                {'when': {}, 'goto': 'zz'},
+              ],
+            },
           ],
         }),
         throwsFormatException,
@@ -86,7 +93,12 @@ void main() {
 
     test('defaults: purpose first, then remembered, then catch-all', () {
       final g = assetGraph();
-      final s = WizardSession.start(g, previous: {'size': {'w': 4000, 'h': 3000}});
+      final s = WizardSession.start(
+        g,
+        previous: {
+          'size': {'w': 4000, 'h': 3000},
+        },
+      );
       final size = g['size'];
       expect(s.defaultFor(size), {'w': 4000, 'h': 3000});
       expect(s.answer('shipping').defaultFor(size), {'w': 10000, 'h': 15000});
@@ -186,7 +198,9 @@ void main() {
       for (final s in BarcodeSymbology.values) {
         final v = generateBarcode(s, random: r);
         expect(barcodeDataError(s, v), isNull, reason: '$s $v');
-        if (s == BarcodeSymbology.ean13 || s == BarcodeSymbology.ean8 || s == BarcodeSymbology.upca) {
+        if (s == BarcodeSymbology.ean13 ||
+            s == BarcodeSymbology.ean8 ||
+            s == BarcodeSymbology.upca) {
           expect(v[0], '2');
         }
       }
@@ -215,7 +229,11 @@ void main() {
     });
 
     test('hero variant leads with the price', () {
-      final hero = LayoutVariantEngine.generate(shelf, id: 'w', max: 3).firstWhere((x) => x.key == 'hero');
+      final hero = LayoutVariantEngine.generate(
+        shelf,
+        id: 'w',
+        max: 3,
+      ).firstWhere((x) => x.key == 'hero');
       expect(hero.score.hierarchy, greaterThan(0.5));
     });
 

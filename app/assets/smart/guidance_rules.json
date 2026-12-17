@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "barcode_invalid_fix", "level": "warning", "priority": 95, "screens": ["editor", "print"],
+      "when": [{"fact": "barcode.invalid", "op": "truthy"}, {"fact": "barcode.fix", "op": "truthy"}],
+      "title": {"ar": "الباركود غير صحيح", "en": "Barcode is invalid"},
+      "body": {"ar": "{barcode.reason} الرقم الصحيح: {barcode.fix}", "en": "The check digit is wrong. Correct number: {barcode.fix}"},
+      "action": {"kind": "fix", "arg": "barcode", "label": {"ar": "صحّحه", "en": "Fix it"}}
+    },
+    {
+      "id": "barcode_invalid", "level": "warning", "priority": 94, "screens": ["editor", "print"],
+      "when": [{"fact": "barcode.invalid", "op": "truthy"}, {"fact": "barcode.fix", "op": "falsy"}],
+      "title": {"ar": "الباركود غير صحيح", "en": "Barcode is invalid"},
+      "body": {"ar": "{barcode.reason}", "en": "This value can’t be encoded with the chosen barcode type."},
+      "action": {"kind": "fix", "arg": "barcodeGenerate", "label": {"ar": "ولّد رقماً للمتجر", "en": "Generate in-store code"}}
+    },
+    {
+      "id": "label_oversize", "level": "warning", "priority": 92, "screens": ["editor", "print"],
+      "when": [{"fact": "label.oversize", "op": "truthy"}],
+      "title": {"ar": "الملصق أكبر من اللفة", "en": "Label is bigger than the roll"},
+      "body": {"ar": "مقاس اللفة في الطابعة {stock.size} مم. سيُقص جزء من التصميم.", "en": "The loaded roll is {stock.size} mm; part of the design would be cut."},
+      "action": {"kind": "fix", "arg": "shrink", "label": {"ar": "صغّره ليناسب", "en": "Shrink to fit"}}
+    },
+    {
+      "id": "no_printer", "level": "next", "priority": 90, "screens": ["home", "print"],
+      "when": [{"fact": "printers", "op": "eq", "value": 0}],
+      "title": {"ar": "أضف طابعتك", "en": "Add your printer"},
+      "body": {"ar": "نكتشفها تلقائياً ونقترح الإعدادات، ثم نطبع ملصق تجربة.", "en": "We detect it, suggest the settings, then print a test label."},
+      "action": {"kind": "route", "arg": "/printers/add", "label": {"ar": "أضف طابعة", "en": "Add printer"}}
+    },
+    {
+      "id": "required_empty", "level": "warning", "priority": 85, "screens": ["editor", "batch", "print"],
+      "when": [{"fact": "fields.requiredEmpty", "op": "gt", "value": 0}],
+      "title": {"ar": "حقول مطلوبة فارغة", "en": "Required fields are empty"},
+      "body": {"ar": "عدد الحقول المطلوبة الفارغة: {fields.requiredEmpty}. املأها قبل الطباعة.", "en": "{fields.requiredEmpty} required field(s) are empty. Fill them before printing."}
+    },
+    {
+      "id": "printer_unverified", "level": "next", "priority": 80, "screens": ["home", "print", "printers"],
+      "when": [{"fact": "printers", "op": "gt", "value": 0}, {"fact": "printer.verified", "op": "falsy"}],
+      "title": {"ar": "جرّب طابعتك", "en": "Test your printer"},
+      "body": {"ar": "اطبع ملصق تجربة وأكّد أنه طُبع صحيحاً لتثبيت الإعدادات.", "en": "Print a test label and confirm it to lock the settings."},
+      "action": {"kind": "route", "arg": "/printers", "label": {"ar": "اختبر الآن", "en": "Test now"}}
+    },
+    {
+      "id": "arabic_bitmap", "level": "tip", "priority": 75, "screens": ["editor", "print"],
+      "when": [{"fact": "arabic.bitmap", "op": "truthy"}],
+      "title": {"ar": "النص العربي يُطبع كصورة", "en": "Arabic prints as an image"},
+      "body": {"ar": "طابعتك تستخدم لغة {printer.language} التي لا تدعم تشكيل العربية، لذلك نرسل النص كصورة دقيقة. النتيجة صحيحة لكن الطباعة أبطأ قليلاً.", "en": "Your printer speaks {printer.language}, which can’t shape Arabic, so we send the text as an exact bitmap. It prints correctly, slightly slower."}
+    },
+    {
+      "id": "no_designs", "level": "next", "priority": 70, "screens": ["home"],
+      "when": [{"fact": "designs", "op": "eq", "value": 0}],
+      "title": {"ar": "أنشئ أول ملصق", "en": "Create your first label"},
+      "body": {"ar": "أجب عن أسئلة قصيرة ونقترح عليك تصميمات جاهزة للطباعة.", "en": "Answer a few short questions and pick a ready-to-print design."},
+      "action": {"kind": "route", "arg": "/create", "label": {"ar": "إنشاء ذكي", "en": "Smart create"}}
+    },
+    {
+      "id": "first_print", "level": "next", "priority": 65, "screens": ["home"], "beginnerOnly": true,
+      "when": [{"fact": "designs", "op": "gt", "value": 0}, {"fact": "printed", "op": "eq", "value": 0}],
+      "title": {"ar": "اطبع أول ملصق", "en": "Print your first label"},
+      "body": {"ar": "افتح آخر تصميم واضغط «طباعة».", "en": "Open your latest design and tap Print."},
+      "action": {"kind": "openLatest", "label": {"ar": "افتح آخر تصميم", "en": "Open latest design"}}
+    },
+    {
+      "id": "data_imported", "level": "next", "priority": 60, "screens": ["home", "data"],
+      "when": [{"fact": "data.imported", "op": "truthy"}],
+      "untilMastered": {"key": "batch", "count": 2},
+      "title": {"ar": "اطبع دفعة من بياناتك", "en": "Batch print your data"},
+      "body": {"ar": "استوردت بيانات. اطبع ملصقاً لكل صف دفعة واحدة.", "en": "You imported data. Print one label per row in one go."},
+      "action": {"kind": "route", "arg": "/data", "label": {"ar": "طباعة دفعة", "en": "Batch print"}}
+    },
+    {
+      "id": "save_template", "level": "tip", "priority": 55, "screens": ["home", "editor"],
+      "when": [{"fact": "layout.manualRepeats", "op": "gte", "value": 3}],
+      "untilMastered": {"key": "template", "count": 1},
+      "title": {"ar": "احفظه قالباً", "en": "Save it as a template"},
+      "body": {"ar": "صمّمت هذا الترتيب يدوياً عدة مرات. احفظه في «قوالبي» لتبدأ منه بنقرة.", "en": "You built this layout by hand several times. Save it to My templates."},
+      "action": {"kind": "fix", "arg": "saveTemplate", "label": {"ar": "احفظ كقالب", "en": "Save as template"}}
+    }
+  ],
+  "coach": [
+    {"id": "editor_add", "screen": "editor", "target": "add-text", "do": "tap",
+     "title": {"ar": "أضف نصاً", "en": "Add text"}, "body": {"ar": "من هنا تضيف نصاً أو باركوداً أو صورة.", "en": "Add text, barcodes or images here."}},
+    {"id": "editor_review", "screen": "editor", "target": "review", "do": "tap",
+     "title": {"ar": "راجع التصميم", "en": "Review"}, "body": {"ar": "المساعد يفحص المقاسات والباركود ويقترح إصلاحات.", "en": "The assistant checks sizes and barcodes and suggests fixes."}},
+    {"id": "editor_print", "screen": "editor", "target": "print", "do": "tap",
+     "title": {"ar": "اطبع", "en": "Print"}, "body": {"ar": "عندما يجهز التصميم اضغط هنا للطباعة.", "en": "When ready, print from here."}},
+    {"id": "printers_add", "screen": "printers", "target": "add-printer", "do": "tap",
+     "title": {"ar": "أضف طابعة", "en": "Add a printer"}, "body": {"ar": "نبحث عن الطابعة ونقترح لغتها ومقاس اللفة.", "en": "We search for the printer and suggest its language and roll."}},
+    {"id": "printers_jobs", "screen": "printers", "target": "open-jobs",
+     "title": {"ar": "سجل الطباعة", "en": "Print jobs"}, "body": {"ar": "هنا تجد كل مهمة طباعة ونتيجتها.", "en": "Every print job and its result."}},
+    {"id": "batch_preview", "screen": "batch", "target": "batch-next", "do": "tap",
+     "title": {"ar": "تصفّح السجلات", "en": "Browse records"}, "body": {"ar": "راجع كل ملصق قبل الطباعة.", "en": "Check each label before printing."}},
+    {"id": "batch_print", "screen": "batch", "target": "batch-print",
+     "title": {"ar": "اطبع الدفعة", "en": "Print the batch"}, "body": {"ar": "نطبع ملصقاً لكل سجل بالعدد المحدد.", "en": "Prints one label per record."}}
+  ],
+  "tour": [
+    {"ar": "مرحباً! أنشئ ملصقك بالإجابة عن أسئلة قصيرة عبر «إنشاء ذكي».", "en": "Welcome! Create a label by answering short questions with Smart create."},
+    {"ar": "أضف طابعتك مرة واحدة ونتذكر إعداداتها.", "en": "Add your printer once; we remember its settings."},
+    {"ar": "اضغط «؟» في أي صفحة لترى الشرح.", "en": "Tap “?” on any page for help."}
+  ]
+}

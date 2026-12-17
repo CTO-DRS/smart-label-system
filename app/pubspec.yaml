@@ -45,6 +45,7 @@ flutter:
   assets:
     - assets/branding/icon.png
     - assets/printing/
+    - assets/smart/
   fonts:
     - family: IBMPlexSansArabic
       fonts:
