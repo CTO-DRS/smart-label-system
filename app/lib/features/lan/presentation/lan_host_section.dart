@@ -7,6 +7,7 @@ import 'package:qr/qr.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/lan_providers.dart';
+import 'lan_errors.dart';
 
 /// Settings → «مضيف طباعة» (Windows): off by default. When on, shows the
 /// PIN, the address and a QR code (`ip:port:pin`) for phones, and the log
@@ -131,7 +132,9 @@ class _LanHostSectionState extends ConsumerState<LanHostSection> {
                 r.ok ? Icons.check_circle_outline_rounded : Icons.error_outline_rounded,
                 color: r.ok ? Colors.green.shade700 : Theme.of(context).colorScheme.error,
               ),
-              title: Text('${r.name.isEmpty ? '—' : r.name} · ${r.printerName} × ${r.copies}'),
+              title: Text(
+                '${r.name.isEmpty ? '—' : isolateSizes(r.name)} · ${r.printerName} × ${r.copies}',
+              ),
               subtitle: Text(
                 '${r.device} · ${intl.DateFormat.Hm().format(r.at)}${r.ok ? '' : ' · ${r.error}'}',
                 maxLines: 2,

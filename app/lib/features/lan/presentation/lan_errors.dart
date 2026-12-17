@@ -14,3 +14,10 @@ String lanErrorText(AppLocalizations l, LanException e) => switch (e.code) {
   'unreachable' || 'timeout' || LanError.notFound => l.lanErrUnreachable,
   _ => l.lanErrOther(e.code),
 };
+
+/// Keeps sizes like «58×40» in reading order inside Arabic text (each
+/// `W×H` becomes a left-to-right isolate).
+String isolateSizes(String s) => s.replaceAllMapped(
+  RegExp(r'\d+(?:[.,]\d+)?\s*[×xX]\s*\d+(?:[.,]\d+)?'),
+  (m) => '\u2066${m[0]}\u2069',
+);

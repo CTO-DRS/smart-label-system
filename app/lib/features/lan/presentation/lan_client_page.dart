@@ -143,7 +143,11 @@ class _LanClientPageState extends ConsumerState<LanClientPage> {
         padding: const EdgeInsets.all(SlsSpace.xl),
         children: [
           if (_doc != null)
-            Text(_doc!.name, style: Theme.of(context).textTheme.titleMedium, maxLines: 2),
+            Text(
+              isolateSizes(_doc!.name),
+              style: Theme.of(context).textTheme.titleMedium,
+              maxLines: 2,
+            ),
           const SizedBox(height: SlsSpace.md),
           if (printers == null)
             LanConnectForm(

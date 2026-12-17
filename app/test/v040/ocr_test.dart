@@ -4,7 +4,6 @@ import 'package:sls_app/features/ocr/photo_text_reader.dart';
 import 'package:sls_assistant/sls_assistant.dart';
 import 'package:sls_core/sls_core.dart';
 
-import '../helpers.dart';
 import '../smart/smart_test_utils.dart';
 import '../widgets/harness.dart';
 import 'v040_utils.dart';
