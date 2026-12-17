@@ -53,13 +53,43 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Build APK (release, signed with debug key — NOT for distribution)
+      - name: Build universal APK (release, signed with debug key — NOT for distribution)
         working-directory: app
-        run: flutter build apk --release
+        run: |
+          flutter build apk --release
+          mkdir -p ../dist/android
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/android/SmartLabel-universal.apk
+      - name: Build per-ABI APKs (--split-per-abi)
+        working-directory: app
+        run: |
+          flutter build apk --release --split-per-abi
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            cp build/app/outputs/flutter-apk/app-$abi-release.apk ../dist/android/SmartLabel-$abi.apk
+          done
+      - name: Sizes and SHA256SUMS
+        working-directory: dist/android
+        run: |
+          sha256sum SmartLabel-*.apk | tee SHA256SUMS.txt
+          echo "| APK | bytes | MB |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---:|---:|" >> "$GITHUB_STEP_SUMMARY"
+          for f in SmartLabel-*.apk; do
+            b=$(stat -c %s "$f")
+            echo "$f $b bytes"
+            echo "| $f | $b | $(awk -v b="$b" 'BEGIN{printf "%.1f", b/1048576}') |" >> "$GITHUB_STEP_SUMMARY"
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: sls-android-apk
-          path: app/build/app/outputs/flutter-apk/app-release.apk
+          name: sls-android-apk-split
+          path: |
+            dist/android/SmartLabel-arm64-v8a.apk
+            dist/android/SmartLabel-armeabi-v7a.apk
+            dist/android/SmartLabel-x86_64.apk
+            dist/android/SHA256SUMS.txt
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sls-android-apk-universal
+          path: dist/android/SmartLabel-universal.apk
           retention-days: 14
 
   build-windows:

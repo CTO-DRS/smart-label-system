@@ -11,3 +11,4 @@ pubspec_overrides.yaml
 **/.flutter-plugins-dependencies
 *.tmp
 installer/windows/Output/
+dist/

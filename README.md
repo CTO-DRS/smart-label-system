@@ -3,10 +3,19 @@
 Label designer for **Windows + Android** (Flutter), first target printer Zebra TLP 2844 (EPL2).
 Offline-first, no paid services.
 
-**Status: v0.4.0 pre-release — nothing is verified on a real printer or phone yet.**
+**Status: v0.4.0 pre-release (v0.5.0 in progress) — nothing is verified on a real printer or phone yet.**
 Download: [Releases](https://github.com/CTO-DRS/smart-label-system/releases) —
-`SmartLabel-Setup-0.4.0.exe` (Windows installer, per-user, unsigned: SmartScreen shows
+`SmartLabel-Setup-<version>.exe` (Windows installer, per-user, unsigned: SmartScreen shows
 "More info → Run anyway") and the Android APK.
+
+**Which Android file? / أي نسخة أحمّل؟** From v0.5.0 the APK is split per CPU (ABI), so each
+download is much smaller than the old universal APK (117 MB in v0.4.0, mostly ML Kit native
+libraries for three ABIs):
+- `SmartLabel-arm64-v8a.apk` — **almost every phone from the last ~7 years. Pick this one.**
+- `SmartLabel-armeabi-v7a.apk` — old or very cheap 32-bit phones only (if arm64 says "app not installed").
+- `SmartLabel-x86_64.apk` — emulators and the rare Intel/AMD Android device.
+CI also builds `SmartLabel-universal.apk` (all three ABIs) as a separate artifact.
+Check downloads against `SHA256SUMS.txt`. Details: [`docs/RELEASE_0.5.0_AR.md`](docs/RELEASE_0.5.0_AR.md).
 
 What v0.4.0 has: a real Windows installer; any printer (TSPL, ZPL, EPL2, CPCL, ESC/POS encoders
 plus a Windows/system-driver mode, add-printer flow with detection and test label); a smart
@@ -57,7 +66,9 @@ cd app && dart run build_runner build && flutter gen-l10n
 dart run drift_dev schema dump lib/data/db/database.dart drift_schemas/
 ```
 
-CI (`.github/workflows/ci.yml`) runs analyze + tests, then builds the Android APK, the Windows
+CI (`.github/workflows/ci.yml`) runs analyze + tests, then builds the Android APKs (universal and
+`--split-per-abi`: arm64-v8a, armeabi-v7a, x86_64, with `SHA256SUMS.txt` and a size table in the
+job summary), the Windows
 release and the Inno Setup installer on `windows-latest`, and smoke-tests a silent install/uninstall.
 
 ## License
