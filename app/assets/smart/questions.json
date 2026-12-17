@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "start": "purpose",
+  "questions": [
+    {
+      "id": "purpose", "type": "choice", "skippable": false,
+      "title": {"ar": "لأي شيء هذا الملصق؟", "en": "What is this label for?"},
+      "help": {"ar": "اختيارك يحدد الحقول والمقاس المناسب تلقائياً.", "en": "Your choice picks the right fields and size."},
+      "options": [
+        {"value": "product", "ar": "منتج", "en": "Product", "icon": "inventory_2"},
+        {"value": "shelf", "ar": "سعر رف", "en": "Shelf price", "icon": "sell"},
+        {"value": "food", "ar": "مواد غذائية", "en": "Food", "icon": "restaurant"},
+        {"value": "pharmacy", "ar": "صيدلية", "en": "Pharmacy", "icon": "medication"},
+        {"value": "clothing", "ar": "ملابس", "en": "Clothing", "icon": "checkroom"},
+        {"value": "jewelry", "ar": "مجوهرات", "en": "Jewelry", "icon": "diamond"},
+        {"value": "shipping", "ar": "شحن", "en": "Shipping", "icon": "local_shipping"},
+        {"value": "asset", "ar": "أصول وجرد", "en": "Asset tag", "icon": "qr_code_2"}
+      ],
+      "defaults": [{"when": {}, "value": "product"}],
+      "next": [{"when": {}, "goto": "language"}]
+    },
+    {
+      "id": "language", "type": "choice", "skippable": false, "remember": true,
+      "title": {"ar": "بأي لغة تريد النص؟", "en": "Which language?"},
+      "options": [
+        {"value": "ar", "ar": "عربي", "en": "Arabic"},
+        {"value": "en", "ar": "إنجليزي", "en": "English"},
+        {"value": "both", "ar": "عربي وإنجليزي", "en": "Both"}
+      ],
+      "defaults": [{"when": {}, "value": "ar"}],
+      "next": [{"when": {}, "goto": "name"}]
+    },
+    {
+      "id": "name", "type": "text",
+      "title": {"ar": "ما اسم المنتج؟", "en": "Product name?"},
+      "titleWhen": [
+        {"when": {"purpose": ["shipping"]}, "title": {"ar": "ما اسم المستلم؟", "en": "Recipient name?"}},
+        {"when": {"purpose": ["asset"]}, "title": {"ar": "ما اسم الأصل أو الجهاز؟", "en": "Asset name?"}}
+      ],
+      "next": [
+        {"when": {"language": ["both"]}, "goto": "nameEn"},
+        {"when": {"purpose": ["shipping"]}, "goto": "address"},
+        {"when": {"purpose": ["asset"]}, "goto": "barcode"},
+        {"when": {}, "goto": "price"}
+      ]
+    },
+    {
+      "id": "nameEn", "type": "text",
+      "title": {"ar": "الاسم بالإنجليزية", "en": "Name in English"},
+      "next": [
+        {"when": {"purpose": ["shipping"]}, "goto": "address"},
+        {"when": {"purpose": ["asset"]}, "goto": "barcode"},
+        {"when": {}, "goto": "price"}
+      ]
+    },
+    {
+      "id": "address", "type": "text",
+      "title": {"ar": "العنوان أو المدينة", "en": "Address or city"},
+      "next": [{"when": {}, "goto": "barcode"}]
+    },
+    {
+      "id": "price", "type": "money",
+      "title": {"ar": "كم السعر؟", "en": "Price?"},
+      "help": {"ar": "اتركه فارغاً إن لم تحتج سعراً.", "en": "Leave empty for no price."},
+      "next": [
+        {"when": {"purpose": ["clothing", "jewelry"]}, "goto": "extra"},
+        {"when": {}, "goto": "barcode"}
+      ]
+    },
+    {
+      "id": "extra", "type": "text",
+      "title": {"ar": "معلومة إضافية", "en": "Extra detail"},
+      "titleWhen": [
+        {"when": {"purpose": ["clothing"]}, "title": {"ar": "المقاس (مثل M أو 42)", "en": "Size (e.g. M or 42)"}},
+        {"when": {"purpose": ["jewelry"]}, "title": {"ar": "الوزن والعيار (مثل 5.2غ عيار 21)", "en": "Weight and karat"}}
+      ],
+      "next": [{"when": {}, "goto": "barcode"}]
+    },
+    {
+      "id": "barcode", "type": "barcode",
+      "title": {"ar": "هل تريد باركود؟", "en": "Add a barcode?"},
+      "help": {"ar": "لا تملك رقماً؟ اضغط «ولّد رقماً للمتجر».", "en": "No number? Tap “Generate in-store code”."},
+      "options": [
+        {"value": "none", "ar": "بدون", "en": "None"},
+        {"value": "ean13", "ar": "EAN-13 (منتجات)", "en": "EAN-13 (retail)"},
+        {"value": "code128", "ar": "Code 128 (داخلي)", "en": "Code 128 (internal)"},
+        {"value": "qr", "ar": "رمز QR", "en": "QR code"}
+      ],
+      "defaults": [
+        {"when": {"purpose": ["asset", "shipping"]}, "value": {"type": "code128", "value": ""}},
+        {"when": {"purpose": ["product", "shelf", "food", "pharmacy"]}, "value": {"type": "ean13", "value": ""}}
+      ],
+      "next": [
+        {"when": {"purpose": ["food", "pharmacy"]}, "goto": "date"},
+        {"when": {}, "goto": "size"}
+      ]
+    },
+    {
+      "id": "date", "type": "date",
+      "title": {"ar": "تاريخ الانتهاء", "en": "Expiry date"},
+      "options": [
+        {"value": "expiry", "ar": "انتهاء", "en": "Expiry"},
+        {"value": "production", "ar": "إنتاج", "en": "Production"}
+      ],
+      "next": [{"when": {}, "goto": "batch"}]
+    },
+    {
+      "id": "batch", "type": "text",
+      "title": {"ar": "رقم التشغيلة (اختياري)", "en": "Batch / lot (optional)"},
+      "next": [{"when": {}, "goto": "size"}]
+    },
+    {
+      "id": "size", "type": "size", "skippable": false, "remember": true,
+      "title": {"ar": "ما مقاس الملصق؟", "en": "Label size?"},
+      "help": {"ar": "المقاس بالمليمتر كما هو مكتوب على لفة الملصقات.", "en": "Size in mm, as printed on the roll."},
+      "options": [
+        {"value": "50x25", "ar": "50×25", "en": "50×25"},
+        {"value": "40x30", "ar": "40×30", "en": "40×30"},
+        {"value": "58x40", "ar": "58×40", "en": "58×40"},
+        {"value": "100x150", "ar": "100×150 (شحن)", "en": "100×150 (shipping)"}
+      ],
+      "defaults": [
+        {"when": {"purpose": ["shipping"]}, "value": {"w": 10000, "h": 15000}},
+        {"when": {"purpose": ["jewelry"]}, "value": {"w": 3000, "h": 1500}},
+        {"when": {"purpose": ["food", "pharmacy"]}, "value": {"w": 5800, "h": 4000}},
+        {"when": {}, "value": {"w": 5000, "h": 2500}}
+      ],
+      "next": [{"when": {}, "goto": "end"}]
+    }
+  ]
+}
