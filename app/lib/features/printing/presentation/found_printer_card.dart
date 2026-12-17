@@ -26,7 +26,8 @@ class FoundPrinterCard extends StatelessWidget {
     final detail = [
       source,
       if (f.driverName?.isNotEmpty == true) f.driverName!,
-      if (f.source == DiscoverySource.bluetooth && f.address != f.name) f.address!,
+      // LTR isolate: a MAC address must keep its order in Arabic text.
+      if (f.source == DiscoverySource.bluetooth && f.address != f.name) '\u2066${f.address}\u2069',
     ].join(' · ');
     return SlsCard(
       key: Key('found-${f.name}'),

@@ -425,7 +425,7 @@
    "language": "escpos",
    "confidence": 0.4,
    "note": "58 mm portable receipt printer (Hanin MPT-II; GOOJPRT PT-210 also pairs as MTP-II). ESC/POS raster.",
-   "noteAr": "طابعة إيصالات محمولة 58 مم (Hanin MPT-II، وتظهر GOOJPRT PT-210 أيضاً باسم MTP-II). ESC/POS.",
+   "noteAr": "طابعة إيصالات محمولة 58 مم بلغة ESC/POS. يظهر بهذا الاسم طراز Hanin MPT-II وطراز GOOJPRT PT-210 أيضاً.",
    "sources": [
     "https://megapos.com.ua/download/MPT-II_UM_v1.2.pdf",
     "https://parzibyte.me/blog/posts/conectar-impresora-pt-210-mtp-ii-android/"
@@ -437,7 +437,7 @@
    "language": "escpos",
    "confidence": 0.4,
    "note": "58 mm portable receipt printer (Hanin MPT-II; GOOJPRT PT-210 also pairs as MTP-II). ESC/POS raster.",
-   "noteAr": "طابعة إيصالات محمولة 58 مم (Hanin MPT-II، وتظهر GOOJPRT PT-210 أيضاً باسم MTP-II). ESC/POS.",
+   "noteAr": "طابعة إيصالات محمولة 58 مم بلغة ESC/POS. يظهر بهذا الاسم طراز Hanin MPT-II وطراز GOOJPRT PT-210 أيضاً.",
    "sources": [
     "https://megapos.com.ua/download/MPT-II_UM_v1.2.pdf"
    ]
@@ -448,7 +448,7 @@
    "language": "escpos",
    "confidence": 0.4,
    "note": "58 mm portable receipt printer (Hanin MPT-II; GOOJPRT PT-210 also pairs as MTP-II). ESC/POS raster.",
-   "noteAr": "طابعة إيصالات محمولة 58 مم (Hanin MPT-II، وتظهر GOOJPRT PT-210 أيضاً باسم MTP-II). ESC/POS.",
+   "noteAr": "طابعة إيصالات محمولة 58 مم بلغة ESC/POS. يظهر بهذا الاسم طراز Hanin MPT-II وطراز GOOJPRT PT-210 أيضاً.",
    "sources": [
     "https://www.food-connect.fr/en/printers/goojprt-pt-210"
    ]
@@ -459,7 +459,7 @@
    "language": "escpos",
    "confidence": 0.4,
    "note": "GOOJPRT PT-210 58 mm portable receipt printer, ESC/POS.",
-   "noteAr": "طابعة إيصالات محمولة 58 مم ‏GOOJPRT PT-210‏، ESC/POS.",
+   "noteAr": "طابعة إيصالات محمولة 58 مم من GOOJPRT بلغة ESC/POS.",
    "sources": [
     "https://www.food-connect.fr/en/printers/goojprt-pt-210",
     "https://parzibyte.me/blog/posts/conectar-impresora-pt-210-mtp-ii-android/"
@@ -471,7 +471,7 @@
    "language": "escpos",
    "confidence": 0.4,
    "note": "GOOJPRT PT-210 58 mm portable receipt printer, ESC/POS.",
-   "noteAr": "طابعة إيصالات محمولة 58 مم ‏GOOJPRT PT-210‏، ESC/POS.",
+   "noteAr": "طابعة إيصالات محمولة 58 مم من GOOJPRT بلغة ESC/POS.",
    "sources": [
     "https://www.food-connect.fr/en/printers/goojprt-pt-210"
    ]

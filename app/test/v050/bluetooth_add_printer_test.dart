@@ -96,7 +96,7 @@ void main() {
     expect(find.text('Bluetooth printers'), findsOneWidget);
     expect(find.byKey(const Key('found-MTP-II')), findsOneWidget);
     expect(find.byKey(const Key('found-InnerPrinter')), findsOneWidget);
-    expect(find.text('Bluetooth · DC:0D:51:5F:43:3E'), findsOneWidget);
+    expect(find.text('Bluetooth · \u2066DC:0D:51:5F:43:3E\u2069'), findsOneWidget);
     expect(find.text('Suggested: ESC/POS (raster)'), findsNWidgets(2));
     expect(find.textContaining('Low confidence'), findsNWidgets(2));
     expect(find.byKey(const Key('bt-ble-skipped')), findsOneWidget);
