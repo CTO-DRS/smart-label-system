@@ -11,6 +11,7 @@ import '../../smart/presentation/help_button.dart';
 import '../application/library_providers.dart';
 import 'library_actions.dart';
 import 'product_form.dart';
+import 'product_picker.dart';
 
 /// «مكتبة المنتجات» at /library: search (or scan), add/edit, import/export
 /// CSV/XLSX, and select several products to batch print or delete.
@@ -44,12 +45,17 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     final scan = ref.watch(barcodeScannerProvider).available;
     final c = Theme.of(context).colorScheme;
     final selected = [...?products?.where((p) => _selected.contains(p.id))];
+    // Phone: lift the button above the shell's floating bottom bar.
+    final phone = MediaQuery.sizeOf(context).width < SlsBreakpoints.wide;
     return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('library-add'),
-        onPressed: () => showProductForm(context),
-        icon: const Icon(Icons.add_rounded),
-        label: Text(l.addProduct),
+      floatingActionButton: Padding(
+        padding: EdgeInsets.only(bottom: phone ? 84 : 0),
+        child: FloatingActionButton.extended(
+          key: const Key('library-add'),
+          onPressed: () => showProductForm(context),
+          icon: const Icon(Icons.add_rounded),
+          label: Text(l.addProduct),
+        ),
       ),
       body: SafeArea(
         bottom: false,
@@ -134,11 +140,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
 
   Widget _row(BuildContext context, ProductRecord p) {
     final on = _selected.contains(p.id);
-    final sub = [
-      '${p.priceText} ${p.currency}',
-      if (p.barcode != null) p.barcode!,
-      if (p.sku.isNotEmpty) p.sku,
-    ].join(' · ');
+    final sub = productSubtitle(p, sku: true);
     return Card(
       child: ListTile(
         key: Key('product-${p.id}'),

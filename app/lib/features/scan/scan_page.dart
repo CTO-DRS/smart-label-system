@@ -86,6 +86,7 @@ class _ScanPageState extends State<ScanPage> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
+        titleTextStyle: t.titleLarge?.copyWith(color: Colors.white),
         title: Text(l.camScanTitle),
         actions: [
           if (cam != null)

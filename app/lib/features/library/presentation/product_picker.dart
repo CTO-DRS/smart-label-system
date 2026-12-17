@@ -20,6 +20,14 @@ Future<ProductRecord?> pickProduct(BuildContext context, WidgetRef ref) =>
           SizedBox(height: MediaQuery.sizeOf(context).height * 0.7, child: const ProductPicker()),
     );
 
+/// «5.50 SAR · 6281007031233 · M-1». Each part is a left-to-right
+/// isolate so Arabic (RTL) layout keeps price and currency together.
+String productSubtitle(ProductRecord p, {bool sku = false}) => [
+  '${p.priceText} ${p.currency}',
+  ?p.barcode,
+  if (sku && p.sku.isNotEmpty) p.sku,
+].map((s) => '\u2066$s\u2069').join(' · ');
+
 class ProductPicker extends ConsumerStatefulWidget {
   const ProductPicker({super.key});
   @override
@@ -92,12 +100,7 @@ class _ProductPickerState extends ConsumerState<ProductPicker> {
                     return ListTile(
                       key: Key('pick-${p.id}'),
                       title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      subtitle: Text(
-                        [
-                          '${p.priceText} ${p.currency}',
-                          if (p.barcode != null) p.barcode!,
-                        ].join(' · '),
-                      ),
+                      subtitle: Text(productSubtitle(p)),
                       onTap: () => Navigator.pop(context, p),
                     );
                   },
