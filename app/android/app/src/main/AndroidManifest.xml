@@ -2,6 +2,8 @@
     <!-- Bar code scanning (mobile_scanner, on-device ML Kit). The camera is
          optional so devices without one can still install the app. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- LAN print to a PC host, TCP printers and the opt-in Open Food Facts lookup. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application
         android:label="نظام الملصقات الذكي"
