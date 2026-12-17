@@ -58,11 +58,13 @@ Future<void> shoot(
   String? path,
   Future<void> Function()? before,
   List<Override> overrides = const [],
+  Future<void> Function(AppDatabase db)? seedMore,
 }) async {
   t.view.physicalSize = size * 2;
   t.view.devicePixelRatio = 2;
   addTearDown(t.view.reset);
   final (db, src) = (await t.runAsync(seed))!;
+  if (seedMore != null) await t.runAsync(() => seedMore(db));
   await t.pumpWidget(
     ProviderScope(
       overrides: [
