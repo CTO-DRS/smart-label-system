@@ -1,4 +1,20 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- USB host is optional so the app still installs on devices without OTG. -->
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+
+    <!-- Bluetooth Classic SPP printers (ADR 0014). Declarations follow
+         https://developer.android.com/develop/connectivity/bluetooth/bt-permissions :
+         legacy BLUETOOTH/BLUETOOTH_ADMIN only up to Android 11 (maxSdkVersion 30);
+         BLUETOOTH_CONNECT (paired devices, connect) and BLUETOOTH_SCAN (discovery)
+         are runtime permissions on Android 12+. Scan results are never used for
+         location (neverForLocation); ACCESS_FINE_LOCATION is needed only for
+         discovery on Android 8-11. Bluetooth is optional hardware. -->
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
 </manifest>

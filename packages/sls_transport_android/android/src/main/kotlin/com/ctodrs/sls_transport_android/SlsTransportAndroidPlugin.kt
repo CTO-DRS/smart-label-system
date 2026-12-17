@@ -14,8 +14,11 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import io.flutter.embedding.engine.plugins.FlutterPlugin
+import io.flutter.embedding.engine.plugins.activity.ActivityAware
+import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.PluginRegistry
 import java.util.concurrent.Executors
 
 /**
@@ -25,28 +28,61 @@ import java.util.concurrent.Executors
  * from Zebra (vendor id 0x0A5F), asks the user for permission, and writes the
  * job with bulk OUT transfers (Android UsbManager / UsbDeviceConnection).
  *
+ * Bluetooth Classic SPP methods (`bt*`) are handled by [BluetoothSpp].
+ *
  * NOT verified against a real printer; see docs/PHASE2_REPORT_AR.md.
  */
-class SlsTransportAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
+class SlsTransportAndroidPlugin :
+    FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware,
+    PluginRegistry.RequestPermissionsResultListener {
     private lateinit var channel: MethodChannel
     private lateinit var context: Context
     private val io = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
+    private var bt: BluetoothSpp? = null
+    private var activityBinding: ActivityPluginBinding? = null
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
         channel = MethodChannel(binding.binaryMessenger, CHANNEL)
+        bt = BluetoothSpp(context)
         channel.setMethodCallHandler(this)
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         channel.setMethodCallHandler(null)
+        bt?.dispose()
+        bt = null
     }
+
+    override fun onAttachedToActivity(binding: ActivityPluginBinding) {
+        activityBinding = binding
+        bt?.activity = binding.activity
+        binding.addRequestPermissionsResultListener(this)
+    }
+
+    override fun onDetachedFromActivity() {
+        activityBinding?.removeRequestPermissionsResultListener(this)
+        activityBinding = null
+        bt?.activity = null
+    }
+
+    override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) =
+        onAttachedToActivity(binding)
+
+    override fun onDetachedFromActivityForConfigChanges() = onDetachedFromActivity()
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ): Boolean = bt?.onPermissionResult(requestCode, grantResults) ?: false
 
     private val usb: UsbManager
         get() = context.getSystemService(Context.USB_SERVICE) as UsbManager
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        if (call.method.startsWith("bt") && bt?.handle(call, result) == true) return
         when (call.method) {
             "list" -> result.success(usb.deviceList.values.filter(::isCandidate).map(::describe))
             "requestPermission" -> requestPermission(call.argument<String>("device"), result)

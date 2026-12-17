@@ -1,5 +1,5 @@
 name: sls_transport_android
-description: "Android printer transport: USB host bulk OUT to printer-class / Zebra devices (Kotlin plugin)."
+description: "Android printer transports (Kotlin plugin): USB host bulk OUT to printer-class / Zebra devices and Bluetooth Classic SPP (RFCOMM)."
 version: 0.1.0
 publish_to: none
 resolution: workspace
