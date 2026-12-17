@@ -3,20 +3,29 @@
 Label designer for **Windows + Android** (Flutter), first target printer Zebra TLP 2844 (EPL2).
 Offline-first, no paid services.
 
-**Status: Phase 3 (variable data, import, batch printing, offline assistant, redesign) — printing
-not yet verified on a real printer.** Phase 1 editor/templates/database, Phase 2 EPL2/ZPL printing
-pipeline and transports, and in Phase 3: `{{field|step}}` variable data (serials, Gregorian/Hijri
-dates, GS1 check digit), CSV/XLSX/JSON import with column mapping, batch printing with per-record
-checks, an offline rule-based design assistant, and the "Ink & Thermal" design system with bundled
-IBM Plex Sans Arabic.
+**Status: v0.4.0 pre-release — nothing is verified on a real printer or phone yet.**
+Download: [Releases](https://github.com/CTO-DRS/smart-label-system/releases) —
+`SmartLabel-Setup-0.4.0.exe` (Windows installer, per-user, unsigned: SmartScreen shows
+"More info → Run anyway") and the Android APK.
 
-Docs: [`docs/PHASE3_REPORT_AR.md`](docs/PHASE3_REPORT_AR.md) (pending hardware checks),
-[`docs/design/DESIGN_SYSTEM.md`](docs/design/DESIGN_SYSTEM.md),
+What v0.4.0 has: a real Windows installer; any printer (TSPL, ZPL, EPL2, CPCL, ESC/POS encoders
+plus a Windows/system-driver mode, add-printer flow with detection and test label); a smart
+question wizard with scored layout variants; offline guidance and help; a product library with
+CSV/Excel import; camera bar code scan (Android); a usability pass (Ctrl+K palette, shortcuts,
+crash recovery, undo); **LAN print** (a Windows PC shares its printers with phones by PIN/QR,
+off by default); and **photo-to-label OCR** on Android (Latin text and bar codes only — ML Kit has
+no Arabic model). Earlier phases: editor/templates/database, EPL2/ZPL pipeline, variable data
+(`{{field|step}}`, serials, Hijri dates), CSV/XLSX/JSON import, batch printing, offline assistant,
+the "Ink & Thermal" design system.
+
+Docs: [`docs/RELEASE_0.4.0_AR.md`](docs/RELEASE_0.4.0_AR.md) (release notes, known limits,
+hardware checklists), [`docs/WINDOWS_INSTALL_AR.md`](docs/WINDOWS_INSTALL_AR.md),
+[`docs/printing/PRINTER_SUPPORT_AR.md`](docs/printing/PRINTER_SUPPORT_AR.md),
+[`docs/PHASE3_REPORT_AR.md`](docs/PHASE3_REPORT_AR.md),
 [`docs/PHASE2_REPORT_AR.md`](docs/PHASE2_REPORT_AR.md) (TLP 2844 hardware checklist),
-[`docs/printing/EPL2_NOTES.md`](docs/printing/EPL2_NOTES.md),
-[`docs/PHASE1_REPORT_AR.md`](docs/PHASE1_REPORT_AR.md),
-[`docs/PHASE0_ENGINEERING_REPORT_AR.md`](docs/PHASE0_ENGINEERING_REPORT_AR.md) and the ADRs in
-[`docs/adr/`](docs/adr/).
+[`docs/design/DESIGN_SYSTEM.md`](docs/design/DESIGN_SYSTEM.md), and the ADRs in
+[`docs/adr/`](docs/adr/) (0010 printers, 0011 wizard/guidance, 0012 library/scan/usability,
+0013 LAN print/OCR).
 
 ## Layout (Dart pub workspace)
 
@@ -24,12 +33,13 @@ Docs: [`docs/PHASE3_REPORT_AR.md`](docs/PHASE3_REPORT_AR.md) (pending hardware c
 |---|---|
 | `packages/sls_core` | units (0.01 mm ints), `LabelDocument` model, validation, JSON schema `sls.label/v1` + migrations, `.slabel` package |
 | `packages/sls_layout` | command-based editor engine, bounded undo/redo, snapping & smart guides, variable data (`{{field\|step}}`, serials, dates/Hijri, check digits), template catalog |
-| `packages/sls_printing` | pure-Dart printing engine: EPL2 + ZPL builders, 1-bit raster (threshold, Floyd–Steinberg), bar code/QR encoding, hybrid planner, batch planner, encoders, TCP 9100 transport |
+| `packages/sls_printing` | pure-Dart printing engine: TSPL/ZPL/EPL2/CPCL/ESC-POS encoders, 1-bit raster (threshold, Floyd–Steinberg), bar code/QR encoding, hybrid planner, batch planner, printer detection, TCP 9100 transport |
 | `packages/sls_transport_windows` | Windows spooler RAW (`win32` FFI: EnumPrinters/OpenPrinter/StartDocPrinter "RAW"/WritePrinter) and COM ports |
 | `packages/sls_transport_android` | Kotlin plugin: USB host, printer class 7 / Zebra VID 0x0A5F, bulk OUT |
 | `packages/sls_integration` | neutral contracts `ProductDto`, `InvoiceLabelDto` |
 | `packages/sls_import` | CSV (encoding/delimiter detection, Windows-1256), XLSX, JSON importers and column mapping |
-| `packages/sls_assistant` | offline assistant: Arabic/English intent parser, design generator, design advisor, provider interface (no cloud bundled) |
+| `packages/sls_assistant` | offline assistant: Arabic/English intent parser, design generator, design advisor, wizard, guidance, product fill, command palette search, OCR → label mapping (no cloud bundled) |
+| `packages/sls_lan` | LAN print protocol (pure Dart): PIN/QR pairing, bearer tokens, rate limits, job schema, `dart:io` host and client |
 | `app/` | Flutter app: drift DB, repositories, autosave, backup, Riverpod, go_router, feature-sliced UI on the design system (`core/theme`, `designsystem/`) |
 
 ## Develop
@@ -47,8 +57,8 @@ cd app && dart run build_runner build && flutter gen-l10n
 dart run drift_dev schema dump lib/data/db/database.dart drift_schemas/
 ```
 
-CI (`.github/workflows/ci.yml`) runs analyze + tests, then builds the Android APK and the Windows
-release on `windows-latest`.
+CI (`.github/workflows/ci.yml`) runs analyze + tests, then builds the Android APK, the Windows
+release and the Inno Setup installer on `windows-latest`, and smoke-tests a silent install/uninstall.
 
 ## License
 

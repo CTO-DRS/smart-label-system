@@ -360,7 +360,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Phase 1 (core): editor, templates and storage. Real printing arrives in Phase 2.';
+      'Version 0.4.0 (pre-release): offline label design and printing for any printer. Not yet verified on real printers.';
 
   @override
   String get chooseFile => 'Choose a file';

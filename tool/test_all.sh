@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 flutter pub get
 flutter analyze
-for p in sls_core sls_layout sls_printing sls_integration sls_import sls_assistant sls_transport_windows; do
+for p in sls_core sls_layout sls_printing sls_integration sls_import sls_assistant sls_lan sls_transport_windows; do
   echo "== dart test packages/$p"
   (cd "packages/$p" && dart test)
 done

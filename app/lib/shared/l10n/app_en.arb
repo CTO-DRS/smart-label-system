@@ -113,7 +113,7 @@
   "operationFailed": "Operation failed: {error}",
   "backupFolder": "Files folder: {path}",
   "about": "About",
-  "aboutBody": "Phase 1 (core): editor, templates and storage. Real printing arrives in Phase 2.",
+  "aboutBody": "Version 0.4.0 (pre-release): offline label design and printing for any printer. Not yet verified on real printers.",
   "chooseFile": "Choose a file",
   "noSlabelFiles": "No .slabel files in the import folder: {path}",
   "importedDesign": "Design imported",

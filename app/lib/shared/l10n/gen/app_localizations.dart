@@ -774,7 +774,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutBody.
   ///
   /// In ar, this message translates to:
-  /// **'المرحلة 1 (النواة): المحرر والقوالب والحفظ. الطباعة الفعلية تأتي في المرحلة 2.'**
+  /// **'الإصدار 0.4.0 (تجريبي): تصميم الملصقات وطباعتها دون إنترنت على أي طابعة. لم تُجرَّب الطباعة على طابعات حقيقية بعد.'**
   String get aboutBody;
 
   /// No description provided for @chooseFile.

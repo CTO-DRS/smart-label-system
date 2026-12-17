@@ -359,7 +359,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'المرحلة 1 (النواة): المحرر والقوالب والحفظ. الطباعة الفعلية تأتي في المرحلة 2.';
+      'الإصدار 0.4.0 (تجريبي): تصميم الملصقات وطباعتها دون إنترنت على أي طابعة. لم تُجرَّب الطباعة على طابعات حقيقية بعد.';
 
   @override
   String get chooseFile => 'اختر ملفاً';
