@@ -23,7 +23,9 @@ question wizard with scored layout variants; offline guidance and help; a produc
 CSV/Excel import; camera bar code scan (Android); a usability pass (Ctrl+K palette, shortcuts,
 crash recovery, undo); **LAN print** (a Windows PC shares its printers with phones by PIN/QR,
 off by default); and **photo-to-label OCR** on Android (Latin text and bar codes only — ML Kit has
-no Arabic model). Earlier phases: editor/templates/database, EPL2/ZPL pipeline, variable data
+no Arabic model). **v0.5.0 (in progress):** per-ABI APKs and **Bluetooth Classic (SPP) printing on
+Android** (paired devices + discovery, name-based low-confidence detection, test & confirm; BLE-only
+printers not supported). Earlier phases: editor/templates/database, EPL2/ZPL pipeline, variable data
 (`{{field|step}}`, serials, Hijri dates), CSV/XLSX/JSON import, batch printing, offline assistant,
 the "Ink & Thermal" design system.
 
@@ -34,7 +36,7 @@ hardware checklists), [`docs/WINDOWS_INSTALL_AR.md`](docs/WINDOWS_INSTALL_AR.md)
 [`docs/PHASE2_REPORT_AR.md`](docs/PHASE2_REPORT_AR.md) (TLP 2844 hardware checklist),
 [`docs/design/DESIGN_SYSTEM.md`](docs/design/DESIGN_SYSTEM.md), and the ADRs in
 [`docs/adr/`](docs/adr/) (0010 printers, 0011 wizard/guidance, 0012 library/scan/usability,
-0013 LAN print/OCR).
+0013 LAN print/OCR, 0014 Bluetooth + split APK).
 
 ## Layout (Dart pub workspace)
 
