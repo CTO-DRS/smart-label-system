@@ -29,3 +29,4 @@ export 'src/wizard/question_graph.dart';
 export 'src/wizard/variant_scoring.dart';
 export 'src/wizard/wizard_answers.dart';
 export 'src/wizard/wizard_session.dart';
+export 'src/ocr/ocr_mapping.dart';
