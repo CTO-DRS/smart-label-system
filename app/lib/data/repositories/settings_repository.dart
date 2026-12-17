@@ -11,6 +11,10 @@ class SettingsRepository {
   static const locale = 'ui.locale'; // ar | en
   static const gridVisible = 'editor.grid_visible';
   static const snapEnabled = 'editor.snap_enabled';
+  static const units = 'ui.units'; // mm | inch
+  static const offLookup = 'scan.off_lookup'; // bool, default off
+  static const recentFiles = 'files.recent'; // [{path, name, kind, at}]
+  static const recovery = 'editor.recovery'; // {designId, name, json, at}
 
   Future<Object?> read(String key) async {
     final row = await (_db.select(_db.settings)..where((s) => s.key.equals(key))).getSingleOrNull();

@@ -4,20 +4,56 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/repositories/settings_repository.dart';
 import 'providers.dart';
 
+/// Length unit shown to the user. Documents always store hundredths of a
+/// millimetre (ADR 0002); this only changes how sizes are displayed/typed.
+enum LengthUnit { mm, inch }
+
 @immutable
 class AppSettings {
-  const AppSettings({this.themeMode = ThemeMode.system, this.locale = const Locale('ar')});
+  const AppSettings({
+    this.themeMode = ThemeMode.system,
+    this.locale = const Locale('ar'),
+    this.unit = LengthUnit.mm,
+    this.offLookup = false,
+  });
   final ThemeMode themeMode;
   final Locale locale;
+  final LengthUnit unit;
 
-  AppSettings copyWith({ThemeMode? themeMode, Locale? locale}) =>
-      AppSettings(themeMode: themeMode ?? this.themeMode, locale: locale ?? this.locale);
+  /// Open Food Facts name lookup after a scan. Off by default (privacy).
+  final bool offLookup;
 
-  static AppSettings fromStored(String? theme, String? locale) => AppSettings(
-    themeMode: ThemeMode.values.firstWhere((m) => m.name == theme, orElse: () => ThemeMode.system),
-    locale: Locale(locale == 'en' ? 'en' : 'ar'),
-  );
+  AppSettings copyWith({ThemeMode? themeMode, Locale? locale, LengthUnit? unit, bool? offLookup}) =>
+      AppSettings(
+        themeMode: themeMode ?? this.themeMode,
+        locale: locale ?? this.locale,
+        unit: unit ?? this.unit,
+        offLookup: offLookup ?? this.offLookup,
+      );
+
+  static AppSettings fromStored(String? theme, String? locale, {String? unit, bool? offLookup}) =>
+      AppSettings(
+        themeMode: ThemeMode.values.firstWhere(
+          (m) => m.name == theme,
+          orElse: () => ThemeMode.system,
+        ),
+        locale: Locale(locale == 'en' ? 'en' : 'ar'),
+        unit: unit == 'inch' ? LengthUnit.inch : LengthUnit.mm,
+        offLookup: offLookup ?? false,
+      );
 }
+
+/// Formats a length in hundredths of a millimetre in the chosen unit:
+/// `50` / `1.97 in`.
+String formatLength(int hmm, LengthUnit unit) => switch (unit) {
+  LengthUnit.mm => (hmm % 100 == 0 ? '${hmm ~/ 100}' : (hmm / 100).toStringAsFixed(1)),
+  LengthUnit.inch => '${(hmm / 2540).toStringAsFixed(2)} in',
+};
+
+/// `50×25` (mm) or `1.97×0.98 in`.
+String formatSize(int w, int h, LengthUnit unit) => unit == LengthUnit.mm
+    ? '${formatLength(w, unit)}×${formatLength(h, unit)}'
+    : '${(w / 2540).toStringAsFixed(2)}×${(h / 2540).toStringAsFixed(2)} in';
 
 /// Initial settings, read before `runApp` so the first frame already has
 /// the right theme and direction. Overridden in bootstrap/tests.
@@ -38,6 +74,16 @@ class AppSettingsController extends Notifier<AppSettings> {
     state = state.copyWith(locale: locale);
     await _repo.write(SettingsRepository.locale, locale.languageCode);
   }
+
+  Future<void> setUnit(LengthUnit unit) async {
+    state = state.copyWith(unit: unit);
+    await _repo.write(SettingsRepository.units, unit.name);
+  }
+
+  Future<void> setOffLookup(bool on) async {
+    state = state.copyWith(offLookup: on);
+    await _repo.write(SettingsRepository.offLookup, on);
+  }
 }
 
 final appSettingsProvider = NotifierProvider<AppSettingsController, AppSettings>(
@@ -48,4 +94,6 @@ final appSettingsProvider = NotifierProvider<AppSettingsController, AppSettings>
 Future<AppSettings> loadAppSettings(SettingsRepository repo) async => AppSettings.fromStored(
   await repo.readString(SettingsRepository.themeMode),
   await repo.readString(SettingsRepository.locale),
+  unit: await repo.readString(SettingsRepository.units),
+  offLookup: await repo.readBool(SettingsRepository.offLookup),
 );

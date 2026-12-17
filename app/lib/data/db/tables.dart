@@ -156,6 +156,13 @@ class Products extends Table {
   TextColumn get source => text().withDefault(const Constant('manual'))();
   TextColumn get externalRef => text().nullable()();
 
+  /// Schema v4 (0.4.0 product library): shelf life in days, free notes, an
+  /// optional picture (content-addressed asset id) and timestamps.
+  IntColumn get expiryDays => integer().nullable()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get imageAssetId => text().nullable()();
+  DateTimeColumn get updatedAt => dateTime().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }

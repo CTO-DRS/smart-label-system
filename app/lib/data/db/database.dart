@@ -37,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -59,6 +59,14 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(printers, printers.detectedAs);
         await m.addColumn(printerProfiles, printerProfiles.stockPresetId);
       }
+      if (from < 4) {
+        // 0.4.0 product library: shelf life, notes, picture, updated time.
+        await m.addColumn(products, products.expiryDays);
+        await m.addColumn(products, products.notes);
+        await m.addColumn(products, products.imageAssetId);
+        await m.addColumn(products, products.updatedAt);
+        await customStatement(_productIndexes);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -76,7 +84,11 @@ class AppDatabase extends _$AppDatabase {
       BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END;''');
   }
 
+  static const _productIndexes =
+      'CREATE INDEX IF NOT EXISTS idx_products_barcode ON products (barcode)';
+
   Future<void> _createIndexes() async {
+    await customStatement(_productIndexes);
     await customStatement(
       'CREATE INDEX IF NOT EXISTS idx_designs_updated ON designs (deleted_at, updated_at)',
     );
