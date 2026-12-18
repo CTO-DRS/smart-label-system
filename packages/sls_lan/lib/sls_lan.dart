@@ -7,3 +7,4 @@ export 'src/client.dart';
 export 'src/host.dart';
 export 'src/pairing.dart';
 export 'src/protocol.dart';
+export 'src/trust.dart';

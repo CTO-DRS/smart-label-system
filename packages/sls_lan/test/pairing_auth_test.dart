@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
@@ -74,18 +75,93 @@ void main() {
     }
   });
 
-  group('tokens', () {
-    test('issue, look up, revoke', () {
-      final s = TokenStore(random: Random(1));
-      final a = s.issue('هاتف أحمد'), b = s.issue('هاتف سارة');
-      expect(a, isNot(b));
-      expect(a.length, greaterThanOrEqualTo(43));
-      expect(s.deviceFor(a), 'هاتف أحمد');
-      expect(s.deviceFor(b), 'هاتف سارة');
-      expect(s.deviceFor('nope'), isNull);
-      expect(s.deviceFor(null), isNull);
-      s.revokeAll();
-      expect(s.deviceFor(a), isNull);
+  group('trusted devices and request signing', () {
+    test('issue, persist, revoke', () {
+      var changes = 0;
+      final r = DeviceRegistry(random: Random(1), clock: () => DateTime.utc(2026, 12, 18))
+        ..onChanged = () => changes++;
+      final (a, sa) = r.issue('هاتف أحمد');
+      final (b, _) = r.issue('هاتف سارة');
+      expect(a.id, isNot(b.id));
+      expect(sa.length, greaterThanOrEqualTo(43));
+      expect(changes, 2);
+      final back = DeviceRegistry()
+        ..load([for (final d in r.devices) TrustedDevice.fromJson(d.toJson())], r.secrets);
+      expect(back.secretFor(a.id), sa);
+      expect(back.device(b.id)!.name, 'هاتف سارة');
+      back.load(r.devices, {a.id: sa});
+      expect(back.count, 1, reason: 'a device without its secret is dropped');
+      r.revoke(a.id);
+      expect(r.secretFor(a.id), isNull);
+      r.revokeAll();
+      expect(r.count, 0);
+    });
+
+    test('signature binds method, path, time, nonce and body; replays fail', () {
+      var now = DateTime.utc(2026, 12, 18, 12);
+      final reg = DeviceRegistry(clock: () => now);
+      final (d, secret) = reg.issue('هاتف');
+      final v = RequestVerifier(reg, clock: () => now);
+      final t = now.millisecondsSinceEpoch;
+      final body = utf8.encode('{"copies":1}');
+      String sig({String path = '/v1/jobs', List<int>? b, int? time, String nonce = 'n0nce-001'}) =>
+          signRequest(
+            secret: secret,
+            method: 'POST',
+            path: path,
+            timeMs: time ?? t,
+            nonce: nonce,
+            body: b ?? body,
+          );
+      String? check({String? s, String nonce = 'n0nce-001', int? time, List<int>? b, String? id}) =>
+          v.verify(
+            method: 'POST',
+            path: '/v1/jobs',
+            device: id ?? d.id,
+            time: '${time ?? t}',
+            nonce: nonce,
+            signature: s ?? sig(nonce: nonce, time: time),
+            body: b ?? body,
+          );
+      expect(check(), d.id);
+      expect(check(), isNull, reason: 'same nonce again = replay');
+      expect(
+        check(nonce: 'n0nce-002', b: utf8.encode('{"copies":9}')),
+        isNull,
+        reason: 'body',
+      );
+      expect(
+        check(
+          nonce: 'n0nce-003',
+          s: sig(path: '/v1/printers', nonce: 'n0nce-003'),
+        ),
+        isNull,
+      );
+      expect(check(nonce: 'n0nce-004', id: 'someone'), isNull);
+      final old = now.subtract(const Duration(minutes: 6)).millisecondsSinceEpoch;
+      expect(
+        check(nonce: 'n0nce-005', time: old),
+        isNull,
+        reason: 'outside ±5 min',
+      );
+      expect(
+        check(
+          nonce: 'short',
+          s: sig(nonce: 'short'),
+        ),
+        isNull,
+      );
+      now = now.add(const Duration(minutes: 1));
+      expect(reg.device(d.id)!.lastSeen, DateTime.utc(2026, 12, 18, 12));
+      reg.revoke(d.id);
+      expect(
+        check(
+          nonce: 'n0nce-006',
+          s: sig(nonce: 'n0nce-006'),
+        ),
+        isNull,
+        reason: 'revoked',
+      );
     });
   });
 
@@ -112,6 +188,17 @@ void main() {
       expect(g.check('p', '123456', '123456'), isFalse, reason: 'locked even with the right PIN');
       now = now.add(const Duration(minutes: 5, seconds: 1));
       expect(g.check('p', '123456', '123456'), isTrue);
+    });
+    test('20 wrong PINs from changing addresses stop all pairing for 10 minutes', () {
+      var now = DateTime(2026, 12, 18, 10);
+      final g = PinGuard(clock: () => now);
+      for (var i = 0; i < 20; i++) {
+        g.check('10.0.0.$i', '123456', '000000');
+      }
+      expect(g.globallyLocked, isTrue);
+      expect(g.check('10.0.0.99', '123456', '123456'), isFalse, reason: 'a fresh address too');
+      now = now.add(const Duration(minutes: 10, seconds: 1));
+      expect(g.check('10.0.0.99', '123456', '123456'), isTrue);
     });
   });
 }

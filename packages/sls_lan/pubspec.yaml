@@ -1,11 +1,12 @@
 name: sls_lan
-description: "LAN print protocol (pure Dart): pairing by PIN/QR, bearer tokens, rate limits, job schema, host server and client."
+description: "LAN print protocol (pure Dart): pairing by PIN/QR, trusted devices with per-request HMAC, rate limits, job schema, host server and client."
 version: 0.1.0
 publish_to: none
 resolution: workspace
 environment:
   sdk: ^3.9.0
 dependencies:
+  crypto: ^3.0.3
   meta: ^1.11.0
 dev_dependencies:
   lints: ^6.0.0

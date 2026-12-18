@@ -2,19 +2,25 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'dart:math';
+
 import 'protocol.dart';
+import 'trust.dart';
 
 /// Talks to a [LanHost] on the same network ("اطبع عبر الحاسوب").
 class LanClient {
-  LanClient(this.host, this.port, {this.token, HttpClient? http})
-    : _http = http ?? (HttpClient()..connectionTimeout = const Duration(seconds: 5));
+  LanClient(this.host, this.port, {this.deviceId, this.secret, HttpClient? http, Random? random})
+    : _http = http ?? (HttpClient()..connectionTimeout = const Duration(seconds: 5)),
+      _random = random ?? Random.secure();
 
   final String host;
   final int port;
   final HttpClient _http;
+  final Random _random;
 
-  /// Set by [pair]; may also be restored from an earlier pairing.
-  String? token;
+  /// Set by [pair]; may also be restored from an earlier pairing (the
+  /// secret from the OS key store).
+  String? deviceId, secret;
 
   /// The PC name given back by [pair] or [info].
   String? hostName;
@@ -25,13 +31,15 @@ class LanClient {
     hostName = j['name'] as String?;
   }
 
-  /// Exchanges the PIN for a token.
-  Future<String> pair(String pin, {String device = 'هاتف'}) async {
+  /// Exchanges the PIN for a trusted-device id and secret.
+  Future<({String deviceId, String secret})> pair(String pin, {String device = 'هاتف'}) async {
     final j = await _call('POST', '/v1/pair', body: {'pin': pin, 'device': device});
-    final t = j['token'];
-    if (t is! String) throw const LanException(LanError.unauthorized);
+    final id = j['deviceId'], s = j['secret'];
+    if (id is! String || s is! String) throw const LanException(LanError.unauthorized);
     hostName = j['name'] as String? ?? hostName;
-    return token = t;
+    deviceId = id;
+    secret = s;
+    return (deviceId: id, secret: s);
   }
 
   Future<List<LanPrinter>> printers() async {
@@ -55,10 +63,30 @@ class LanClient {
   }) async {
     try {
       final req = await _http.open(method, host, port, path).timeout(timeout);
-      if (token != null) req.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
+      final bytes = body == null ? const <int>[] : utf8.encode(jsonEncode(body));
+      final id = deviceId, s = secret;
+      if (id != null && s != null && path != '/v1/pair') {
+        final t = DateTime.now().millisecondsSinceEpoch;
+        final nonce = randomToken(_random, 12);
+        req.headers
+          ..set(LanAuthHeader.device, id)
+          ..set(LanAuthHeader.time, '$t')
+          ..set(LanAuthHeader.nonce, nonce)
+          ..set(
+            LanAuthHeader.signature,
+            signRequest(
+              secret: s,
+              method: method,
+              path: path,
+              timeMs: t,
+              nonce: nonce,
+              body: bytes,
+            ),
+          );
+      }
       if (body != null) {
         req.headers.contentType = ContentType.json;
-        req.add(utf8.encode(jsonEncode(body)));
+        req.add(bytes);
       }
       final res = await req.close().timeout(timeout);
       final text = await res.transform(utf8.decoder).join().timeout(timeout);

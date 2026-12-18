@@ -4,7 +4,8 @@ import 'dart:typed_data';
 import 'package:meta/meta.dart';
 
 /// Wire version. The host refuses jobs with another `v`.
-const lanProtocolVersion = 1;
+/// 2 (v0.5.0): trusted devices and per-request HMAC replace bearer tokens.
+const lanProtocolVersion = 2;
 
 /// Largest request body the host reads (a 104 mm × 300 mm label at 300 dpi
 /// is about 0.6 MB as base64).
@@ -25,6 +26,9 @@ abstract final class LanError {
   static const printFailed = 'print_failed';
   static const tooLarge = 'too_large';
   static const notFound = 'not_found';
+
+  /// The phone speaks an older protocol (v0.4.0 bearer tokens).
+  static const oldClient = 'old_client';
 }
 
 class LanException implements Exception {

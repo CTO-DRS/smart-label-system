@@ -49,7 +49,7 @@ void main() {
         () => LanJob.fromJson(j),
         throwsA(isA<LanException>().having((e) => e.detail, 'detail', why)),
       );
-      bad(m()..['v'] = 2, 'v');
+      bad(m()..['v'] = 1, 'v');
       bad(m()..['copies'] = 0, 'copies');
       bad(m()..['copies'] = 101, 'copies');
       bad(m()..['printerId'] = '', 'printerId');
@@ -87,15 +87,24 @@ void main() {
     });
     tearDown(() => host.dispose());
 
-    test('info needs no token; printers and jobs do', () async {
+    test('info needs no pairing; printers and jobs need a signed request', () async {
       final c = client();
       await c.info();
       expect(c.hostName, 'حاسوب المحل');
       await expectLater(c.printers(), throwsA(_code(LanError.unauthorized)));
       await expectLater(c.send(job()), throwsA(_code(LanError.unauthorized)));
-      c.token = 'forged';
+      c
+        ..deviceId = 'forged'
+        ..secret = 'forged';
       await expectLater(c.printers(), throwsA(_code(LanError.unauthorized)));
       c.close();
+      final old = HttpClient();
+      final req = await old.get('127.0.0.1', host.port!, '/v1/printers');
+      req.headers.set('authorization', 'Bearer abc');
+      final res = await req.close();
+      expect(res.statusCode, 401);
+      expect(await res.transform(utf8.decoder).join(), contains(LanError.oldClient));
+      old.close(force: true);
     });
 
     test('pair, list printers, print, job log', () async {
@@ -116,12 +125,22 @@ void main() {
       c.close();
     });
 
-    test('new PIN signs phones out', () async {
+    test('trust survives a new PIN and a host restart; revoke ends it', () async {
       final c = client();
-      await c.pair('042113');
+      final p = await c.pair('042113', device: 'هاتف أحمد');
       host.newPin();
-      await expectLater(c.printers(), throwsA(_code(LanError.unauthorized)));
+      expect(await c.printers(), hasLength(1), reason: 'a new PIN only affects new pairings');
+      final saved = (host.registry.devices, host.registry.secrets);
+      await host.dispose();
+      host = LanHost(delegate: d, name: 'حاسوب المحل', pin: '111222')
+        ..registry.load(saved.$1, saved.$2);
+      await host.start(port: 0, address: InternetAddress.loopbackIPv4);
+      final again = LanClient('127.0.0.1', host.port!, deviceId: p.deviceId, secret: p.secret);
+      expect(await again.printers(), hasLength(1));
+      host.revoke(p.deviceId);
+      await expectLater(again.printers(), throwsA(_code(LanError.unauthorized)));
       c.close();
+      again.close();
     });
 
     test('wrong PINs lock the peer', () async {
@@ -150,8 +169,24 @@ void main() {
       await c.pair('042113');
       final http = HttpClient();
       final req = await http.post('127.0.0.1', host.port!, '/v1/jobs');
-      req.headers.set('authorization', 'Bearer ${c.token}');
-      req.write('{not json');
+      final body = utf8.encode('{not json');
+      final t = DateTime.now().millisecondsSinceEpoch;
+      req.headers
+        ..set(LanAuthHeader.device, c.deviceId!)
+        ..set(LanAuthHeader.time, '$t')
+        ..set(LanAuthHeader.nonce, 'nonce-123')
+        ..set(
+          LanAuthHeader.signature,
+          signRequest(
+            secret: c.secret!,
+            method: 'POST',
+            path: '/v1/jobs',
+            timeMs: t,
+            nonce: 'nonce-123',
+            body: body,
+          ),
+        );
+      req.add(body);
       final res = await req.close();
       expect(res.statusCode, 400);
       final r2 = await (await http.get('127.0.0.1', host.port!, '/admin')).close();

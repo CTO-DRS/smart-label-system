@@ -1,39 +1,4 @@
-import 'dart:convert';
-import 'dart:math';
-
 import 'pairing.dart';
-
-/// Bearer tokens handed out after a correct PIN. Kept in memory only: a
-/// host restart or a new PIN signs every phone out.
-class TokenStore {
-  TokenStore({Random? random}) : _random = random ?? Random.secure();
-
-  final Random _random;
-  final _tokens = <String, String>{}; // token -> device name
-
-  /// A new 32-byte url-safe token for [device].
-  String issue(String device) {
-    final bytes = List<int>.generate(32, (_) => _random.nextInt(256));
-    final t = base64Url.encode(bytes).replaceAll('=', '');
-    _tokens[t] = device;
-    return t;
-  }
-
-  /// The device name for a valid token, else `null`. Compares every stored
-  /// token in constant time.
-  String? deviceFor(String? token) {
-    if (token == null || token.isEmpty) return null;
-    String? hit;
-    for (final e in _tokens.entries) {
-      if (constantTimeEquals(e.key, token)) hit = e.value;
-    }
-    return hit;
-  }
-
-  int get count => _tokens.length;
-
-  void revokeAll() => _tokens.clear();
-}
 
 /// Sliding-window limiter per peer address.
 class RateLimiter {
@@ -65,19 +30,26 @@ class RateLimiter {
 }
 
 /// Wrong-PIN lockout: after [maxFailures] wrong PINs in [window], the peer
-/// may not try again until the window passes.
+/// may not try again until the window passes. Peers can change address on
+/// a LAN, so [maxGlobalFailures] wrong PINs from anyone within
+/// [globalWindow] stop all pairing until that window passes (a 6-digit PIN
+/// then takes years to guess: 20 tries per 10 minutes).
 class PinGuard {
   PinGuard({
     this.maxFailures = 5,
     this.window = const Duration(minutes: 5),
+    this.maxGlobalFailures = 20,
+    this.globalWindow = const Duration(minutes: 10),
     DateTime Function()? clock,
-  }) : _failures = RateLimiter(max: maxFailures, window: window, clock: clock);
+  }) : _failures = RateLimiter(max: maxFailures, window: window, clock: clock),
+       _global = RateLimiter(max: maxGlobalFailures, window: globalWindow, clock: clock);
 
-  final int maxFailures;
-  final Duration window;
-  final RateLimiter _failures;
+  final int maxFailures, maxGlobalFailures;
+  final Duration window, globalWindow;
+  final RateLimiter _failures, _global;
 
-  bool locked(String peer) => _failures.used(peer) >= maxFailures;
+  bool get globallyLocked => _global.used('*') >= maxGlobalFailures;
+  bool locked(String peer) => globallyLocked || _failures.used(peer) >= maxFailures;
 
   /// Checks [given] against [pin]. A wrong PIN counts a failure; a right one
   /// clears the peer's count.
@@ -88,6 +60,7 @@ class PinGuard {
       return true;
     }
     _failures.allow(peer);
+    _global.allow('*');
     return false;
   }
 }
