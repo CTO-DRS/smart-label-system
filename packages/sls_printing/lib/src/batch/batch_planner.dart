@@ -15,6 +15,7 @@ class BatchOptions {
     this.from,
     this.to,
     this.maxLabels = 10000,
+    this.sequenceStart = 0,
   });
 
   /// Copies of every record, or the multiplier when [copiesField] is set.
@@ -29,6 +30,10 @@ class BatchOptions {
 
   /// Refuse batches larger than this many physical labels.
   final int maxLabels;
+
+  /// `$seq` of the first label; lets the print queue plan a long batch one
+  /// chunk of records at a time with the same numbering.
+  final int sequenceStart;
 }
 
 class BatchException implements Exception {
@@ -60,7 +65,7 @@ abstract final class BatchPlanner {
     final perCopy = MergeEngine.variesPerCopy(template);
     final plans = <RecordPlan>[];
     final labels = <BatchLabel>[];
-    var seq = 0;
+    var seq = options.sequenceStart;
     for (var i = first; i < last; i++) {
       final rec = records[i];
       final copies = _copies(rec, options);
@@ -131,7 +136,7 @@ abstract final class BatchPlanner {
         );
         continue;
       }
-      if (seq + copies > options.maxLabels) {
+      if (seq - options.sequenceStart + copies > options.maxLabels) {
         throw BatchException('batch.too_large', '> ${options.maxLabels} labels');
       }
       final extra = <MergeIssue>[];

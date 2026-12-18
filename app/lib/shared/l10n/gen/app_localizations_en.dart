@@ -1848,4 +1848,118 @@ class AppLocalizationsEn extends AppLocalizations {
   String sizeSkippedWide(String n) {
     return '$n sizes left out: wider than the print head.';
   }
+
+  @override
+  String get queueTitle => 'Print queue';
+
+  @override
+  String get queueEmpty => 'No jobs in the queue. Send a batch from the batch print screen.';
+
+  @override
+  String get queueStatePending => 'Waiting';
+
+  @override
+  String get queueStatePrinting => 'Printing';
+
+  @override
+  String get queueStatePaused => 'Paused';
+
+  @override
+  String get queueStateDone => 'Done';
+
+  @override
+  String get queueStateFailed => 'Failed';
+
+  @override
+  String get queueStateCancelled => 'Cancelled';
+
+  @override
+  String queueProgress(String sent, String total, String labels) {
+    return '$sent of $total rows · $labels labels';
+  }
+
+  @override
+  String queueEta(String time) {
+    return 'Time left (estimate): $time';
+  }
+
+  @override
+  String queueEtaMinutes(String n) {
+    return 'about $n min';
+  }
+
+  @override
+  String get queueEtaUnderMinute => 'under a minute';
+
+  @override
+  String get queuePause => 'Pause';
+
+  @override
+  String get queueResume => 'Resume';
+
+  @override
+  String get queueCancel => 'Cancel job';
+
+  @override
+  String queueRetryFrom(String row) {
+    return 'Continue from row $row';
+  }
+
+  @override
+  String get queuePausing => 'Pausing after the current chunk…';
+
+  @override
+  String get queueCancelling => 'Cancelling after the current chunk…';
+
+  @override
+  String queueSkipped(String n) {
+    return 'Skipped $n rows (missing data or zero copies).';
+  }
+
+  @override
+  String get queueUncertainTitle => 'Did these labels print?';
+
+  @override
+  String queueUncertainBody(String from, String to, String labels) {
+    return 'Sending stopped during rows $from to $to ($labels labels) and we cannot tell how many printed. Check the printer, then choose, so no label prints twice.';
+  }
+
+  @override
+  String get queueNonePrinted => 'None printed — send them again';
+
+  @override
+  String get queueAllPrinted => 'All printed — continue after them';
+
+  @override
+  String get queueSomePrinted => 'Some printed — continue from row…';
+
+  @override
+  String get queueFromRowTitle => 'Continue from which row?';
+
+  @override
+  String queueFromRowHint(String from, String to) {
+    return 'A row from $from to $to';
+  }
+
+  @override
+  String get queueClearFinished => 'Clear finished';
+
+  @override
+  String get queueSend => 'To queue';
+
+  @override
+  String queueConfirm(String rows, String printer) {
+    return '$rows rows go to the «$printer» queue in chunks. Pause or cancel from the queue screen; the queue continues after the app restarts.';
+  }
+
+  @override
+  String get queueAdded => 'Job added to the print queue.';
+
+  @override
+  String queueLastError(String error) {
+    return 'Last error: $error';
+  }
+
+  @override
+  String get queueAppStopped => 'The app stopped while sending.';
 }

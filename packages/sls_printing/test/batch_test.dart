@@ -63,6 +63,24 @@ void main() {
     expect(p.labels.every((l) => l.printerCopies == 1), isTrue);
   });
 
+  test('a later chunk of records continues the sequence (print queue)', () {
+    BatchPlan part(int from, int to, int seq) => BatchPlanner.plan(
+      template: template(serial: true),
+      records: records(3),
+      planner: planner(),
+      options: BatchOptions(copies: 2, from: from, to: to, sequenceStart: seq, maxLabels: 4),
+      now: now,
+    );
+    final a = part(1, 2, 0);
+    final b = part(3, 3, a.totalLabels);
+    final sns = [
+      for (final l in [...a.labels, ...b.labels])
+        (l.document.elementById('sn')! as TextElement).text,
+    ];
+    expect(sns, ['SN00001', 'SN00002', 'SN00003', 'SN00004', 'SN00005', 'SN00006']);
+    expect(b.labels.first.sequence, 4);
+  });
+
   test('copies from a column: 0 skips, invalid flags, range limits', () {
     final recs = records(6)..add({'name': 'x', 'barcode': '590123412345', 'qty': 'abc'});
     final p = BatchPlanner.plan(

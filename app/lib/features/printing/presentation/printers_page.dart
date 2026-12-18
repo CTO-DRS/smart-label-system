@@ -14,6 +14,7 @@ import '../application/print_service.dart';
 import '../application/printing_providers.dart';
 import 'print_feedback.dart';
 import 'printer_language_ui.dart';
+import '../../queue/presentation/queue_badge.dart';
 import '../../smart/presentation/help_button.dart';
 
 /// Printers: one card per configured printer with its specs, state and the
@@ -37,6 +38,12 @@ class PrintersPage extends ConsumerWidget {
                 subtitle: count == 0 ? l.printersNone : l.printersCount(count),
                 actions: [
                   const HelpButton(screen: 'printers'),
+                  IconButton(
+                    key: const Key('open-queue'),
+                    tooltip: l.queueTitle,
+                    onPressed: () => context.go('/printers/queue'),
+                    icon: const QueueBadge(child: Icon(Icons.queue_rounded)),
+                  ),
                   IconButton(
                     key: const Key('open-jobs'),
                     tooltip: l.printJobs,

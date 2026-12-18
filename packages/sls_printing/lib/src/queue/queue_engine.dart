@@ -270,11 +270,7 @@ class QueueEngine {
     _requests.remove(id);
     _set(
       id,
-      (j) => j.copyWith(
-        state: QueueJobState.failed,
-        error: () => error,
-        uncertain: () => doubt,
-      ),
+      (j) => j.copyWith(state: QueueJobState.failed, error: () => error, uncertain: () => doubt),
     );
     return _save();
   }

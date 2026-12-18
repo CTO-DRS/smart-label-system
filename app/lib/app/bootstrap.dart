@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:sls_printing/sls_printing.dart' show JsonFileQueueStore;
 
 import '../data/backup/file_store.dart';
 import '../data/db/database.dart';
@@ -13,6 +14,7 @@ import '../data/repositories/audit_repository.dart';
 import '../data/repositories/design_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../features/designs/design_service.dart';
+import '../features/queue/application/queue_providers.dart';
 import '../shared/logging/app_logger.dart';
 import 'app.dart';
 import 'app_settings.dart';
@@ -58,6 +60,9 @@ Future<void> bootstrap([List<String> args = const []]) async {
       overrides: [
         databaseProvider.overrideWithValue(db),
         fileStoreProvider.overrideWithValue(FileStore(root)),
+        queueStoreProvider.overrideWithValue(
+          JsonFileQueueStore(File(p.join(root.path, 'print_queue.json'))),
+        ),
         initialSettingsProvider.overrideWithValue(settings),
         if (opened != null) initialLocationProvider.overrideWithValue(Routes.editor(opened)),
       ],

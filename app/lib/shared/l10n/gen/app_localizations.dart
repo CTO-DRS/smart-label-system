@@ -3446,6 +3446,198 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'استُبعد {n} من المقاسات لأنها أعرض من رأس الطباعة.'**
   String sizeSkippedWide(String n);
+
+  /// No description provided for @queueTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طابور الطباعة'**
+  String get queueTitle;
+
+  /// No description provided for @queueEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهام في الطابور. أرسل طباعة دفعة من شاشة «طباعة دفعة».'**
+  String get queueEmpty;
+
+  /// No description provided for @queueStatePending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الطابعة'**
+  String get queueStatePending;
+
+  /// No description provided for @queueStatePrinting.
+  ///
+  /// In ar, this message translates to:
+  /// **'يطبع الآن'**
+  String get queueStatePrinting;
+
+  /// No description provided for @queueStatePaused.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف مؤقتاً'**
+  String get queueStatePaused;
+
+  /// No description provided for @queueStateDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل'**
+  String get queueStateDone;
+
+  /// No description provided for @queueStateFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الإكمال'**
+  String get queueStateFailed;
+
+  /// No description provided for @queueStateCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُلغي'**
+  String get queueStateCancelled;
+
+  /// No description provided for @queueProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{sent} من {total} صفاً · {labels} ملصقاً'**
+  String queueProgress(String sent, String total, String labels);
+
+  /// No description provided for @queueEta.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت المتبقي (تقدير): {time}'**
+  String queueEta(String time);
+
+  /// No description provided for @queueEtaMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحو {n} دقيقة'**
+  String queueEtaMinutes(String n);
+
+  /// No description provided for @queueEtaUnderMinute.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل من دقيقة'**
+  String get queueEtaUnderMinute;
+
+  /// No description provided for @queuePause.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get queuePause;
+
+  /// No description provided for @queueResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get queueResume;
+
+  /// No description provided for @queueCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء المهمة'**
+  String get queueCancel;
+
+  /// No description provided for @queueRetryFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل من الصف {row}'**
+  String queueRetryFrom(String row);
+
+  /// No description provided for @queuePausing.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتوقف بعد الدفعة الحالية…'**
+  String get queuePausing;
+
+  /// No description provided for @queueCancelling.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُلغى بعد الدفعة الحالية…'**
+  String get queueCancelling;
+
+  /// No description provided for @queueSkipped.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطّى {n} صفاً (بيانات ناقصة أو كمية صفر).'**
+  String queueSkipped(String n);
+
+  /// No description provided for @queueUncertainTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل طُبعت هذه الملصقات؟'**
+  String get queueUncertainTitle;
+
+  /// No description provided for @queueUncertainBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'انقطع الإرسال إلى الطابعة أثناء الصفوف من {from} إلى {to} ({labels} ملصقاً)، ولا نعرف كم منها طُبع. انظر إلى الطابعة ثم اختر، حتى لا يُطبع ملصق مرتين.'**
+  String queueUncertainBody(String from, String to, String labels);
+
+  /// No description provided for @queueNonePrinted.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُطبع منها شيء — أعد إرسالها'**
+  String get queueNonePrinted;
+
+  /// No description provided for @queueAllPrinted.
+  ///
+  /// In ar, this message translates to:
+  /// **'طُبعت كلها — تابع بعدها'**
+  String get queueAllPrinted;
+
+  /// No description provided for @queueSomePrinted.
+  ///
+  /// In ar, this message translates to:
+  /// **'طُبع بعضها — أكمل من صف…'**
+  String get queueSomePrinted;
+
+  /// No description provided for @queueFromRowTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أي صف نكمل؟'**
+  String get queueFromRowTitle;
+
+  /// No description provided for @queueFromRowHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم صف بين {from} و{to}'**
+  String queueFromRowHint(String from, String to);
+
+  /// No description provided for @queueClearFinished.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح المنتهية'**
+  String get queueClearFinished;
+
+  /// No description provided for @queueSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى الطابور'**
+  String get queueSend;
+
+  /// No description provided for @queueConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُرسَل {rows} صفاً إلى طابور «{printer}» على دفعات. يمكنك الإيقاف المؤقت أو الإلغاء من شاشة الطابور، ويُكمل الطابور بعد إعادة فتح التطبيق.'**
+  String queueConfirm(String rows, String printer);
+
+  /// No description provided for @queueAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيفت المهمة إلى طابور الطباعة.'**
+  String get queueAdded;
+
+  /// No description provided for @queueLastError.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر خطأ: {error}'**
+  String queueLastError(String error);
+
+  /// No description provided for @queueAppStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقّف التطبيق أثناء الإرسال.'**
+  String get queueAppStopped;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

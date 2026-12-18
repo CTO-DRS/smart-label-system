@@ -11,6 +11,7 @@ import '../../printing/presentation/print_feedback.dart';
 import '../application/batch_controller.dart';
 import '../application/batch_print_service.dart';
 import '../../printing/application/required_check.dart';
+import 'batch_queue_action.dart';
 import 'batch_settings.dart';
 import '../../smart/application/smart_providers.dart';
 import '../../smart/presentation/help_button.dart';
@@ -130,6 +131,15 @@ class _BatchPageState extends ConsumerState<BatchPage> {
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
+              IconButton(
+                key: const Key('batch-queue'),
+                tooltip: l.queueSend,
+                onPressed: !_busy && s.template != null && s.printer != null
+                    ? () => sendBatchToQueue(context, ref, s)
+                    : null,
+                icon: const Icon(Icons.queue_rounded),
+              ),
+              const SizedBox(width: SlsSpace.xs),
               FilledButton.icon(
                 key: const Key('batch-print'),
                 onPressed: canPrint ? _print : null,

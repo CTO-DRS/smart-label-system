@@ -17,7 +17,10 @@ class FakeSource implements QueueChunkSource {
   @override
   Future<QueueChunk> chunk(int from, int count) async {
     asked.add((from, count));
-    final units = [for (var u = from; u < from + count; u++) if (!skip.contains(u)) u];
+    final units = [
+      for (var u = from; u < from + count; u++)
+        if (!skip.contains(u)) u,
+    ];
     final b = Uint8List(units.length * labelBytes);
     for (var i = 0; i < units.length; i++) {
       b[i * labelBytes] = units[i] & 0xff; // first byte tags the unit

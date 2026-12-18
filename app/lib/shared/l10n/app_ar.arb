@@ -1113,5 +1113,118 @@
         "type": "String"
       }
     }
-  }
+  },
+  "queueTitle": "طابور الطباعة",
+  "queueEmpty": "لا توجد مهام في الطابور. أرسل طباعة دفعة من شاشة «طباعة دفعة».",
+  "queueStatePending": "بانتظار الطابعة",
+  "queueStatePrinting": "يطبع الآن",
+  "queueStatePaused": "متوقف مؤقتاً",
+  "queueStateDone": "اكتمل",
+  "queueStateFailed": "تعذّر الإكمال",
+  "queueStateCancelled": "أُلغي",
+  "queueProgress": "{sent} من {total} صفاً · {labels} ملصقاً",
+  "@queueProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "labels": {
+        "type": "String"
+      }
+    }
+  },
+  "queueEta": "الوقت المتبقي (تقدير): {time}",
+  "@queueEta": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "queueEtaMinutes": "نحو {n} دقيقة",
+  "@queueEtaMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "queueEtaUnderMinute": "أقل من دقيقة",
+  "queuePause": "إيقاف مؤقت",
+  "queueResume": "متابعة",
+  "queueCancel": "إلغاء المهمة",
+  "queueRetryFrom": "أكمل من الصف {row}",
+  "@queueRetryFrom": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "queuePausing": "سيتوقف بعد الدفعة الحالية…",
+  "queueCancelling": "سيُلغى بعد الدفعة الحالية…",
+  "queueSkipped": "تخطّى {n} صفاً (بيانات ناقصة أو كمية صفر).",
+  "@queueSkipped": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "queueUncertainTitle": "هل طُبعت هذه الملصقات؟",
+  "queueUncertainBody": "انقطع الإرسال إلى الطابعة أثناء الصفوف من {from} إلى {to} ({labels} ملصقاً)، ولا نعرف كم منها طُبع. انظر إلى الطابعة ثم اختر، حتى لا يُطبع ملصق مرتين.",
+  "@queueUncertainBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "labels": {
+        "type": "String"
+      }
+    }
+  },
+  "queueNonePrinted": "لم يُطبع منها شيء — أعد إرسالها",
+  "queueAllPrinted": "طُبعت كلها — تابع بعدها",
+  "queueSomePrinted": "طُبع بعضها — أكمل من صف…",
+  "queueFromRowTitle": "من أي صف نكمل؟",
+  "queueFromRowHint": "رقم صف بين {from} و{to}",
+  "@queueFromRowHint": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "queueClearFinished": "امسح المنتهية",
+  "queueSend": "إلى الطابور",
+  "queueConfirm": "سيُرسَل {rows} صفاً إلى طابور «{printer}» على دفعات. يمكنك الإيقاف المؤقت أو الإلغاء من شاشة الطابور، ويُكمل الطابور بعد إعادة فتح التطبيق.",
+  "@queueConfirm": {
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      },
+      "printer": {
+        "type": "String"
+      }
+    }
+  },
+  "queueAdded": "أُضيفت المهمة إلى طابور الطباعة.",
+  "queueLastError": "آخر خطأ: {error}",
+  "@queueLastError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "queueAppStopped": "توقّف التطبيق أثناء الإرسال."
 }

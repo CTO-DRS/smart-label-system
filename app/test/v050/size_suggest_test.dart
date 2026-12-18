@@ -50,7 +50,11 @@ void main() {
     await t.tap(find.byKey(const Key('size-apply')));
     await settle(t);
     expect(find.byKey(const Key('size-suggest')), findsNothing);
-    expect(find.byKey(const Key('coach-close')), findsOneWidget, reason: 'back once the sheet closes');
+    expect(
+      find.byKey(const Key('coach-close')),
+      findsOneWidget,
+      reason: 'back once the sheet closes',
+    );
     final doc = ProviderScope.containerOf(
       t.element(find.byType(SlsApp)),
     ).read(editorControllerProvider('d1')).document!;

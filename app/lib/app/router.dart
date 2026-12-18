@@ -11,6 +11,7 @@ import '../features/editor/presentation/editor_page.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/library/presentation/library_page.dart';
 import '../features/printing/presentation/print_jobs_page.dart';
+import '../features/queue/presentation/queue_page.dart';
 import '../features/printing/presentation/print_page.dart';
 import '../features/printing/presentation/add_printer_page.dart';
 import '../features/printing/presentation/printer_form_page.dart';
@@ -32,6 +33,7 @@ abstract final class Routes {
   static const create = '/create';
   static const help = '/help';
   static const library = '/library';
+  static const queue = '/printers/queue';
   static String editor(String id) => '/editor/$id';
   static String batch(String id) => '/batch/$id';
   static String dataSource(String id) => '/data/$id';
@@ -69,6 +71,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, state) => DataSourcePage(sourceId: state.pathParameters['id']!),
           ),
           GoRoute(path: '/printers/jobs', builder: (_, _) => const PrintJobsPage()),
+          GoRoute(path: Routes.queue, builder: (_, _) => const QueuePage()),
           GoRoute(path: '/printers/add', builder: (_, _) => const AddPrinterPage()),
           GoRoute(
             path: '/printers/edit/:id',

@@ -7,6 +7,7 @@ import '../designsystem/glass_surface.dart';
 import '../designsystem/tokens.dart';
 import '../features/home/presentation/create_sheet.dart';
 import '../features/lan/application/lan_providers.dart';
+import '../features/queue/presentation/queue_badge.dart';
 import '../shared/l10n/gen/app_localizations.dart';
 import 'router.dart';
 
@@ -71,8 +72,12 @@ class AppShell extends ConsumerWidget {
                 ),
               ),
               destinations: [
-                for (final (o, s, t) in items)
-                  NavigationRailDestination(icon: Icon(o), selectedIcon: Icon(s), label: Text(t)),
+                for (final (i, (o, s, t)) in items.indexed)
+                  NavigationRailDestination(
+                    icon: i == 3 ? QueueBadge(child: Icon(o)) : Icon(o),
+                    selectedIcon: i == 3 ? QueueBadge(child: Icon(s)) : Icon(s),
+                    label: Text(t),
+                  ),
               ],
             ),
             const VerticalDivider(width: 1),
@@ -105,7 +110,12 @@ class AppShell extends ConsumerWidget {
                         _NavItem(item: bar[i], selected: _index == i, onTap: () => go(i)),
                       const SizedBox(width: 72),
                       for (var i = 2; i < 4; i++)
-                        _NavItem(item: bar[i], selected: _index == i, onTap: () => go(i)),
+                        _NavItem(
+                          item: bar[i],
+                          selected: _index == i,
+                          onTap: () => go(i),
+                          queueBadge: i == 3,
+                        ),
                     ],
                   ),
                 ),
@@ -123,10 +133,20 @@ class AppShell extends ConsumerWidget {
 }
 
 class _NavItem extends StatelessWidget {
-  const _NavItem({required this.item, required this.selected, required this.onTap});
+  const _NavItem({
+    required this.item,
+    required this.selected,
+    required this.onTap,
+    this.queueBadge = false,
+  });
   final (IconData, IconData, String) item;
   final bool selected;
+
+  /// «الطابعات» shows the unfinished print-queue jobs.
+  final bool queueBadge;
   final VoidCallback onTap;
+
+  Widget _badge(Widget icon) => queueBadge ? QueueBadge(child: icon) : icon;
 
   @override
   Widget build(BuildContext context) {
@@ -151,10 +171,12 @@ class _NavItem extends StatelessWidget {
                   color: selected ? c.primary.withValues(alpha: 0.16) : Colors.transparent,
                   borderRadius: BorderRadius.circular(SlsRadius.pill),
                 ),
-                child: Icon(
-                  selected ? item.$2 : item.$1,
-                  color: selected ? c.primary : c.onSurfaceVariant,
-                  size: 22,
+                child: _badge(
+                  Icon(
+                    selected ? item.$2 : item.$1,
+                    color: selected ? c.primary : c.onSurfaceVariant,
+                    size: 22,
+                  ),
                 ),
               ),
               const SizedBox(height: 2),

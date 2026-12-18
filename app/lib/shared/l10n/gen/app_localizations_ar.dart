@@ -1848,4 +1848,118 @@ class AppLocalizationsAr extends AppLocalizations {
   String sizeSkippedWide(String n) {
     return 'استُبعد $n من المقاسات لأنها أعرض من رأس الطباعة.';
   }
+
+  @override
+  String get queueTitle => 'طابور الطباعة';
+
+  @override
+  String get queueEmpty => 'لا توجد مهام في الطابور. أرسل طباعة دفعة من شاشة «طباعة دفعة».';
+
+  @override
+  String get queueStatePending => 'بانتظار الطابعة';
+
+  @override
+  String get queueStatePrinting => 'يطبع الآن';
+
+  @override
+  String get queueStatePaused => 'متوقف مؤقتاً';
+
+  @override
+  String get queueStateDone => 'اكتمل';
+
+  @override
+  String get queueStateFailed => 'تعذّر الإكمال';
+
+  @override
+  String get queueStateCancelled => 'أُلغي';
+
+  @override
+  String queueProgress(String sent, String total, String labels) {
+    return '$sent من $total صفاً · $labels ملصقاً';
+  }
+
+  @override
+  String queueEta(String time) {
+    return 'الوقت المتبقي (تقدير): $time';
+  }
+
+  @override
+  String queueEtaMinutes(String n) {
+    return 'نحو $n دقيقة';
+  }
+
+  @override
+  String get queueEtaUnderMinute => 'أقل من دقيقة';
+
+  @override
+  String get queuePause => 'إيقاف مؤقت';
+
+  @override
+  String get queueResume => 'متابعة';
+
+  @override
+  String get queueCancel => 'إلغاء المهمة';
+
+  @override
+  String queueRetryFrom(String row) {
+    return 'أكمل من الصف $row';
+  }
+
+  @override
+  String get queuePausing => 'سيتوقف بعد الدفعة الحالية…';
+
+  @override
+  String get queueCancelling => 'سيُلغى بعد الدفعة الحالية…';
+
+  @override
+  String queueSkipped(String n) {
+    return 'تخطّى $n صفاً (بيانات ناقصة أو كمية صفر).';
+  }
+
+  @override
+  String get queueUncertainTitle => 'هل طُبعت هذه الملصقات؟';
+
+  @override
+  String queueUncertainBody(String from, String to, String labels) {
+    return 'انقطع الإرسال إلى الطابعة أثناء الصفوف من $from إلى $to ($labels ملصقاً)، ولا نعرف كم منها طُبع. انظر إلى الطابعة ثم اختر، حتى لا يُطبع ملصق مرتين.';
+  }
+
+  @override
+  String get queueNonePrinted => 'لم يُطبع منها شيء — أعد إرسالها';
+
+  @override
+  String get queueAllPrinted => 'طُبعت كلها — تابع بعدها';
+
+  @override
+  String get queueSomePrinted => 'طُبع بعضها — أكمل من صف…';
+
+  @override
+  String get queueFromRowTitle => 'من أي صف نكمل؟';
+
+  @override
+  String queueFromRowHint(String from, String to) {
+    return 'رقم صف بين $from و$to';
+  }
+
+  @override
+  String get queueClearFinished => 'امسح المنتهية';
+
+  @override
+  String get queueSend => 'إلى الطابور';
+
+  @override
+  String queueConfirm(String rows, String printer) {
+    return 'سيُرسَل $rows صفاً إلى طابور «$printer» على دفعات. يمكنك الإيقاف المؤقت أو الإلغاء من شاشة الطابور، ويُكمل الطابور بعد إعادة فتح التطبيق.';
+  }
+
+  @override
+  String get queueAdded => 'أُضيفت المهمة إلى طابور الطباعة.';
+
+  @override
+  String queueLastError(String error) {
+    return 'آخر خطأ: $error';
+  }
+
+  @override
+  String get queueAppStopped => 'توقّف التطبيق أثناء الإرسال.';
 }
