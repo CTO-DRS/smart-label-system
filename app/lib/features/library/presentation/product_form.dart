@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sls_layout/sls_layout.dart' show builtInTemplate;
 import 'package:sls_core/sls_core.dart';
 import 'package:sls_import/sls_import.dart';
 
@@ -12,6 +13,7 @@ import '../../../shared/files/file_access.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../../shared/validation/validators.dart';
 import '../../scan/barcode_scanner.dart';
+import '../../templates/presentation/gallery_page.dart';
 import '../application/library_providers.dart';
 
 /// Add or edit one product. Fields validate inline while typing; the bar
@@ -44,6 +46,7 @@ class _ProductFormState extends ConsumerState<ProductForm> {
     'notes': TextEditingController(text: _p?.notes ?? ''),
   };
   late String? _image = _p?.imageAssetId;
+  late String? _template = _p?.defaultTemplateId;
   String? _dupError, _info;
 
   @override
@@ -112,6 +115,7 @@ class _ProductFormState extends ConsumerState<ProductForm> {
       expiryDays: _opt('days') == null ? null : int.parse(latinDigits(_opt('days')!)),
       notes: _opt('notes'),
       imageAssetId: _image,
+      defaultTemplateId: _template,
     );
     final id = await repo.save(p);
     ref.read(guidanceMemoryProvider.notifier).master('library');
@@ -196,6 +200,7 @@ class _ProductFormState extends ConsumerState<ProductForm> {
                 ),
                 f('days', l.productExpiryDays, validator: v.days, type: TextInputType.number),
                 f('notes', l.productNotes),
+                _templateRow(l),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: TextButton.icon(
@@ -213,6 +218,37 @@ class _ProductFormState extends ConsumerState<ProductForm> {
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
         FilledButton(key: const Key('product-save'), onPressed: _save, child: Text(l.save)),
+      ],
+    );
+  }
+
+  /// «القالب عند الطباعة»: a gallery or catalog template used by «اطبع بالقالب».
+  Widget _templateRow(AppLocalizations l) {
+    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final t = _template == null ? null : builtInTemplate(_template!);
+    final name = t == null
+        ? l.productTemplateNone
+        : '${ar ? t.nameAr : t.nameEn} · \u2066${t.sizeLabel}\u2069';
+    return Row(
+      children: [
+        Expanded(
+          child: Text('${l.productTemplate}: $name', maxLines: 2, overflow: TextOverflow.ellipsis),
+        ),
+        TextButton(
+          key: const Key('product-template'),
+          onPressed: () async {
+            final id = await pickGalleryTemplate(context);
+            if (id != null) setState(() => _template = id);
+          },
+          child: Text(l.productTemplatePick),
+        ),
+        if (_template != null)
+          IconButton(
+            key: const Key('product-template-clear'),
+            tooltip: l.productTemplateNone,
+            icon: const Icon(Icons.close_rounded),
+            onPressed: () => setState(() => _template = null),
+          ),
       ],
     );
   }

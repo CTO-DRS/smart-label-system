@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/expiry/expiry_page.dart';
+import '../features/gs1/gs1_page.dart';
+import '../features/gs1/scale_page.dart';
+import '../features/templates/presentation/gallery_page.dart';
 import '../features/lan/presentation/lan_client_page.dart';
 import '../features/ocr/ocr_page.dart';
 import '../features/assistant/presentation/assistant_page.dart';
@@ -36,6 +39,9 @@ abstract final class Routes {
   static const library = '/library';
   static const queue = '/printers/queue';
   static const expiry = '/library/expiry';
+  static const gs1 = '/library/gs1';
+  static const scale = '/library/scale';
+  static const gallery = '/templates/gallery';
   static String editor(String id) => '/editor/$id';
   static String batch(String id) => '/batch/$id';
   static String dataSource(String id) => '/data/$id';
@@ -69,6 +75,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: Routes.data, builder: (_, _) => const DataSourcesPage()),
           GoRoute(path: Routes.library, builder: (_, _) => const LibraryPage()),
           GoRoute(path: Routes.expiry, builder: (_, _) => const ExpiryPage()),
+          GoRoute(path: Routes.gs1, builder: (_, _) => const Gs1Page()),
+          GoRoute(path: Routes.scale, builder: (_, _) => const ScalePage()),
+          GoRoute(path: Routes.gallery, builder: (_, _) => const GalleryPage()),
           GoRoute(
             path: '/data/:id',
             builder: (_, state) => DataSourcePage(sourceId: state.pathParameters['id']!),

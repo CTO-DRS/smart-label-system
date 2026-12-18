@@ -3986,6 +3986,354 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا جديد: كل التنبيهات ظهرت من قبل'**
   String get expiryNothingNew;
+
+  /// No description provided for @galleryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرض القوالب'**
+  String get galleryTitle;
+
+  /// No description provided for @galleryPickTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر قالباً'**
+  String get galleryPickTitle;
+
+  /// No description provided for @galleryWizard.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعدني أختار'**
+  String get galleryWizard;
+
+  /// No description provided for @gallerySearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث: سعر، صلاحية، ميزان، دواء، 50×30…'**
+  String get gallerySearch;
+
+  /// No description provided for @galleryAllSizes.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المقاسات'**
+  String get galleryAllSizes;
+
+  /// No description provided for @galleryCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} قالب'**
+  String galleryCount(int count);
+
+  /// No description provided for @galleryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قوالب تطابق البحث'**
+  String get galleryEmpty;
+
+  /// No description provided for @galleryOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرض القوالب'**
+  String get galleryOpen;
+
+  /// No description provided for @printWithTemplate.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطبع بالقالب'**
+  String get printWithTemplate;
+
+  /// No description provided for @printWithTemplateDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'جُهّز الملصق من القالب ببيانات المنتج'**
+  String get printWithTemplateDone;
+
+  /// No description provided for @productTemplate.
+  ///
+  /// In ar, this message translates to:
+  /// **'القالب عند الطباعة'**
+  String get productTemplate;
+
+  /// No description provided for @productTemplateNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون'**
+  String get productTemplateNone;
+
+  /// No description provided for @productTemplatePick.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر'**
+  String get productTemplatePick;
+
+  /// No description provided for @libraryGs1.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشئ باركود GS1'**
+  String get libraryGs1;
+
+  /// No description provided for @libraryScale.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصق الميزان'**
+  String get libraryScale;
+
+  /// No description provided for @gs1Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشئ باركود GS1'**
+  String get gs1Title;
+
+  /// No description provided for @gs1FromLibrary.
+  ///
+  /// In ar, this message translates to:
+  /// **'املأ من منتج في المكتبة'**
+  String get gs1FromLibrary;
+
+  /// No description provided for @gs1Gtin.
+  ///
+  /// In ar, this message translates to:
+  /// **'GTIN (01) — رقم الباركود'**
+  String get gs1Gtin;
+
+  /// No description provided for @gs1Expiry.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الانتهاء (17) — سنة-شهر-يوم'**
+  String get gs1Expiry;
+
+  /// No description provided for @gs1Batch.
+  ///
+  /// In ar, this message translates to:
+  /// **'التشغيلة (10)'**
+  String get gs1Batch;
+
+  /// No description provided for @gs1Serial.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم التسلسلي (21)'**
+  String get gs1Serial;
+
+  /// No description provided for @gs1Linear.
+  ///
+  /// In ar, this message translates to:
+  /// **'GS1-128'**
+  String get gs1Linear;
+
+  /// No description provided for @gs1Note.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُبنى البيانات وفق مواصفات GS1 العامة: GTIN بـ14 رقماً والتاريخ YYMMDD. امسح الملصق المطبوع بقارئ يدعم GS1 قبل اعتماده.'**
+  String get gs1Note;
+
+  /// No description provided for @gs1Copy.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ'**
+  String get gs1Copy;
+
+  /// No description provided for @gs1Copied.
+  ///
+  /// In ar, this message translates to:
+  /// **'نُسخت بيانات GS1'**
+  String get gs1Copied;
+
+  /// No description provided for @gs1Create.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ ملصقاً'**
+  String get gs1Create;
+
+  /// No description provided for @gs1ErrGtin.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم GTIN غير صحيح: تأكد من الأرقام ومن رقم التحقق الأخير'**
+  String get gs1ErrGtin;
+
+  /// No description provided for @gs1ErrBracket.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام الأقواس ( ) داخل القيم'**
+  String get gs1ErrBracket;
+
+  /// No description provided for @gs1ErrEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل GTIN أو حقلاً واحداً على الأقل'**
+  String get gs1ErrEmpty;
+
+  /// No description provided for @gs1ErrLength.
+  ///
+  /// In ar, this message translates to:
+  /// **'طول القيمة في {ai} غير مسموح'**
+  String gs1ErrLength(String ai);
+
+  /// No description provided for @gs1ErrCharset.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرف غير مسموح في {ai}: استخدم الحروف اللاتينية والأرقام وبعض الرموز'**
+  String gs1ErrCharset(String ai);
+
+  /// No description provided for @gs1ErrDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ غير صالح: اكتبه مثل 2027-12-31'**
+  String get gs1ErrDate;
+
+  /// No description provided for @gs1ErrDuplicate.
+  ///
+  /// In ar, this message translates to:
+  /// **'{ai} مكرر'**
+  String gs1ErrDuplicate(String ai);
+
+  /// No description provided for @gs1ErrSyntax.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيغة GS1 غير صحيحة'**
+  String get gs1ErrSyntax;
+
+  /// No description provided for @scaleTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصق الميزان'**
+  String get scaleTitle;
+
+  /// No description provided for @scaleNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطيط باركود الميزان (البادئة 20–29) يختلف من متجر لآخر ومن مورّد ميزان لآخر، ولا تفرض GS1 تقسيماً واحداً. أدخل التخطيط الذي يستخدمه نظام نقاط البيع لديك كما يعطيك إياه المورّد؛ التطبيق لا يفترض أي تخطيط.'**
+  String get scaleNote;
+
+  /// No description provided for @scalePrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'البادئة (20–29)'**
+  String get scalePrefix;
+
+  /// No description provided for @scaleItemDigits.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرقام الصنف'**
+  String get scaleItemDigits;
+
+  /// No description provided for @scaleValueDigits.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرقام الوزن/السعر'**
+  String get scaleValueDigits;
+
+  /// No description provided for @scaleDecimals.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنازل العشرية'**
+  String get scaleDecimals;
+
+  /// No description provided for @scaleKindWeight.
+  ///
+  /// In ar, this message translates to:
+  /// **'وزن'**
+  String get scaleKindWeight;
+
+  /// No description provided for @scaleKindPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر'**
+  String get scaleKindPrice;
+
+  /// No description provided for @scalePcd.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم تحقق للوزن/السعر'**
+  String get scalePcd;
+
+  /// No description provided for @scaleLayoutOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'التخطيط مكتمل: 12 رقماً ثم رقم التحقق'**
+  String get scaleLayoutOk;
+
+  /// No description provided for @scaleErrPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'البادئة رقمان من 20 إلى 29'**
+  String get scaleErrPrefix;
+
+  /// No description provided for @scaleErrPcd.
+  ///
+  /// In ar, this message translates to:
+  /// **'مع رقم التحقق تكون أرقام القيمة 4 أو 5'**
+  String get scaleErrPcd;
+
+  /// No description provided for @scaleErrDecimals.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنازل العشرية من 0 إلى 5'**
+  String get scaleErrDecimals;
+
+  /// No description provided for @scaleErrDigits.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموع الأرقام {count} من 12 (البادئة + الصنف + التحقق + القيمة)'**
+  String scaleErrDigits(int count);
+
+  /// No description provided for @scaleSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ التخطيط'**
+  String get scaleSave;
+
+  /// No description provided for @scaleSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ التخطيط'**
+  String get scaleSaved;
+
+  /// No description provided for @scaleTry.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب التخطيط'**
+  String get scaleTry;
+
+  /// No description provided for @scaleItemCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الصنف'**
+  String get scaleItemCode;
+
+  /// No description provided for @scaleWeightKg.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوزن (كجم)'**
+  String get scaleWeightKg;
+
+  /// No description provided for @scalePriceSar.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر (ر.س)'**
+  String get scalePriceSar;
+
+  /// No description provided for @scaleUnitPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر الكيلو (ر.س)'**
+  String get scaleUnitPrice;
+
+  /// No description provided for @scaleErrValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الصنف {item} أرقام والقيمة حتى {value} أرقام'**
+  String scaleErrValue(int item, int value);
+
+  /// No description provided for @scaleTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ: {total}'**
+  String scaleTotal(String total);
+
+  /// No description provided for @scaleCreate.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ ملصق ميزان'**
+  String get scaleCreate;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

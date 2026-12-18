@@ -10,7 +10,9 @@ import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../scan/barcode_scanner.dart';
 import '../../smart/presentation/help_button.dart';
+import '../../expiry/batch_dialog.dart';
 import '../application/library_providers.dart';
+import '../application/template_print.dart';
 import 'library_actions.dart';
 import 'product_form.dart';
 import 'product_picker.dart';
@@ -80,6 +82,8 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                     PopupMenuItem(value: 'export', child: Text(l.exportProducts)),
                     const PopupMenuDivider(),
                     PopupMenuItem(value: Routes.expiry, child: Text(l.expiryTitle)),
+                    PopupMenuItem(value: Routes.gs1, child: Text(l.libraryGs1)),
+                    PopupMenuItem(value: Routes.scale, child: Text(l.libraryScale)),
                   ],
                 ),
               ],
@@ -147,6 +151,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
   }
 
   Widget _row(BuildContext context, ProductRecord p) {
+    final l = AppLocalizations.of(context);
     final on = _selected.contains(p.id);
     final sub = productSubtitle(p, sku: true);
     return Card(
@@ -159,7 +164,20 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         ),
         title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis),
-        trailing: p.expiryDays == null ? null : Text('${p.expiryDays}d'),
+        trailing: PopupMenuButton<String>(
+          key: Key('product-menu-${p.id}'),
+          onSelected: (v) => v == 'print'
+              ? printWithTemplate(context, ref, p)
+              : showBatchDialog(context, ref, product: p),
+          itemBuilder: (_) => [
+            PopupMenuItem(
+              key: const Key('product-print-template'),
+              value: 'print',
+              child: Text(l.printWithTemplate),
+            ),
+            PopupMenuItem(value: 'batch', child: Text(l.expiryAddBatch)),
+          ],
+        ),
         onTap: () => showProductForm(context, product: p),
       ),
     );

@@ -2213,4 +2213,194 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expiryNothingNew => 'لا جديد: كل التنبيهات ظهرت من قبل';
+
+  @override
+  String get galleryTitle => 'معرض القوالب';
+
+  @override
+  String get galleryPickTitle => 'اختر قالباً';
+
+  @override
+  String get galleryWizard => 'ساعدني أختار';
+
+  @override
+  String get gallerySearch => 'ابحث: سعر، صلاحية، ميزان، دواء، 50×30…';
+
+  @override
+  String get galleryAllSizes => 'كل المقاسات';
+
+  @override
+  String galleryCount(int count) {
+    return '$count قالب';
+  }
+
+  @override
+  String get galleryEmpty => 'لا توجد قوالب تطابق البحث';
+
+  @override
+  String get galleryOpen => 'معرض القوالب';
+
+  @override
+  String get printWithTemplate => 'اطبع بالقالب';
+
+  @override
+  String get printWithTemplateDone => 'جُهّز الملصق من القالب ببيانات المنتج';
+
+  @override
+  String get productTemplate => 'القالب عند الطباعة';
+
+  @override
+  String get productTemplateNone => 'بدون';
+
+  @override
+  String get productTemplatePick => 'اختر';
+
+  @override
+  String get libraryGs1 => 'منشئ باركود GS1';
+
+  @override
+  String get libraryScale => 'ملصق الميزان';
+
+  @override
+  String get gs1Title => 'منشئ باركود GS1';
+
+  @override
+  String get gs1FromLibrary => 'املأ من منتج في المكتبة';
+
+  @override
+  String get gs1Gtin => 'GTIN (01) — رقم الباركود';
+
+  @override
+  String get gs1Expiry => 'تاريخ الانتهاء (17) — سنة-شهر-يوم';
+
+  @override
+  String get gs1Batch => 'التشغيلة (10)';
+
+  @override
+  String get gs1Serial => 'الرقم التسلسلي (21)';
+
+  @override
+  String get gs1Linear => 'GS1-128';
+
+  @override
+  String get gs1Note =>
+      'تُبنى البيانات وفق مواصفات GS1 العامة: GTIN بـ14 رقماً والتاريخ YYMMDD. امسح الملصق المطبوع بقارئ يدعم GS1 قبل اعتماده.';
+
+  @override
+  String get gs1Copy => 'نسخ';
+
+  @override
+  String get gs1Copied => 'نُسخت بيانات GS1';
+
+  @override
+  String get gs1Create => 'أنشئ ملصقاً';
+
+  @override
+  String get gs1ErrGtin => 'رقم GTIN غير صحيح: تأكد من الأرقام ومن رقم التحقق الأخير';
+
+  @override
+  String get gs1ErrBracket => 'لا يمكن استخدام الأقواس ( ) داخل القيم';
+
+  @override
+  String get gs1ErrEmpty => 'أدخل GTIN أو حقلاً واحداً على الأقل';
+
+  @override
+  String gs1ErrLength(String ai) {
+    return 'طول القيمة في $ai غير مسموح';
+  }
+
+  @override
+  String gs1ErrCharset(String ai) {
+    return 'حرف غير مسموح في $ai: استخدم الحروف اللاتينية والأرقام وبعض الرموز';
+  }
+
+  @override
+  String get gs1ErrDate => 'تاريخ غير صالح: اكتبه مثل 2027-12-31';
+
+  @override
+  String gs1ErrDuplicate(String ai) {
+    return '$ai مكرر';
+  }
+
+  @override
+  String get gs1ErrSyntax => 'صيغة GS1 غير صحيحة';
+
+  @override
+  String get scaleTitle => 'ملصق الميزان';
+
+  @override
+  String get scaleNote =>
+      'تخطيط باركود الميزان (البادئة 20–29) يختلف من متجر لآخر ومن مورّد ميزان لآخر، ولا تفرض GS1 تقسيماً واحداً. أدخل التخطيط الذي يستخدمه نظام نقاط البيع لديك كما يعطيك إياه المورّد؛ التطبيق لا يفترض أي تخطيط.';
+
+  @override
+  String get scalePrefix => 'البادئة (20–29)';
+
+  @override
+  String get scaleItemDigits => 'أرقام الصنف';
+
+  @override
+  String get scaleValueDigits => 'أرقام الوزن/السعر';
+
+  @override
+  String get scaleDecimals => 'المنازل العشرية';
+
+  @override
+  String get scaleKindWeight => 'وزن';
+
+  @override
+  String get scaleKindPrice => 'سعر';
+
+  @override
+  String get scalePcd => 'رقم تحقق للوزن/السعر';
+
+  @override
+  String get scaleLayoutOk => 'التخطيط مكتمل: 12 رقماً ثم رقم التحقق';
+
+  @override
+  String get scaleErrPrefix => 'البادئة رقمان من 20 إلى 29';
+
+  @override
+  String get scaleErrPcd => 'مع رقم التحقق تكون أرقام القيمة 4 أو 5';
+
+  @override
+  String get scaleErrDecimals => 'المنازل العشرية من 0 إلى 5';
+
+  @override
+  String scaleErrDigits(int count) {
+    return 'مجموع الأرقام $count من 12 (البادئة + الصنف + التحقق + القيمة)';
+  }
+
+  @override
+  String get scaleSave => 'احفظ التخطيط';
+
+  @override
+  String get scaleSaved => 'حُفظ التخطيط';
+
+  @override
+  String get scaleTry => 'جرّب التخطيط';
+
+  @override
+  String get scaleItemCode => 'رقم الصنف';
+
+  @override
+  String get scaleWeightKg => 'الوزن (كجم)';
+
+  @override
+  String get scalePriceSar => 'السعر (ر.س)';
+
+  @override
+  String get scaleUnitPrice => 'سعر الكيلو (ر.س)';
+
+  @override
+  String scaleErrValue(int item, int value) {
+    return 'رقم الصنف $item أرقام والقيمة حتى $value أرقام';
+  }
+
+  @override
+  String scaleTotal(String total) {
+    return 'المبلغ: $total';
+  }
+
+  @override
+  String get scaleCreate => 'أنشئ ملصق ميزان';
 }

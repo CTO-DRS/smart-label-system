@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sls_layout/sls_layout.dart';
 
+import '../../../app/router.dart';
 import '../../../designsystem/surfaces.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
@@ -39,6 +41,12 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
               subtitle: l.templatesCount(TemplateCatalog.all.length),
               actions: [
                 const HelpButton(screen: 'templates'),
+                IconButton(
+                  key: const Key('open-gallery'),
+                  tooltip: l.galleryOpen,
+                  icon: const Icon(Icons.collections_bookmark_outlined),
+                  onPressed: () => context.go(Routes.gallery),
+                ),
                 IconButton(
                   key: const Key('import-slabel'),
                   tooltip: l.importSlabel,

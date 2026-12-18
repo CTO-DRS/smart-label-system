@@ -1417,5 +1417,115 @@
       }
     }
   },
-  "expiryNothingNew": "لا جديد: كل التنبيهات ظهرت من قبل"
+  "expiryNothingNew": "لا جديد: كل التنبيهات ظهرت من قبل",
+  "galleryTitle": "معرض القوالب",
+  "galleryPickTitle": "اختر قالباً",
+  "galleryWizard": "ساعدني أختار",
+  "gallerySearch": "ابحث: سعر، صلاحية، ميزان، دواء، 50×30…",
+  "galleryAllSizes": "كل المقاسات",
+  "galleryCount": "{count} قالب",
+  "@galleryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "galleryEmpty": "لا توجد قوالب تطابق البحث",
+  "galleryOpen": "معرض القوالب",
+  "printWithTemplate": "اطبع بالقالب",
+  "printWithTemplateDone": "جُهّز الملصق من القالب ببيانات المنتج",
+  "productTemplate": "القالب عند الطباعة",
+  "productTemplateNone": "بدون",
+  "productTemplatePick": "اختر",
+  "libraryGs1": "منشئ باركود GS1",
+  "libraryScale": "ملصق الميزان",
+  "gs1Title": "منشئ باركود GS1",
+  "gs1FromLibrary": "املأ من منتج في المكتبة",
+  "gs1Gtin": "GTIN (01) — رقم الباركود",
+  "gs1Expiry": "تاريخ الانتهاء (17) — سنة-شهر-يوم",
+  "gs1Batch": "التشغيلة (10)",
+  "gs1Serial": "الرقم التسلسلي (21)",
+  "gs1Linear": "GS1-128",
+  "gs1Note": "تُبنى البيانات وفق مواصفات GS1 العامة: GTIN بـ14 رقماً والتاريخ YYMMDD. امسح الملصق المطبوع بقارئ يدعم GS1 قبل اعتماده.",
+  "gs1Copy": "نسخ",
+  "gs1Copied": "نُسخت بيانات GS1",
+  "gs1Create": "أنشئ ملصقاً",
+  "gs1ErrGtin": "رقم GTIN غير صحيح: تأكد من الأرقام ومن رقم التحقق الأخير",
+  "gs1ErrBracket": "لا يمكن استخدام الأقواس ( ) داخل القيم",
+  "gs1ErrEmpty": "أدخل GTIN أو حقلاً واحداً على الأقل",
+  "gs1ErrLength": "طول القيمة في {ai} غير مسموح",
+  "@gs1ErrLength": {
+    "placeholders": {
+      "ai": {
+        "type": "String"
+      }
+    }
+  },
+  "gs1ErrCharset": "حرف غير مسموح في {ai}: استخدم الحروف اللاتينية والأرقام وبعض الرموز",
+  "@gs1ErrCharset": {
+    "placeholders": {
+      "ai": {
+        "type": "String"
+      }
+    }
+  },
+  "gs1ErrDate": "تاريخ غير صالح: اكتبه مثل 2027-12-31",
+  "gs1ErrDuplicate": "{ai} مكرر",
+  "@gs1ErrDuplicate": {
+    "placeholders": {
+      "ai": {
+        "type": "String"
+      }
+    }
+  },
+  "gs1ErrSyntax": "صيغة GS1 غير صحيحة",
+  "scaleTitle": "ملصق الميزان",
+  "scaleNote": "تخطيط باركود الميزان (البادئة 20–29) يختلف من متجر لآخر ومن مورّد ميزان لآخر، ولا تفرض GS1 تقسيماً واحداً. أدخل التخطيط الذي يستخدمه نظام نقاط البيع لديك كما يعطيك إياه المورّد؛ التطبيق لا يفترض أي تخطيط.",
+  "scalePrefix": "البادئة (20–29)",
+  "scaleItemDigits": "أرقام الصنف",
+  "scaleValueDigits": "أرقام الوزن/السعر",
+  "scaleDecimals": "المنازل العشرية",
+  "scaleKindWeight": "وزن",
+  "scaleKindPrice": "سعر",
+  "scalePcd": "رقم تحقق للوزن/السعر",
+  "scaleLayoutOk": "التخطيط مكتمل: 12 رقماً ثم رقم التحقق",
+  "scaleErrPrefix": "البادئة رقمان من 20 إلى 29",
+  "scaleErrPcd": "مع رقم التحقق تكون أرقام القيمة 4 أو 5",
+  "scaleErrDecimals": "المنازل العشرية من 0 إلى 5",
+  "scaleErrDigits": "مجموع الأرقام {count} من 12 (البادئة + الصنف + التحقق + القيمة)",
+  "@scaleErrDigits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scaleSave": "احفظ التخطيط",
+  "scaleSaved": "حُفظ التخطيط",
+  "scaleTry": "جرّب التخطيط",
+  "scaleItemCode": "رقم الصنف",
+  "scaleWeightKg": "الوزن (كجم)",
+  "scalePriceSar": "السعر (ر.س)",
+  "scaleUnitPrice": "سعر الكيلو (ر.س)",
+  "scaleErrValue": "رقم الصنف {item} أرقام والقيمة حتى {value} أرقام",
+  "@scaleErrValue": {
+    "placeholders": {
+      "item": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "scaleTotal": "المبلغ: {total}",
+  "@scaleTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "scaleCreate": "أنشئ ملصق ميزان"
 }

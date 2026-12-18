@@ -2203,4 +2203,194 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expiryNothingNew => 'Nothing new: every alert was already shown';
+
+  @override
+  String get galleryTitle => 'Template gallery';
+
+  @override
+  String get galleryPickTitle => 'Choose a template';
+
+  @override
+  String get galleryWizard => 'Help me choose';
+
+  @override
+  String get gallerySearch => 'Search: price, expiry, scale, pharmacy, 50×30…';
+
+  @override
+  String get galleryAllSizes => 'All sizes';
+
+  @override
+  String galleryCount(int count) {
+    return '$count templates';
+  }
+
+  @override
+  String get galleryEmpty => 'No templates match';
+
+  @override
+  String get galleryOpen => 'Template gallery';
+
+  @override
+  String get printWithTemplate => 'Print with template';
+
+  @override
+  String get printWithTemplateDone => 'Label prepared from the template with the product\'s data';
+
+  @override
+  String get productTemplate => 'Template for printing';
+
+  @override
+  String get productTemplateNone => 'None';
+
+  @override
+  String get productTemplatePick => 'Choose';
+
+  @override
+  String get libraryGs1 => 'GS1 bar code builder';
+
+  @override
+  String get libraryScale => 'Scale label';
+
+  @override
+  String get gs1Title => 'GS1 bar code builder';
+
+  @override
+  String get gs1FromLibrary => 'Fill from a library product';
+
+  @override
+  String get gs1Gtin => 'GTIN (01) — bar code number';
+
+  @override
+  String get gs1Expiry => 'Expiry (17) — yyyy-mm-dd';
+
+  @override
+  String get gs1Batch => 'Batch (10)';
+
+  @override
+  String get gs1Serial => 'Serial (21)';
+
+  @override
+  String get gs1Linear => 'GS1-128';
+
+  @override
+  String get gs1Note =>
+      'Built per the GS1 General Specifications: 14-digit GTIN, dates as YYMMDD. Scan the printed label with a GS1-capable reader before relying on it.';
+
+  @override
+  String get gs1Copy => 'Copy';
+
+  @override
+  String get gs1Copied => 'GS1 data copied';
+
+  @override
+  String get gs1Create => 'Create label';
+
+  @override
+  String get gs1ErrGtin => 'Invalid GTIN: check the digits and the last check digit';
+
+  @override
+  String get gs1ErrBracket => 'Brackets ( ) cannot be used inside values';
+
+  @override
+  String get gs1ErrEmpty => 'Enter a GTIN or at least one field';
+
+  @override
+  String gs1ErrLength(String ai) {
+    return 'Length not allowed in $ai';
+  }
+
+  @override
+  String gs1ErrCharset(String ai) {
+    return 'Character not allowed in $ai: use Latin letters, digits and some symbols';
+  }
+
+  @override
+  String get gs1ErrDate => 'Invalid date: write it like 2027-12-31';
+
+  @override
+  String gs1ErrDuplicate(String ai) {
+    return '$ai is repeated';
+  }
+
+  @override
+  String get gs1ErrSyntax => 'Invalid GS1 syntax';
+
+  @override
+  String get scaleTitle => 'Scale label';
+
+  @override
+  String get scaleNote =>
+      'Scale bar code layouts (prefix 20–29) differ by retailer and scale vendor; GS1 sets no single split. Enter the layout your point-of-sale system uses, as your vendor gives it; the app assumes none.';
+
+  @override
+  String get scalePrefix => 'Prefix (20–29)';
+
+  @override
+  String get scaleItemDigits => 'Item digits';
+
+  @override
+  String get scaleValueDigits => 'Weight/price digits';
+
+  @override
+  String get scaleDecimals => 'Decimals';
+
+  @override
+  String get scaleKindWeight => 'Weight';
+
+  @override
+  String get scaleKindPrice => 'Price';
+
+  @override
+  String get scalePcd => 'Weight/price check digit';
+
+  @override
+  String get scaleLayoutOk => 'Layout complete: 12 digits then the check digit';
+
+  @override
+  String get scaleErrPrefix => 'The prefix is two digits from 20 to 29';
+
+  @override
+  String get scaleErrPcd => 'With a check digit the value has 4 or 5 digits';
+
+  @override
+  String get scaleErrDecimals => 'Decimals from 0 to 5';
+
+  @override
+  String scaleErrDigits(int count) {
+    return 'Digits total $count of 12 (prefix + item + check + value)';
+  }
+
+  @override
+  String get scaleSave => 'Save layout';
+
+  @override
+  String get scaleSaved => 'Layout saved';
+
+  @override
+  String get scaleTry => 'Try the layout';
+
+  @override
+  String get scaleItemCode => 'Item code';
+
+  @override
+  String get scaleWeightKg => 'Weight (kg)';
+
+  @override
+  String get scalePriceSar => 'Price (SAR)';
+
+  @override
+  String get scaleUnitPrice => 'Price per kg (SAR)';
+
+  @override
+  String scaleErrValue(int item, int value) {
+    return 'Item code has $item digits and the value up to $value';
+  }
+
+  @override
+  String scaleTotal(String total) {
+    return 'Total: $total';
+  }
+
+  @override
+  String get scaleCreate => 'Create scale label';
 }
