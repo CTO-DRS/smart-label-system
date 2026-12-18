@@ -17,3 +17,10 @@ workspace:
   - app
 dev_dependencies:
   lints: ^6.0.0
+# flutter_local_notifications 19.4.2 -> flutter_local_notifications_windows 1.0.3
+# pins xml ^6.5.0 while pdf 3.13 needs xml ^7. The Windows plugin only uses
+# XmlBuilder/toXmlString, unchanged in xml 7 (checked by compiling it in
+# app/test/v050/notifications_compile_test.dart). Remove with
+# flutter_local_notifications 20.
+dependency_overrides:
+  xml: ^7.0.1

@@ -2065,4 +2065,142 @@ class AppLocalizationsEn extends AppLocalizations {
   String updateLastCheck(String date) {
     return 'Last check: $date';
   }
+
+  @override
+  String get matrixQr => 'QR';
+
+  @override
+  String get matrixGs1Dm => 'GS1 DataMatrix';
+
+  @override
+  String get matrixGs1Note =>
+      'Enter GS1 data in bracketed form, e.g. (01)GTIN then (17)expiry YYMMDD and (10)batch. Square symbols only.';
+
+  @override
+  String get gs1Data => 'GS1 data';
+
+  @override
+  String get expiryTitle => 'Expiry dates';
+
+  @override
+  String get expiryCheckNow => 'Check now';
+
+  @override
+  String get expiryAddBatch => 'Add batch';
+
+  @override
+  String get expiryLead => 'Alert before expiry';
+
+  @override
+  String expiryLeadDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+      zero: 'On the day only',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expiryNoteAndroid =>
+      'The app checks batches when it opens and on «Check now», with one notification per batch. There is no background check while the app is closed.';
+
+  @override
+  String get expiryNoteInApp =>
+      'On this device alerts show in this list only (no system notifications). The app checks when it opens and on «Check now»; there is no background check.';
+
+  @override
+  String get expiryEmpty => 'No expired or expiring batches';
+
+  @override
+  String expiryExpired(int count) {
+    return 'Expired ($count)';
+  }
+
+  @override
+  String expirySoon(int count) {
+    return 'Expiring soon ($count)';
+  }
+
+  @override
+  String expiryOkCount(int count) {
+    return '$count more batches valid beyond the alert window';
+  }
+
+  @override
+  String expiryDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expiryDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expiryToday => 'expires today';
+
+  @override
+  String get expiryBatchNo => 'Batch';
+
+  @override
+  String expiryQty(int qty) {
+    return 'Qty $qty';
+  }
+
+  @override
+  String get expiryQtyLabel => 'Quantity (optional)';
+
+  @override
+  String get expiryDateLabel => 'Expiry date (yyyy-mm-dd)';
+
+  @override
+  String get expiryChooseProduct => 'Choose the product';
+
+  @override
+  String get expiryNeedProduct => 'Choose a product first';
+
+  @override
+  String get expiryBadDate => 'Enter the date as 2027-03-31';
+
+  @override
+  String expiryNoticeExpired(String name) {
+    return 'Expired: $name';
+  }
+
+  @override
+  String expiryNoticeSoon(String name) {
+    return 'Expiring soon: $name';
+  }
+
+  @override
+  String get expiryPermissionDenied =>
+      'Notifications are not allowed. Turn them on in Android settings; this list always works.';
+
+  @override
+  String expiryNotified(int count) {
+    return '$count notifications sent';
+  }
+
+  @override
+  String expiryDueInApp(int count) {
+    return '$count alerts in the list';
+  }
+
+  @override
+  String get expiryNothingNew => 'Nothing new: every alert was already shown';
 }

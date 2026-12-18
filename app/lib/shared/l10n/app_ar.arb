@@ -1309,5 +1309,113 @@
         "type": "String"
       }
     }
-  }
+  },
+  "matrixQr": "QR",
+  "matrixGs1Dm": "GS1 DataMatrix",
+  "matrixGs1Note": "اكتب البيانات بصيغة GS1 بين أقواس، مثل (01)رقم GTIN ثم (17)تاريخ الانتهاء YYMMDD و(10)رقم التشغيلة. الرمز مربّع فقط.",
+  "gs1Data": "بيانات GS1",
+  "expiryTitle": "تواريخ الانتهاء",
+  "expiryCheckNow": "افحص الآن",
+  "expiryAddBatch": "إضافة دفعة",
+  "expiryLead": "التنبيه قبل الانتهاء بـ",
+  "expiryLeadDays": "{days, plural, =0{يوم الانتهاء فقط} =1{يوم واحد} =2{يومين} few{{days} أيام} many{{days} يوماً} other{{days} يوم}}",
+  "@expiryLeadDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "expiryNoteAndroid": "يفحص التطبيق الدفعات عند فتحه وعند الضغط على «افحص الآن»، ويعرض إشعاراً لكل دفعة مرة واحدة. لا يوجد فحص في الخلفية والتطبيق مغلق.",
+  "expiryNoteInApp": "على هذا الجهاز تظهر التنبيهات في هذه القائمة فقط (لا إشعارات نظام). يفحص التطبيق عند فتحه وعند الضغط على «افحص الآن»، ولا يوجد فحص في الخلفية.",
+  "expiryEmpty": "لا توجد دفعات منتهية أو قريبة الانتهاء",
+  "expiryExpired": "منتهية ({count})",
+  "@expiryExpired": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expirySoon": "تنتهي قريباً ({count})",
+  "@expirySoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expiryOkCount": "{count} دفعة أخرى صالحة بعد مدة التنبيه",
+  "@expiryOkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expiryDaysLeft": "{days, plural, =1{بعد يوم} =2{بعد يومين} few{بعد {days} أيام} many{بعد {days} يوماً} other{بعد {days} يوم}}",
+  "@expiryDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "expiryDaysAgo": "{days, plural, =1{منذ يوم} =2{منذ يومين} few{منذ {days} أيام} many{منذ {days} يوماً} other{منذ {days} يوم}}",
+  "@expiryDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "expiryToday": "تنتهي اليوم",
+  "expiryBatchNo": "التشغيلة",
+  "expiryQty": "الكمية {qty}",
+  "@expiryQty": {
+    "placeholders": {
+      "qty": {
+        "type": "int"
+      }
+    }
+  },
+  "expiryQtyLabel": "الكمية (اختياري)",
+  "expiryDateLabel": "تاريخ الانتهاء (سنة-شهر-يوم)",
+  "expiryChooseProduct": "اختر المنتج من المكتبة",
+  "expiryNeedProduct": "اختر المنتج أولاً",
+  "expiryBadDate": "اكتب التاريخ بصيغة 2027-03-31",
+  "expiryNoticeExpired": "انتهت صلاحية: {name}",
+  "@expiryNoticeExpired": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "expiryNoticeSoon": "قارب على الانتهاء: {name}",
+  "@expiryNoticeSoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "expiryPermissionDenied": "الإشعارات غير مسموح بها. فعّلها من إعدادات أندرويد، والقائمة هنا تعمل دائماً.",
+  "expiryNotified": "تم إرسال {count} إشعار",
+  "@expiryNotified": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expiryDueInApp": "{count} تنبيه في القائمة",
+  "@expiryDueInApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expiryNothingNew": "لا جديد: كل التنبيهات ظهرت من قبل"
 }

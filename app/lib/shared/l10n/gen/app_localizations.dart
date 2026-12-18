@@ -3800,6 +3800,192 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'آخر تحقق: {date}'**
   String updateLastCheck(String date);
+
+  /// No description provided for @matrixQr.
+  ///
+  /// In ar, this message translates to:
+  /// **'QR'**
+  String get matrixQr;
+
+  /// No description provided for @matrixGs1Dm.
+  ///
+  /// In ar, this message translates to:
+  /// **'GS1 DataMatrix'**
+  String get matrixGs1Dm;
+
+  /// No description provided for @matrixGs1Note.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب البيانات بصيغة GS1 بين أقواس، مثل (01)رقم GTIN ثم (17)تاريخ الانتهاء YYMMDD و(10)رقم التشغيلة. الرمز مربّع فقط.'**
+  String get matrixGs1Note;
+
+  /// No description provided for @gs1Data.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات GS1'**
+  String get gs1Data;
+
+  /// No description provided for @expiryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواريخ الانتهاء'**
+  String get expiryTitle;
+
+  /// No description provided for @expiryCheckNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'افحص الآن'**
+  String get expiryCheckNow;
+
+  /// No description provided for @expiryAddBatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة دفعة'**
+  String get expiryAddBatch;
+
+  /// No description provided for @expiryLead.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيه قبل الانتهاء بـ'**
+  String get expiryLead;
+
+  /// No description provided for @expiryLeadDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'{days, plural, =0{يوم الانتهاء فقط} =1{يوم واحد} =2{يومين} few{{days} أيام} many{{days} يوماً} other{{days} يوم}}'**
+  String expiryLeadDays(int days);
+
+  /// No description provided for @expiryNoteAndroid.
+  ///
+  /// In ar, this message translates to:
+  /// **'يفحص التطبيق الدفعات عند فتحه وعند الضغط على «افحص الآن»، ويعرض إشعاراً لكل دفعة مرة واحدة. لا يوجد فحص في الخلفية والتطبيق مغلق.'**
+  String get expiryNoteAndroid;
+
+  /// No description provided for @expiryNoteInApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'على هذا الجهاز تظهر التنبيهات في هذه القائمة فقط (لا إشعارات نظام). يفحص التطبيق عند فتحه وعند الضغط على «افحص الآن»، ولا يوجد فحص في الخلفية.'**
+  String get expiryNoteInApp;
+
+  /// No description provided for @expiryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد دفعات منتهية أو قريبة الانتهاء'**
+  String get expiryEmpty;
+
+  /// No description provided for @expiryExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتهية ({count})'**
+  String expiryExpired(int count);
+
+  /// No description provided for @expirySoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتهي قريباً ({count})'**
+  String expirySoon(int count);
+
+  /// No description provided for @expiryOkCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} دفعة أخرى صالحة بعد مدة التنبيه'**
+  String expiryOkCount(int count);
+
+  /// No description provided for @expiryDaysLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'{days, plural, =1{بعد يوم} =2{بعد يومين} few{بعد {days} أيام} many{بعد {days} يوماً} other{بعد {days} يوم}}'**
+  String expiryDaysLeft(int days);
+
+  /// No description provided for @expiryDaysAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'{days, plural, =1{منذ يوم} =2{منذ يومين} few{منذ {days} أيام} many{منذ {days} يوماً} other{منذ {days} يوم}}'**
+  String expiryDaysAgo(int days);
+
+  /// No description provided for @expiryToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتهي اليوم'**
+  String get expiryToday;
+
+  /// No description provided for @expiryBatchNo.
+  ///
+  /// In ar, this message translates to:
+  /// **'التشغيلة'**
+  String get expiryBatchNo;
+
+  /// No description provided for @expiryQty.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية {qty}'**
+  String expiryQty(int qty);
+
+  /// No description provided for @expiryQtyLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية (اختياري)'**
+  String get expiryQtyLabel;
+
+  /// No description provided for @expiryDateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الانتهاء (سنة-شهر-يوم)'**
+  String get expiryDateLabel;
+
+  /// No description provided for @expiryChooseProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المنتج من المكتبة'**
+  String get expiryChooseProduct;
+
+  /// No description provided for @expiryNeedProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المنتج أولاً'**
+  String get expiryNeedProduct;
+
+  /// No description provided for @expiryBadDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب التاريخ بصيغة 2027-03-31'**
+  String get expiryBadDate;
+
+  /// No description provided for @expiryNoticeExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت صلاحية: {name}'**
+  String expiryNoticeExpired(String name);
+
+  /// No description provided for @expiryNoticeSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'قارب على الانتهاء: {name}'**
+  String expiryNoticeSoon(String name);
+
+  /// No description provided for @expiryPermissionDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات غير مسموح بها. فعّلها من إعدادات أندرويد، والقائمة هنا تعمل دائماً.'**
+  String get expiryPermissionDenied;
+
+  /// No description provided for @expiryNotified.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال {count} إشعار'**
+  String expiryNotified(int count);
+
+  /// No description provided for @expiryDueInApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} تنبيه في القائمة'**
+  String expiryDueInApp(int count);
+
+  /// No description provided for @expiryNothingNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا جديد: كل التنبيهات ظهرت من قبل'**
+  String get expiryNothingNew;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

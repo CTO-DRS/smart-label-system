@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/expiry/expiry_page.dart';
 import '../features/lan/presentation/lan_client_page.dart';
 import '../features/ocr/ocr_page.dart';
 import '../features/assistant/presentation/assistant_page.dart';
@@ -34,6 +35,7 @@ abstract final class Routes {
   static const help = '/help';
   static const library = '/library';
   static const queue = '/printers/queue';
+  static const expiry = '/library/expiry';
   static String editor(String id) => '/editor/$id';
   static String batch(String id) => '/batch/$id';
   static String dataSource(String id) => '/data/$id';
@@ -66,6 +68,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: Routes.printers, builder: (_, _) => const PrintersPage()),
           GoRoute(path: Routes.data, builder: (_, _) => const DataSourcesPage()),
           GoRoute(path: Routes.library, builder: (_, _) => const LibraryPage()),
+          GoRoute(path: Routes.expiry, builder: (_, _) => const ExpiryPage()),
           GoRoute(
             path: '/data/:id',
             builder: (_, state) => DataSourcePage(sourceId: state.pathParameters['id']!),

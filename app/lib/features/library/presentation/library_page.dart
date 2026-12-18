@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sls_import/sls_import.dart';
 
+import '../../../app/router.dart';
 import '../../../designsystem/components.dart';
 import '../../../designsystem/surfaces.dart';
 import '../../../designsystem/tokens.dart';
@@ -68,10 +70,16 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                 const HelpButton(screen: 'library'),
                 PopupMenuButton<String>(
                   key: const Key('library-menu'),
-                  onSelected: (v) => v == 'import' ? actions.importFile() : actions.exportCsv(),
+                  onSelected: (v) => switch (v) {
+                    'import' => actions.importFile(),
+                    'export' => actions.exportCsv(),
+                    _ => context.go(v),
+                  },
                   itemBuilder: (_) => [
                     PopupMenuItem(value: 'import', child: Text(l.importProducts)),
                     PopupMenuItem(value: 'export', child: Text(l.exportProducts)),
+                    const PopupMenuDivider(),
+                    PopupMenuItem(value: Routes.expiry, child: Text(l.expiryTitle)),
                   ],
                 ),
               ],

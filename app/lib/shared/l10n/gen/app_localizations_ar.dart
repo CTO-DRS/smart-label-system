@@ -2066,4 +2066,151 @@ class AppLocalizationsAr extends AppLocalizations {
   String updateLastCheck(String date) {
     return 'آخر تحقق: $date';
   }
+
+  @override
+  String get matrixQr => 'QR';
+
+  @override
+  String get matrixGs1Dm => 'GS1 DataMatrix';
+
+  @override
+  String get matrixGs1Note =>
+      'اكتب البيانات بصيغة GS1 بين أقواس، مثل (01)رقم GTIN ثم (17)تاريخ الانتهاء YYMMDD و(10)رقم التشغيلة. الرمز مربّع فقط.';
+
+  @override
+  String get gs1Data => 'بيانات GS1';
+
+  @override
+  String get expiryTitle => 'تواريخ الانتهاء';
+
+  @override
+  String get expiryCheckNow => 'افحص الآن';
+
+  @override
+  String get expiryAddBatch => 'إضافة دفعة';
+
+  @override
+  String get expiryLead => 'التنبيه قبل الانتهاء بـ';
+
+  @override
+  String expiryLeadDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم',
+      many: '$days يوماً',
+      few: '$days أيام',
+      two: 'يومين',
+      one: 'يوم واحد',
+      zero: 'يوم الانتهاء فقط',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expiryNoteAndroid =>
+      'يفحص التطبيق الدفعات عند فتحه وعند الضغط على «افحص الآن»، ويعرض إشعاراً لكل دفعة مرة واحدة. لا يوجد فحص في الخلفية والتطبيق مغلق.';
+
+  @override
+  String get expiryNoteInApp =>
+      'على هذا الجهاز تظهر التنبيهات في هذه القائمة فقط (لا إشعارات نظام). يفحص التطبيق عند فتحه وعند الضغط على «افحص الآن»، ولا يوجد فحص في الخلفية.';
+
+  @override
+  String get expiryEmpty => 'لا توجد دفعات منتهية أو قريبة الانتهاء';
+
+  @override
+  String expiryExpired(int count) {
+    return 'منتهية ($count)';
+  }
+
+  @override
+  String expirySoon(int count) {
+    return 'تنتهي قريباً ($count)';
+  }
+
+  @override
+  String expiryOkCount(int count) {
+    return '$count دفعة أخرى صالحة بعد مدة التنبيه';
+  }
+
+  @override
+  String expiryDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'بعد $days يوم',
+      many: 'بعد $days يوماً',
+      few: 'بعد $days أيام',
+      two: 'بعد يومين',
+      one: 'بعد يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expiryDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'منذ $days يوم',
+      many: 'منذ $days يوماً',
+      few: 'منذ $days أيام',
+      two: 'منذ يومين',
+      one: 'منذ يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expiryToday => 'تنتهي اليوم';
+
+  @override
+  String get expiryBatchNo => 'التشغيلة';
+
+  @override
+  String expiryQty(int qty) {
+    return 'الكمية $qty';
+  }
+
+  @override
+  String get expiryQtyLabel => 'الكمية (اختياري)';
+
+  @override
+  String get expiryDateLabel => 'تاريخ الانتهاء (سنة-شهر-يوم)';
+
+  @override
+  String get expiryChooseProduct => 'اختر المنتج من المكتبة';
+
+  @override
+  String get expiryNeedProduct => 'اختر المنتج أولاً';
+
+  @override
+  String get expiryBadDate => 'اكتب التاريخ بصيغة 2027-03-31';
+
+  @override
+  String expiryNoticeExpired(String name) {
+    return 'انتهت صلاحية: $name';
+  }
+
+  @override
+  String expiryNoticeSoon(String name) {
+    return 'قارب على الانتهاء: $name';
+  }
+
+  @override
+  String get expiryPermissionDenied =>
+      'الإشعارات غير مسموح بها. فعّلها من إعدادات أندرويد، والقائمة هنا تعمل دائماً.';
+
+  @override
+  String expiryNotified(int count) {
+    return 'تم إرسال $count إشعار';
+  }
+
+  @override
+  String expiryDueInApp(int count) {
+    return '$count تنبيه في القائمة';
+  }
+
+  @override
+  String get expiryNothingNew => 'لا جديد: كل التنبيهات ظهرت من قبل';
 }

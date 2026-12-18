@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -14,6 +15,7 @@ import '../data/repositories/audit_repository.dart';
 import '../data/repositories/design_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../features/designs/design_service.dart';
+import '../features/expiry/expiry_providers.dart';
 import '../features/queue/application/queue_providers.dart';
 import '../shared/logging/app_logger.dart';
 import 'app.dart';
@@ -69,4 +71,6 @@ Future<void> bootstrap([List<String> args = const []]) async {
       child: const SlsApp(),
     ),
   );
+  // Expiry alerts: checked once per launch (no background scheduling).
+  unawaited(launchExpiryCheck(db, settings.locale));
 }
