@@ -49,6 +49,7 @@ class SizeSuggestionCard extends ConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.all(SlsSpace.md),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(

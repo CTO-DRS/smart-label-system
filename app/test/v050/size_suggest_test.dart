@@ -36,6 +36,8 @@ void main() {
     for (var i = 0; i < 3; i++) {
       await settle(t);
     }
+    // The first-run coach card sits over the bottom of the screen.
+    if (find.byKey(const Key('coach-close')).evaluate().isNotEmpty) await tapKey(t, 'coach-close');
     await t.tap(find.byKey(const Key('editor-menu')));
     await settle(t);
     await t.tap(find.byKey(const Key('menu-size')));
