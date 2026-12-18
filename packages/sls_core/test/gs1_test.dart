@@ -185,8 +185,8 @@ void main() {
   });
 
   test('QrElement GS1 DataMatrix round-trips and old JSON stays QR', () {
-    final e = QrElement(
-      const ElementCommon(id: 'q', frame: Frame(x: 0, y: 0, width: 1000, height: 1000)),
+    const e = QrElement(
+      ElementCommon(id: 'q', frame: Frame(x: 0, y: 0, width: 1000, height: 1000)),
       data: '(01)09501101530003',
       symbology: MatrixSymbology.gs1DataMatrix,
     );
