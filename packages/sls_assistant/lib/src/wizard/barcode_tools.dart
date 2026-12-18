@@ -71,5 +71,7 @@ String generateBarcode(BarcodeSymbology s, {Random? random}) {
     BarcodeSymbology.ean8 => gtin('2${digits(6)}'),
     BarcodeSymbology.upca => gtin('2${digits(10)}'),
     BarcodeSymbology.code128 || BarcodeSymbology.code39 => 'SLS${digits(8)}',
+    // GTIN-14 from an in-store EAN-13 (restricted prefix), no other AIs.
+    BarcodeSymbology.gs1128 => '(01)0${gtin('2${r.nextInt(10)}${digits(10)}')}',
   };
 }

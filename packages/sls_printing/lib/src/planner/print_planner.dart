@@ -174,7 +174,9 @@ class PrintPlanner {
 
   static bool _supported(PlanItem item, LanguageCapabilities c) => switch (item) {
     NativeText() => c.nativeText,
-    NativeBarcode() => c.nativeBarcode,
+    NativeBarcode(:final symbology) =>
+      c.nativeBarcode && (symbology != BarcodeSymbology.gs1128 || c.nativeGs1),
+    NativeMatrix() => c.nativeGs1,
     NativeFill() || NativeBox() => c.nativeShapes,
     RasterBlock() => true,
   };

@@ -2,6 +2,7 @@ import 'package:meta/meta.dart';
 
 import '../document/elements.dart';
 import '../document/label_document.dart';
+import '../gs1/gs1_element_string.dart';
 import 'barcode_rules.dart';
 
 enum Severity { error, warning }
@@ -155,12 +156,19 @@ void _validateKind(
       }
     case BarcodeElement(:final symbology, :final data):
       // A bound barcode may carry an empty sample value.
-      if (!(e.binding != null && data.isEmpty)) {
+      if (!(e.binding != null && data.isEmpty) && !data.contains('{{')) {
         final r = barcodeDataError(symbology, data);
         if (r != null) err('barcode.data.$r', '$p.data');
       }
-    case QrElement(:final data):
+    case QrElement(:final data, :final symbology):
       if (data.isEmpty && e.binding == null) err('qr.data.empty', '$p.data');
+      if (symbology == MatrixSymbology.gs1DataMatrix &&
+          data.isNotEmpty &&
+          e.binding == null &&
+          !data.contains('{{')) {
+        final r = gs1DataError(data);
+        if (r != null) err('qr.gs1.$r', '$p.data');
+      }
       if (_utf8Length(data) > Limits.maxQrBytes) {
         err('qr.data.too_long', '$p.data');
       }

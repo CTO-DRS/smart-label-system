@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:sls_core/sls_core.dart';
 
+import '../barcode/gs1_128.dart';
+import '../field_sanitizer.dart';
 import '../model/printer_profile.dart';
 import '../planner/plan.dart';
 import '../zpl/zpl_builder.dart';
@@ -57,6 +59,18 @@ Uint8List encodeZpl(
         case NativeText():
           final h = item.font.cellHeight(plan.dpi) * item.multiplier;
           z.text(item.x, item.y, item.text, heightDots: h < 10 ? 10 : h);
+        case NativeBarcode(symbology: BarcodeSymbology.gs1128):
+          final data = Gs1128.zplData(Gs1128.codewords(item.data));
+          if (data == null) throw PrinterEncodingException('GS1-128 data has >');
+          z.gs1128(item.x, item.y, data, module: item.moduleDots, height: item.heightDots);
+        case NativeMatrix():
+          z.gs1DataMatrix(
+            item.x,
+            item.y,
+            Gs1Message.parseBracketed(item.data).segments,
+            module: item.moduleDots,
+            size: item.size,
+          );
         case NativeBarcode():
           z.barcode(
             item.x,
@@ -67,6 +81,7 @@ Uint8List encodeZpl(
               BarcodeSymbology.ean13 => ZplBarcode.ean13,
               BarcodeSymbology.ean8 => ZplBarcode.ean8,
               BarcodeSymbology.upca => ZplBarcode.upcA,
+              BarcodeSymbology.gs1128 => throw StateError('handled above'),
             },
             item.data,
             module: item.moduleDots,

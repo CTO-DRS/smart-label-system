@@ -1,12 +1,19 @@
 import 'package:barcode/barcode.dart' as bc;
 import 'package:qr/qr.dart';
+import 'dart:typed_data';
+
 import 'package:sls_core/sls_core.dart';
+
+import 'gs1_128.dart';
 
 /// A linear bar code as alternating bar/space runs measured in modules,
 /// starting with a bar. Encoded by the pure-Dart `barcode` package so the
 /// editor preview, the bitmap path and the planner all use one encoder.
 class LinearSymbol {
-  LinearSymbol._(this.runs, this.text);
+  LinearSymbol._(this.runs, this.text, [this.codewords]);
+
+  /// Code 128 codewords (GS1-128 only), from start to stop.
+  final List<int>? codewords;
 
   /// Run lengths in modules: bar, space, bar, …
   final List<int> runs;
@@ -52,6 +59,7 @@ bc.Barcode _codec(BarcodeSymbology s) => switch (s) {
   BarcodeSymbology.ean13 => bc.Barcode.ean13(),
   BarcodeSymbology.ean8 => bc.Barcode.ean8(),
   BarcodeSymbology.upca => bc.Barcode.upcA(),
+  BarcodeSymbology.gs1128 => throw StateError('gs1128 has its own encoder'),
 };
 
 /// Encodes [data] as [s]. Validates with sls_core rules first so editor and
@@ -59,6 +67,16 @@ bc.Barcode _codec(BarcodeSymbology s) => switch (s) {
 LinearSymbol encodeLinear(BarcodeSymbology s, String data) {
   final err = barcodeDataError(s, data);
   if (err != null) throw SymbolEncodingException('${s.name}: $err');
+  if (s == BarcodeSymbology.gs1128) {
+    final List<int> cws;
+    try {
+      cws = Gs1128.codewords(data);
+    } on Gs1Exception catch (e) {
+      throw SymbolEncodingException('gs1128: ${e.code}');
+    }
+    final text = Gs1Message.parseBracketed(data).bracketed;
+    return LinearSymbol._(List.unmodifiable(Gs1128.runs(cws)), text, List.unmodifiable(cws));
+  }
   final isGtin =
       s == BarcodeSymbology.ean13 || s == BarcodeSymbology.ean8 || s == BarcodeSymbology.upca;
   final value = isGtin ? gtinWithCheck(s, data) : data;
@@ -110,6 +128,57 @@ MatrixSymbol encodeQr(String data, QrErrorCorrection ec) {
   } on InputTooLongException catch (e) {
     throw SymbolEncodingException('qr: ${e.message}');
   }
+}
+
+/// The symbol a [QrElement] draws: QR, or GS1 DataMatrix for
+/// [MatrixSymbology.gs1DataMatrix].
+MatrixSymbol encodeMatrix(QrElement e) => switch (e.symbology) {
+  MatrixSymbology.qr => encodeQr(e.data, e.errorCorrection),
+  MatrixSymbology.gs1DataMatrix => encodeGs1DataMatrix(e.data),
+};
+
+/// GS1 DataMatrix (ECC 200) for a bracketed element string: FNC1
+/// (codeword 232) first and as the separator (GS1 General Specifications
+/// R26.0 §7.8.4), ASCII encodation with digit pairs. Built with the
+/// Apache-2.0 `barcode` package (`DataMatrixEncoder.fnc1()` / `ascii()`,
+/// symbol sizes 10×10 … 144×144, square only).
+MatrixSymbol encodeGs1DataMatrix(String bracketed) {
+  final Gs1Message msg;
+  try {
+    msg = Gs1Message.parseBracketed(bracketed);
+  } on Gs1Exception catch (e) {
+    throw SymbolEncodingException('gs1datamatrix: ${e.code}');
+  }
+  final enc = bc.DataMatrixEncoder();
+  for (final seg in msg.segments) {
+    enc
+      ..fnc1()
+      ..ascii(seg);
+  }
+  return _matrixFromBytes(enc.toBytes());
+}
+
+MatrixSymbol _matrixFromBytes(Uint8List bytes) {
+  final List<bc.BarcodeBar> bars;
+  try {
+    bars = bc.Barcode.dataMatrix()
+        .makeBytes(bytes, width: 1, height: 1)
+        .whereType<bc.BarcodeBar>()
+        .toList();
+  } on bc.BarcodeException catch (e) {
+    throw SymbolEncodingException('datamatrix: ${e.message}');
+  }
+  // On a 1×1 box every module is 1/size high; rows are runs of modules.
+  final n = (1 / bars.first.height).round();
+  final dark = List<bool>.filled(n * n, false);
+  for (final b in bars) {
+    if (!b.black) continue;
+    final y = (b.top * n).round(), x0 = (b.left * n).round(), w = (b.width * n).round();
+    for (var x = x0; x < x0 + w; x++) {
+      dark[y * n + x] = true;
+    }
+  }
+  return MatrixSymbol._(n, List.unmodifiable(dark));
 }
 
 /// Rectangles (x, y, w, h) in dots for a linear symbol drawn with an integer

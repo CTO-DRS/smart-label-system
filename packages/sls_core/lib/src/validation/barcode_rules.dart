@@ -1,4 +1,5 @@
 import '../document/elements.dart';
+import '../gs1/gs1_element_string.dart';
 
 /// Returns `null` when [data] is valid for [symbology], otherwise a short
 /// machine-readable reason code.
@@ -24,6 +25,8 @@ String? barcodeDataError(BarcodeSymbology symbology, String data) {
       return _gtin(data, 7);
     case BarcodeSymbology.upca:
       return _gtin(data, 11);
+    case BarcodeSymbology.gs1128:
+      return gs1DataError(data);
   }
 }
 

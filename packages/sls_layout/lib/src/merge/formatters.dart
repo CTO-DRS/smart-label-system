@@ -1,5 +1,6 @@
 import 'package:sls_core/sls_core.dart';
 
+import '../variables/dates.dart';
 import '../variables/variable_steps.dart';
 
 /// One step of a format pipeline.
@@ -127,6 +128,21 @@ FormatStep _step(String name, List<String> args, String raw) {
       final n = intArg(0, 0, max: 10000);
       if (n == 0) throw FormatException('maxlen needs N in "$raw"');
       return (s) => s.runes.length <= n ? s : String.fromCharCodes(s.runes.take(n));
+    case 'gs1date':
+      // A date (yyyy-MM-dd, dd/MM/yyyy or YYMMDD) as GS1 YYMMDD.
+      return (s) {
+        final t = normalizeDigits(s.trim());
+        if (RegExp(r'^\d{6}$').hasMatch(t)) return t;
+        final d = parseLooseDate(t);
+        if (d == null) return s;
+        try {
+          return calendarToGs1Date(d);
+        } on RangeError {
+          return s;
+        }
+      };
+    case 'gtin14':
+      return (s) => gtin14(normalizeDigits(s.trim())) ?? s;
     case 'digits':
       final mode = args.isEmpty ? '' : args[0];
       if (mode == 'arabic') return toArabicDigits;

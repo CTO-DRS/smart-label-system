@@ -58,6 +58,21 @@ class NativeBarcode extends PlanItem {
 }
 
 /// Filled black rectangle (EPL2 `LO`, ZPL `^GB` with full thickness).
+/// A GS1 DataMatrix drawn by the printer (ZPL `^BX`, TSPL `DMATRIX`):
+/// [size]×[size] modules of [moduleDots]; [data] is the bracketed GS1
+/// element string.
+class NativeMatrix extends PlanItem {
+  const NativeMatrix(
+    super.x,
+    super.y, {
+    required this.data,
+    required this.moduleDots,
+    required this.size,
+  });
+  final String data;
+  final int moduleDots, size;
+}
+
 class NativeFill extends PlanItem {
   const NativeFill(super.x, super.y, this.width, this.height);
   final int width, height;

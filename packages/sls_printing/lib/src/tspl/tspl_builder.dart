@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:sls_core/sls_core.dart';
+
 import '../field_sanitizer.dart';
 import '../raster/mono_bitmap.dart';
 
@@ -13,7 +15,11 @@ enum TsplBarcode {
   code39('39'),
   ean13('EAN13'),
   ean8('EAN8'),
-  upcA('UPCA');
+  upcA('UPCA'),
+
+  /// `128M`: Code 128 with manual subsets, `!NNN` control codes (p.62);
+  /// used for GS1-128 (`!105!102…`, pp.63–64).
+  code128Manual('128M');
 
   const TsplBarcode(this.code);
   final String code;
@@ -113,6 +119,20 @@ class TsplBuilder {
     _line(
       'BARCODE $x,$y,"${type.code}",$height,${humanReadable ? 1 : 0},0,$narrow,$wide,"$content"',
     );
+  }
+
+  /// `DMATRIX x,y,width,height,c126,x#,row,col,"content"` (pp.76–79): ECC
+  /// 200, escape `~` (c126), `~1` = FNC1, `~~` = `~`; one FNC1 before
+  /// each segment of a GS1 element string (example p.79
+  /// `"~101123456789012312112345~110ABCD1234"`).
+  void dmatrixGs1(int x, int y, String bracketed, {required int module, required int size}) {
+    _pos(x, y);
+    RangeError.checkValueInInterval(module, 1, 40, 'x#');
+    final segs = Gs1Message.parseBracketed(bracketed).segments;
+    final content = segs.map((s) => '~1${s.replaceAll('~', '~~')}').join();
+    if (content.contains('"')) throw ArgumentError('DMATRIX content');
+    final side = module * size;
+    _line('DMATRIX $x,$y,$side,$side,c126,x$module,$size,$size,"$content"');
   }
 
   /// `QRCODE x,y,ECC,cell width,A,rotation,"content"` with automatic encoding

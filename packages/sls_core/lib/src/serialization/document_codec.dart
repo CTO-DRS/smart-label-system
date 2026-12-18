@@ -160,6 +160,7 @@ class DocumentCodec {
         common,
         data: p.str('data', maxLength: 10000),
         errorCorrection: p.enumValue('ec', QrErrorCorrection.values, fallback: QrErrorCorrection.m),
+        symbology: p.enumValue('sym', MatrixSymbology.values, fallback: MatrixSymbology.qr),
       ),
       ElementKind.rect => RectElement(common, cornerRadius: p.intOr('radius', 0)),
       ElementKind.ellipse => EllipseElement(common),

@@ -197,7 +197,9 @@ class ImageElement extends LabelElement {
   Map<String, Object?> propsJson() => {'asset': assetId, 'fit': fit.name};
 }
 
-enum BarcodeSymbology { code128, code39, ean13, ean8, upca }
+/// Linear symbologies. [gs1128] data is a bracketed GS1 element string,
+/// e.g. `(01)09501101530003(17)271231(10)AB12` (0.5.0).
+enum BarcodeSymbology { code128, code39, ean13, ean8, upca, gs1128 }
 
 class BarcodeElement extends LabelElement {
   const BarcodeElement(
@@ -236,25 +238,47 @@ class BarcodeElement extends LabelElement {
 
 enum QrErrorCorrection { l, m, q, h }
 
+/// What a [QrElement] draws (0.5.0): a QR code, or a GS1 DataMatrix whose
+/// data is a bracketed GS1 element string.
+enum MatrixSymbology { qr, gs1DataMatrix }
+
 class QrElement extends LabelElement {
-  const QrElement(super.common, {required this.data, this.errorCorrection = QrErrorCorrection.m});
+  const QrElement(
+    super.common, {
+    required this.data,
+    this.errorCorrection = QrErrorCorrection.m,
+    this.symbology = MatrixSymbology.qr,
+  });
 
   final String data;
   final QrErrorCorrection errorCorrection;
+
+  /// Serialized as `sym` only when not [MatrixSymbology.qr], so 0.4.x
+  /// documents and their hashes are unchanged.
+  final MatrixSymbology symbology;
 
   @override
   ElementKind get kind => ElementKind.qr;
 
   @override
   QrElement rebuild(ElementCommon common) =>
-      QrElement(common, data: data, errorCorrection: errorCorrection);
+      QrElement(common, data: data, errorCorrection: errorCorrection, symbology: symbology);
 
-  QrElement copyWith({String? data, QrErrorCorrection? errorCorrection}) => QrElement(
+  QrElement copyWith({
+    String? data,
+    QrErrorCorrection? errorCorrection,
+    MatrixSymbology? symbology,
+  }) => QrElement(
     common,
     data: data ?? this.data,
     errorCorrection: errorCorrection ?? this.errorCorrection,
+    symbology: symbology ?? this.symbology,
   );
 
   @override
-  Map<String, Object?> propsJson() => {'data': data, 'ec': errorCorrection.name};
+  Map<String, Object?> propsJson() => {
+    'data': data,
+    'ec': errorCorrection.name,
+    if (symbology != MatrixSymbology.qr) 'sym': symbology.name,
+  };
 }

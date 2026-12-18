@@ -29,7 +29,7 @@ NativeResult nativeFor(LabelElement e, int dpi, int dx, int dy) {
     BarcodeElement() => _barcode(e, x, y, w, h),
     RectElement() => _rect(e, x, y, w, h, dpi),
     LineElement() => _line(e, x, y, w, h, dpi),
-    QrElement() => _no('qr_not_native'),
+    QrElement() => _matrix(e, x, y, w, h),
     ImageElement() => _no('image'),
     EllipseElement() => _no('ellipse'),
   };
@@ -88,7 +88,32 @@ Epl2Barcode epl2BarcodeFor(BarcodeSymbology s) => switch (s) {
   BarcodeSymbology.ean13 => Epl2Barcode.ean13,
   BarcodeSymbology.ean8 => Epl2Barcode.ean8,
   BarcodeSymbology.upca => Epl2Barcode.upcA,
+  // Only for its narrow-bar limits: EPL2 GS1-128 stays a bitmap (the
+  // planner checks LanguageCapabilities.nativeGs1).
+  BarcodeSymbology.gs1128 => Epl2Barcode.ucc128,
 };
+
+/// GS1 DataMatrix as a printer command where the language has one (ZPL
+/// `^BX` quality 200, TSPL `DMATRIX`; EPL2 has no Data Matrix command and
+/// QR stays a bitmap). Square sizes up to 48 modules so the forced
+/// rows/columns fit ZPL's 9–49 range; modules of at least 2 dots.
+NativeResult _matrix(QrElement e, int x, int y, int w, int h) {
+  if (e.symbology != MatrixSymbology.gs1DataMatrix) return _no('qr_not_native');
+  if (!isDarkColor(e.style.strokeColor)) return _no('color');
+  final MatrixSymbol sym;
+  try {
+    sym = encodeGs1DataMatrix(e.data);
+  } on SymbolEncodingException {
+    return _no('invalid_data');
+  }
+  if (sym.size > 48) return _no('matrix_too_large_for_native');
+  final module = (w < h ? w : h) ~/ sym.size;
+  if (module < 2) return _no('too_dense_for_native');
+  return _yes(
+    NativeMatrix(x, y, data: e.data, moduleDots: module.clamp(2, 40), size: sym.size),
+    'gs1_datamatrix',
+  );
+}
 
 NativeResult _barcode(BarcodeElement e, int x, int y, int w, int h) {
   if (!isDarkColor(e.style.strokeColor)) return _no('color');
@@ -98,6 +123,9 @@ NativeResult _barcode(BarcodeElement e, int x, int y, int w, int h) {
   } on SymbolEncodingException {
     return _no('invalid_data');
   }
+  // GS1-128: the printers' own interpretation line is not verified to show
+  // the AI parentheses, so with "show text" on it is drawn as a bitmap.
+  if (e.symbology == BarcodeSymbology.gs1128 && e.showText) return _no('gs1_text_bitmap');
   final type = epl2BarcodeFor(e.symbology);
   var module = fitModuleDots(sym.modules, w);
   if (module < type.minNarrow) return _no('too_dense_for_native');
@@ -168,6 +196,9 @@ List<DotRect> itemRects(PlanItem item, int dpi) => switch (item) {
       w: encodeLinear(symbology, data).modules * moduleDots,
       h: item.heightDots + (item.humanReadable ? dpi ~/ 6 : 0),
     ),
+  ],
+  NativeMatrix(:final x, :final y, :final size, :final moduleDots) => [
+    (x: x, y: y, w: size * moduleDots, h: size * moduleDots),
   ],
   NativeFill(:final x, :final y, :final width, :final height) => [
     (x: x, y: y, w: width, h: height),

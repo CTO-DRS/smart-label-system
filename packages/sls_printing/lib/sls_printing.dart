@@ -4,6 +4,7 @@
 /// (`LabelRasterizer`) and OS transports live in the app / platform packages.
 library;
 
+export 'src/barcode/gs1_128.dart';
 export 'src/barcode/symbols.dart';
 export 'src/cpcl/cpcl_builder.dart';
 export 'src/detect/presets.dart';

@@ -83,6 +83,37 @@ class ZplBuilder {
     _sb.write('^FO$x,$y^BY$module,2.0,$height$cmd${zplFieldData(data)}\n');
   }
 
+  /// GS1-128: `^BY` then `^BCN,h,N,N,N` (mode N) with the invocation-code
+  /// field data from `Gs1128.zplData` (`>;>8…`, Zebra article 000015447
+  /// "Creating GS1 Barcodes via ZPL Script"). No interpretation line.
+  void gs1128(int x, int y, String zplData, {required int module, required int height}) {
+    _pos(x, y);
+    RangeError.checkValueInInterval(module, 1, 10, '^BY w');
+    RangeError.checkValueInInterval(height, 1, 32000, 'height');
+    _sb.write('^FO$x,$y^BY$module,2.0,$height^BCN,$height,N,N,N${zplFieldData(zplData)}\n');
+  }
+
+  /// GS1 DataMatrix: `^BXN,h,200,c,r,,_` (ZPL guide `^BX`: quality 200,
+  /// columns/rows even 10–48 forced to the app's size, escape `_`; `_1` =
+  /// FNC1, `__` = `_`). Sent without `^FH`, whose `_` hex escapes would be
+  /// processed first.
+  void gs1DataMatrix(
+    int x,
+    int y,
+    List<String> segments, {
+    required int module,
+    required int size,
+  }) {
+    _pos(x, y);
+    RangeError.checkValueInInterval(module, 1, 40, '^BX h');
+    RangeError.checkValueInInterval(size, 10, 48, '^BX c/r');
+    final data = segments.map((s) => '_1${s.replaceAll('_', '__')}').join();
+    if (!isPrintableAscii(data) || data.contains('^') || data.contains('~')) {
+      throw PrinterEncodingException('GS1 DataMatrix data');
+    }
+    _sb.write('^FO$x,$y^BXN,$module,200,$size,$size,,_^FD$data^FS\n');
+  }
+
   /// `^GB` graphic box width, height, thickness (p.155); thickness = min
   /// side gives a filled rectangle.
   void box(int x, int y, int w, int h, int thickness) {

@@ -19,6 +19,7 @@ abstract final class SampleData {
         BarcodeSymbology.upca => '036000291452',
         BarcodeSymbology.code39 => 'SKU-1001',
         BarcodeSymbology.code128 => 'SKU-1001',
+        BarcodeSymbology.gs1128 => '(01)06281007031233(17)271231(10)L2401',
       };
     }
     return out;
@@ -32,6 +33,7 @@ abstract final class SampleData {
     if (has(['sku', 'code', 'كود', 'رمز'])) return 'SKU-1001';
     if (has(['expiry', 'exp', 'انتهاء'])) return '2027-06-30';
     if (has(['date', 'تاريخ', 'prod', 'انتاج', 'إنتاج'])) return '2026-12-16';
+    if (has(['batch', 'lot', 'تشغيلة'])) return 'L2401';
     if (has(['qty', 'quantity', 'كمية'])) return '1';
     if (has(['unit', 'وحدة'])) return 'حبة';
     if (has(['_en', 'english'])) return 'Sample product';

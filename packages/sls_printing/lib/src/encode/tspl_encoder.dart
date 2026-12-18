@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:sls_core/sls_core.dart';
 
 import '../model/printer_profile.dart';
+import '../barcode/gs1_128.dart';
+import '../field_sanitizer.dart';
 import '../planner/plan.dart';
 import '../tspl/tspl_builder.dart';
 import 'label_encoder.dart';
@@ -58,6 +60,21 @@ class TsplEncoder implements LabelEncoder {
         // Not emitted by the planner for TSPL (font metrics differ); kept so
         // a plan made for another language still encodes.
         b.text(item.x, item.y, item.text, xMul: item.multiplier, yMul: item.multiplier);
+      case NativeBarcode(symbology: BarcodeSymbology.gs1128):
+        final data = Gs1128.tsplData(Gs1128.codewords(item.data));
+        if (data == null) throw PrinterEncodingException('GS1-128 data has ! or "');
+        b.barcode(
+          item.x,
+          item.y,
+          TsplBarcode.code128Manual,
+          data,
+          height: item.heightDots,
+          narrow: item.moduleDots,
+          wide: item.moduleDots,
+          humanReadable: false,
+        );
+      case NativeMatrix():
+        b.dmatrixGs1(item.x, item.y, item.data, module: item.moduleDots, size: item.size);
       case NativeBarcode():
         final (type, wideRatio) = switch (item.symbology) {
           BarcodeSymbology.code128 => (TsplBarcode.code128, 1),
@@ -66,6 +83,7 @@ class TsplEncoder implements LabelEncoder {
           BarcodeSymbology.ean13 => (TsplBarcode.ean13, 1),
           BarcodeSymbology.ean8 => (TsplBarcode.ean8, 1),
           BarcodeSymbology.upca => (TsplBarcode.upcA, 1),
+          BarcodeSymbology.gs1128 => throw StateError('handled above'),
         };
         b.barcode(
           item.x,

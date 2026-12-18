@@ -20,6 +20,7 @@ class LanguageCapabilities {
     required this.nativeText,
     required this.nativeBarcode,
     required this.nativeShapes,
+    this.nativeGs1 = false,
   });
 
   /// Resident-font text laid out with the EPL2 font metrics the planner uses.
@@ -30,6 +31,12 @@ class LanguageCapabilities {
 
   /// Filled bars and box outlines.
   final bool nativeShapes;
+
+  /// GS1-128 (FNC1) and GS1 DataMatrix commands, verified per language:
+  /// ZPL `^BC` `>8` / `^BX` `_1` (Zebra article 000015447 and the `^BX`
+  /// page of the ZPL guide), TSPL `128M` `!102` / `DMATRIX` `~1` (TSPL/TSPL2
+  /// manual pp.62–64, 76–79). EPL2 and CPCL are not verified: bitmap.
+  final bool nativeGs1;
 
   bool get rasterOnly => !nativeText && !nativeBarcode && !nativeShapes;
 
@@ -45,15 +52,22 @@ class LanguageCapabilities {
 /// different", TSPL/TSPL2 Programming Manual p.115), so TSPL text goes as a
 /// bitmap while its bar codes and shapes stay native.
 LanguageCapabilities capabilitiesOf(PrinterLanguage l) => switch (l) {
-  PrinterLanguage.epl2 || PrinterLanguage.zpl => const LanguageCapabilities(
+  PrinterLanguage.epl2 => const LanguageCapabilities(
     nativeText: true,
     nativeBarcode: true,
     nativeShapes: true,
+  ),
+  PrinterLanguage.zpl => const LanguageCapabilities(
+    nativeText: true,
+    nativeBarcode: true,
+    nativeShapes: true,
+    nativeGs1: true,
   ),
   PrinterLanguage.tspl => const LanguageCapabilities(
     nativeText: false,
     nativeBarcode: true,
     nativeShapes: true,
+    nativeGs1: true,
   ),
   PrinterLanguage.raster ||
   PrinterLanguage.escpos ||
@@ -118,7 +132,7 @@ MonoBitmap composeLabel(PrintPlan plan) {
           ..fillRect(item.x, item.y + item.height - t, item.width, t)
           ..fillRect(item.x, item.y, t, item.height)
           ..fillRect(item.x + item.width - t, item.y, t, item.height);
-      case NativeText() || NativeBarcode():
+      case NativeText() || NativeBarcode() || NativeMatrix():
         throw StateError('native ${item.runtimeType} in a raster-only plan');
     }
   }

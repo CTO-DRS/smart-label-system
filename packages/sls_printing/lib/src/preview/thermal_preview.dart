@@ -132,6 +132,20 @@ ThermalPreview buildThermalPreview(
         )) {
           put(item.x + bx, item.y + by, bw, bh, DotKind.native);
         }
+      case NativeMatrix(:final data, :final moduleDots):
+        final m = encodeGs1DataMatrix(data);
+        for (var my = 0; my < m.size; my++) {
+          for (var mx = 0; mx < m.size; mx++) {
+            if (!m.isDark(mx, my)) continue;
+            put(
+              item.x + mx * moduleDots,
+              item.y + my * moduleDots,
+              moduleDots,
+              moduleDots,
+              DotKind.native,
+            );
+          }
+        }
       case NativeFill() || NativeBox():
         for (final r in itemRects(item, plan.dpi)) {
           put(r.x, r.y, r.w, r.h, DotKind.native);

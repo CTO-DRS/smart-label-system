@@ -9,7 +9,7 @@ import 'suggestion.dart';
   BarcodeSymbology.ean13 => (11, 7),
   BarcodeSymbology.ean8 => (7, 7),
   BarcodeSymbology.upca => (9, 9),
-  BarcodeSymbology.code128 || BarcodeSymbology.code39 => (10, 10),
+  BarcodeSymbology.code128 || BarcodeSymbology.code39 || BarcodeSymbology.gs1128 => (10, 10),
 };
 
 /// Recommended minimum module (X) in hmm: GS1 retail minimum 80 % of

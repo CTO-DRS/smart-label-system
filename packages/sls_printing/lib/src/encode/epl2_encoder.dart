@@ -102,6 +102,9 @@ void _item(Epl2Builder b, PlanItem item) {
         height: item.heightDots,
         humanReadable: item.humanReadable,
       );
+    case NativeMatrix():
+      // EPL2 has no Data Matrix command; the planner never emits this.
+      throw StateError('EPL2 cannot draw a native Data Matrix');
     case NativeFill():
       b.lineBlack(item.x, item.y, item.width, item.height);
     case NativeBox():
