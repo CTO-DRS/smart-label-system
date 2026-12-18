@@ -1,6 +1,6 @@
 # ADR 0013 — LAN print host and photo-to-label OCR (v0.4.0)
 
-**Status:** accepted (software). Neither feature has been tried on real
+**Status:** accepted (software). LAN pairing and tokens are superseded by ADR 0016 (trusted devices, per-request HMAC; a new PIN no longer signs phones out). Neither feature has been tried on real
 hardware yet: no phone has printed through a real Windows PC, and OCR has
 only run against a fake reader in tests. The Windows firewall prompt, Wi-Fi
 client isolation and real ML Kit output are unverified.

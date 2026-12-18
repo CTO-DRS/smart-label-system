@@ -9,6 +9,7 @@ import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../printing/application/printing_providers.dart';
 import '../application/batch_queue_source.dart';
 import '../application/queue_providers.dart';
+import '../../lan/presentation/lan_errors.dart' show isolateSizes;
 import 'uncertain_card.dart';
 
 /// «طابور الطباعة»: jobs per printer with progress, an ETA estimate and
@@ -43,7 +44,7 @@ class QueuePage extends ConsumerWidget {
       body: jobs.isEmpty
           ? EmptyState(icon: Icons.queue_rounded, message: l.queueEmpty)
           : ListView(
-              padding: const EdgeInsets.all(SlsSpace.lg),
+              padding: const EdgeInsets.fromLTRB(SlsSpace.lg, SlsSpace.lg, SlsSpace.lg, 120),
               children: [
                 for (final e in byPrinter.entries) ...[
                   SectionHeader(printers[e.key] ?? e.key),
@@ -99,7 +100,7 @@ class _JobCard extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Text(
-                    job.title,
+                    isolateSizes(job.title),
                     style: t.textTheme.titleMedium,
                     overflow: TextOverflow.ellipsis,
                   ),

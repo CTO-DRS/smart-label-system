@@ -100,7 +100,7 @@ class _Available extends ConsumerWidget {
             ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 180),
               child: SingleChildScrollView(
-                child: SelectableText(info.notes, key: const Key('update-notes')),
+                child: SelectableText(plainNotes(info.notes), key: const Key('update-notes')),
               ),
             ),
           ],
@@ -137,3 +137,17 @@ class _Available extends ConsumerWidget {
     );
   }
 }
+
+/// Release notes without Markdown marks: headings lose their `#`, list
+/// dashes become bullets, `**bold**` and back-ticks are dropped.
+String plainNotes(String md) => md
+    .split('\n')
+    .map(
+      (line) => line
+          .replaceFirst(RegExp(r'^\s*#{1,6}\s*'), '')
+          .replaceFirstMapped(RegExp(r'^(\s*)[-*]\s+'), (m) => '${m[1]}• ')
+          .replaceAll('**', '')
+          .replaceAll('`', ''),
+    )
+    .join('\n')
+    .trim();

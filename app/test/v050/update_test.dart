@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sls_app/app/version.dart';
 import 'package:sls_app/features/update/update_providers.dart';
+import 'package:sls_app/features/update/update_section.dart';
 import 'package:sls_integration/sls_integration.dart';
 
 import '../smart/smart_test_utils.dart';
@@ -47,6 +48,10 @@ void main() {
       multiLine: true,
     ).firstMatch(File('pubspec.yaml').readAsStringSync())![1];
     expect(appVersion, v);
+  });
+
+  test('release notes lose their Markdown marks', () {
+    expect(plainNotes('## الجديد\n- طابور **الطباعة**\n* `x`'), 'الجديد\n• طابور الطباعة\n• x');
   });
 
   testWidgets('off by default; on checks once, shows notes and the Windows Setup link', (t) async {
