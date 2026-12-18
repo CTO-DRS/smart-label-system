@@ -4525,6 +4525,18 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _defaultTemplateIdMeta = const VerificationMeta(
+    'defaultTemplateId',
+  );
+  @override
+  late final GeneratedColumn<String> defaultTemplateId =
+      GeneratedColumn<String>(
+        'default_template_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -4541,6 +4553,7 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     notes,
     imageAssetId,
     updatedAt,
+    defaultTemplateId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4651,6 +4664,15 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
         updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
       );
     }
+    if (data.containsKey('default_template_id')) {
+      context.handle(
+        _defaultTemplateIdMeta,
+        defaultTemplateId.isAcceptableOrUnknown(
+          data['default_template_id']!,
+          _defaultTemplateIdMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -4716,6 +4738,10 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
       ),
+      defaultTemplateId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}default_template_id'],
+      ),
     );
   }
 
@@ -4743,6 +4769,10 @@ class Product extends DataClass implements Insertable<Product> {
   final String? notes;
   final String? imageAssetId;
   final DateTime? updatedAt;
+
+  /// Schema v5 (0.5.0): built-in template (catalog or gallery id) used when
+  /// printing this product from the library.
+  final String? defaultTemplateId;
   const Product({
     required this.id,
     required this.sku,
@@ -4758,6 +4788,7 @@ class Product extends DataClass implements Insertable<Product> {
     this.notes,
     this.imageAssetId,
     this.updatedAt,
+    this.defaultTemplateId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4792,6 +4823,9 @@ class Product extends DataClass implements Insertable<Product> {
     if (!nullToAbsent || updatedAt != null) {
       map['updated_at'] = Variable<DateTime>(updatedAt);
     }
+    if (!nullToAbsent || defaultTemplateId != null) {
+      map['default_template_id'] = Variable<String>(defaultTemplateId);
+    }
     return map;
   }
 
@@ -4825,6 +4859,9 @@ class Product extends DataClass implements Insertable<Product> {
       updatedAt: updatedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(updatedAt),
+      defaultTemplateId: defaultTemplateId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(defaultTemplateId),
     );
   }
 
@@ -4848,6 +4885,9 @@ class Product extends DataClass implements Insertable<Product> {
       notes: serializer.fromJson<String?>(json['notes']),
       imageAssetId: serializer.fromJson<String?>(json['imageAssetId']),
       updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
+      defaultTemplateId: serializer.fromJson<String?>(
+        json['defaultTemplateId'],
+      ),
     );
   }
   @override
@@ -4868,6 +4908,7 @@ class Product extends DataClass implements Insertable<Product> {
       'notes': serializer.toJson<String?>(notes),
       'imageAssetId': serializer.toJson<String?>(imageAssetId),
       'updatedAt': serializer.toJson<DateTime?>(updatedAt),
+      'defaultTemplateId': serializer.toJson<String?>(defaultTemplateId),
     };
   }
 
@@ -4886,6 +4927,7 @@ class Product extends DataClass implements Insertable<Product> {
     Value<String?> notes = const Value.absent(),
     Value<String?> imageAssetId = const Value.absent(),
     Value<DateTime?> updatedAt = const Value.absent(),
+    Value<String?> defaultTemplateId = const Value.absent(),
   }) => Product(
     id: id ?? this.id,
     sku: sku ?? this.sku,
@@ -4901,6 +4943,9 @@ class Product extends DataClass implements Insertable<Product> {
     notes: notes.present ? notes.value : this.notes,
     imageAssetId: imageAssetId.present ? imageAssetId.value : this.imageAssetId,
     updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
+    defaultTemplateId: defaultTemplateId.present
+        ? defaultTemplateId.value
+        : this.defaultTemplateId,
   );
   Product copyWithCompanion(ProductsCompanion data) {
     return Product(
@@ -4926,6 +4971,9 @@ class Product extends DataClass implements Insertable<Product> {
           ? data.imageAssetId.value
           : this.imageAssetId,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      defaultTemplateId: data.defaultTemplateId.present
+          ? data.defaultTemplateId.value
+          : this.defaultTemplateId,
     );
   }
 
@@ -4945,7 +4993,8 @@ class Product extends DataClass implements Insertable<Product> {
           ..write('expiryDays: $expiryDays, ')
           ..write('notes: $notes, ')
           ..write('imageAssetId: $imageAssetId, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('defaultTemplateId: $defaultTemplateId')
           ..write(')'))
         .toString();
   }
@@ -4966,6 +5015,7 @@ class Product extends DataClass implements Insertable<Product> {
     notes,
     imageAssetId,
     updatedAt,
+    defaultTemplateId,
   );
   @override
   bool operator ==(Object other) =>
@@ -4984,7 +5034,8 @@ class Product extends DataClass implements Insertable<Product> {
           other.expiryDays == this.expiryDays &&
           other.notes == this.notes &&
           other.imageAssetId == this.imageAssetId &&
-          other.updatedAt == this.updatedAt);
+          other.updatedAt == this.updatedAt &&
+          other.defaultTemplateId == this.defaultTemplateId);
 }
 
 class ProductsCompanion extends UpdateCompanion<Product> {
@@ -5002,6 +5053,7 @@ class ProductsCompanion extends UpdateCompanion<Product> {
   final Value<String?> notes;
   final Value<String?> imageAssetId;
   final Value<DateTime?> updatedAt;
+  final Value<String?> defaultTemplateId;
   final Value<int> rowid;
   const ProductsCompanion({
     this.id = const Value.absent(),
@@ -5018,6 +5070,7 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     this.notes = const Value.absent(),
     this.imageAssetId = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.defaultTemplateId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ProductsCompanion.insert({
@@ -5035,6 +5088,7 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     this.notes = const Value.absent(),
     this.imageAssetId = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.defaultTemplateId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        sku = Value(sku),
@@ -5056,6 +5110,7 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     Expression<String>? notes,
     Expression<String>? imageAssetId,
     Expression<DateTime>? updatedAt,
+    Expression<String>? defaultTemplateId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -5073,6 +5128,7 @@ class ProductsCompanion extends UpdateCompanion<Product> {
       if (notes != null) 'notes': notes,
       if (imageAssetId != null) 'image_asset_id': imageAssetId,
       if (updatedAt != null) 'updated_at': updatedAt,
+      if (defaultTemplateId != null) 'default_template_id': defaultTemplateId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5092,6 +5148,7 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     Value<String?>? notes,
     Value<String?>? imageAssetId,
     Value<DateTime?>? updatedAt,
+    Value<String?>? defaultTemplateId,
     Value<int>? rowid,
   }) {
     return ProductsCompanion(
@@ -5109,6 +5166,7 @@ class ProductsCompanion extends UpdateCompanion<Product> {
       notes: notes ?? this.notes,
       imageAssetId: imageAssetId ?? this.imageAssetId,
       updatedAt: updatedAt ?? this.updatedAt,
+      defaultTemplateId: defaultTemplateId ?? this.defaultTemplateId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5158,6 +5216,9 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
+    if (defaultTemplateId.present) {
+      map['default_template_id'] = Variable<String>(defaultTemplateId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5181,6 +5242,420 @@ class ProductsCompanion extends UpdateCompanion<Product> {
           ..write('notes: $notes, ')
           ..write('imageAssetId: $imageAssetId, ')
           ..write('updatedAt: $updatedAt, ')
+          ..write('defaultTemplateId: $defaultTemplateId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ProductBatchesTable extends ProductBatches
+    with TableInfo<$ProductBatchesTable, ProductBatche> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProductBatchesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _productIdMeta = const VerificationMeta(
+    'productId',
+  );
+  @override
+  late final GeneratedColumn<String> productId = GeneratedColumn<String>(
+    'product_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES products (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _batchNoMeta = const VerificationMeta(
+    'batchNo',
+  );
+  @override
+  late final GeneratedColumn<String> batchNo = GeneratedColumn<String>(
+    'batch_no',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _expiryMeta = const VerificationMeta('expiry');
+  @override
+  late final GeneratedColumn<DateTime> expiry = GeneratedColumn<DateTime>(
+    'expiry',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _quantityMeta = const VerificationMeta(
+    'quantity',
+  );
+  @override
+  late final GeneratedColumn<int> quantity = GeneratedColumn<int>(
+    'quantity',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    productId,
+    batchNo,
+    expiry,
+    quantity,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'product_batches';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProductBatche> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('product_id')) {
+      context.handle(
+        _productIdMeta,
+        productId.isAcceptableOrUnknown(data['product_id']!, _productIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_productIdMeta);
+    }
+    if (data.containsKey('batch_no')) {
+      context.handle(
+        _batchNoMeta,
+        batchNo.isAcceptableOrUnknown(data['batch_no']!, _batchNoMeta),
+      );
+    }
+    if (data.containsKey('expiry')) {
+      context.handle(
+        _expiryMeta,
+        expiry.isAcceptableOrUnknown(data['expiry']!, _expiryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expiryMeta);
+    }
+    if (data.containsKey('quantity')) {
+      context.handle(
+        _quantityMeta,
+        quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ProductBatche map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProductBatche(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      productId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}product_id'],
+      )!,
+      batchNo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_no'],
+      ),
+      expiry: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}expiry'],
+      )!,
+      quantity: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantity'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ProductBatchesTable createAlias(String alias) {
+    return $ProductBatchesTable(attachedDatabase, alias);
+  }
+}
+
+class ProductBatche extends DataClass implements Insertable<ProductBatche> {
+  final String id;
+  final String productId;
+  final String? batchNo;
+  final DateTime expiry;
+  final int? quantity;
+  final DateTime createdAt;
+  const ProductBatche({
+    required this.id,
+    required this.productId,
+    this.batchNo,
+    required this.expiry,
+    this.quantity,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['product_id'] = Variable<String>(productId);
+    if (!nullToAbsent || batchNo != null) {
+      map['batch_no'] = Variable<String>(batchNo);
+    }
+    map['expiry'] = Variable<DateTime>(expiry);
+    if (!nullToAbsent || quantity != null) {
+      map['quantity'] = Variable<int>(quantity);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  ProductBatchesCompanion toCompanion(bool nullToAbsent) {
+    return ProductBatchesCompanion(
+      id: Value(id),
+      productId: Value(productId),
+      batchNo: batchNo == null && nullToAbsent
+          ? const Value.absent()
+          : Value(batchNo),
+      expiry: Value(expiry),
+      quantity: quantity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(quantity),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory ProductBatche.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProductBatche(
+      id: serializer.fromJson<String>(json['id']),
+      productId: serializer.fromJson<String>(json['productId']),
+      batchNo: serializer.fromJson<String?>(json['batchNo']),
+      expiry: serializer.fromJson<DateTime>(json['expiry']),
+      quantity: serializer.fromJson<int?>(json['quantity']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'productId': serializer.toJson<String>(productId),
+      'batchNo': serializer.toJson<String?>(batchNo),
+      'expiry': serializer.toJson<DateTime>(expiry),
+      'quantity': serializer.toJson<int?>(quantity),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  ProductBatche copyWith({
+    String? id,
+    String? productId,
+    Value<String?> batchNo = const Value.absent(),
+    DateTime? expiry,
+    Value<int?> quantity = const Value.absent(),
+    DateTime? createdAt,
+  }) => ProductBatche(
+    id: id ?? this.id,
+    productId: productId ?? this.productId,
+    batchNo: batchNo.present ? batchNo.value : this.batchNo,
+    expiry: expiry ?? this.expiry,
+    quantity: quantity.present ? quantity.value : this.quantity,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  ProductBatche copyWithCompanion(ProductBatchesCompanion data) {
+    return ProductBatche(
+      id: data.id.present ? data.id.value : this.id,
+      productId: data.productId.present ? data.productId.value : this.productId,
+      batchNo: data.batchNo.present ? data.batchNo.value : this.batchNo,
+      expiry: data.expiry.present ? data.expiry.value : this.expiry,
+      quantity: data.quantity.present ? data.quantity.value : this.quantity,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductBatche(')
+          ..write('id: $id, ')
+          ..write('productId: $productId, ')
+          ..write('batchNo: $batchNo, ')
+          ..write('expiry: $expiry, ')
+          ..write('quantity: $quantity, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, productId, batchNo, expiry, quantity, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProductBatche &&
+          other.id == this.id &&
+          other.productId == this.productId &&
+          other.batchNo == this.batchNo &&
+          other.expiry == this.expiry &&
+          other.quantity == this.quantity &&
+          other.createdAt == this.createdAt);
+}
+
+class ProductBatchesCompanion extends UpdateCompanion<ProductBatche> {
+  final Value<String> id;
+  final Value<String> productId;
+  final Value<String?> batchNo;
+  final Value<DateTime> expiry;
+  final Value<int?> quantity;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const ProductBatchesCompanion({
+    this.id = const Value.absent(),
+    this.productId = const Value.absent(),
+    this.batchNo = const Value.absent(),
+    this.expiry = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProductBatchesCompanion.insert({
+    required String id,
+    required String productId,
+    this.batchNo = const Value.absent(),
+    required DateTime expiry,
+    this.quantity = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       productId = Value(productId),
+       expiry = Value(expiry),
+       createdAt = Value(createdAt);
+  static Insertable<ProductBatche> custom({
+    Expression<String>? id,
+    Expression<String>? productId,
+    Expression<String>? batchNo,
+    Expression<DateTime>? expiry,
+    Expression<int>? quantity,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (productId != null) 'product_id': productId,
+      if (batchNo != null) 'batch_no': batchNo,
+      if (expiry != null) 'expiry': expiry,
+      if (quantity != null) 'quantity': quantity,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProductBatchesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? productId,
+    Value<String?>? batchNo,
+    Value<DateTime>? expiry,
+    Value<int?>? quantity,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return ProductBatchesCompanion(
+      id: id ?? this.id,
+      productId: productId ?? this.productId,
+      batchNo: batchNo ?? this.batchNo,
+      expiry: expiry ?? this.expiry,
+      quantity: quantity ?? this.quantity,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (productId.present) {
+      map['product_id'] = Variable<String>(productId.value);
+    }
+    if (batchNo.present) {
+      map['batch_no'] = Variable<String>(batchNo.value);
+    }
+    if (expiry.present) {
+      map['expiry'] = Variable<DateTime>(expiry.value);
+    }
+    if (quantity.present) {
+      map['quantity'] = Variable<int>(quantity.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductBatchesCompanion(')
+          ..write('id: $id, ')
+          ..write('productId: $productId, ')
+          ..write('batchNo: $batchNo, ')
+          ..write('expiry: $expiry, ')
+          ..write('quantity: $quantity, ')
+          ..write('createdAt: $createdAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -7696,6 +8171,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $DataSourcesTable dataSources = $DataSourcesTable(this);
   late final $DataRecordsTable dataRecords = $DataRecordsTable(this);
   late final $ProductsTable products = $ProductsTable(this);
+  late final $ProductBatchesTable productBatches = $ProductBatchesTable(this);
   late final $PrintJobsTable printJobs = $PrintJobsTable(this);
   late final $PrintJobItemsTable printJobItems = $PrintJobItemsTable(this);
   late final $AuditLogTable auditLog = $AuditLogTable(this);
@@ -7718,6 +8194,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     dataSources,
     dataRecords,
     products,
+    productBatches,
     printJobs,
     printJobItems,
     auditLog,
@@ -7747,6 +8224,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('data_records', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'products',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('product_batches', kind: UpdateKind.delete)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -11242,6 +11726,7 @@ typedef $$ProductsTableCreateCompanionBuilder =
       Value<String?> notes,
       Value<String?> imageAssetId,
       Value<DateTime?> updatedAt,
+      Value<String?> defaultTemplateId,
       Value<int> rowid,
     });
 typedef $$ProductsTableUpdateCompanionBuilder =
@@ -11260,8 +11745,32 @@ typedef $$ProductsTableUpdateCompanionBuilder =
       Value<String?> notes,
       Value<String?> imageAssetId,
       Value<DateTime?> updatedAt,
+      Value<String?> defaultTemplateId,
       Value<int> rowid,
     });
+
+final class $$ProductsTableReferences
+    extends BaseReferences<_$AppDatabase, $ProductsTable, Product> {
+  $$ProductsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$ProductBatchesTable, List<ProductBatche>>
+  _productBatchesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.productBatches,
+    aliasName: 'products__id__product_batches__product_id',
+  );
+
+  $$ProductBatchesTableProcessedTableManager get productBatchesRefs {
+    final manager = $$ProductBatchesTableTableManager(
+      $_db,
+      $_db.productBatches,
+    ).filter((f) => f.productId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_productBatchesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
 
 class $$ProductsTableFilterComposer
     extends Composer<_$AppDatabase, $ProductsTable> {
@@ -11341,6 +11850,36 @@ class $$ProductsTableFilterComposer
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<String> get defaultTemplateId => $composableBuilder(
+    column: $table.defaultTemplateId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> productBatchesRefs(
+    Expression<bool> Function($$ProductBatchesTableFilterComposer f) f,
+  ) {
+    final $$ProductBatchesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.productBatches,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductBatchesTableFilterComposer(
+            $db: $db,
+            $table: $db.productBatches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProductsTableOrderingComposer
@@ -11421,6 +11960,11 @@ class $$ProductsTableOrderingComposer
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get defaultTemplateId => $composableBuilder(
+    column: $table.defaultTemplateId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ProductsTableAnnotationComposer
@@ -11481,6 +12025,36 @@ class $$ProductsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get defaultTemplateId => $composableBuilder(
+    column: $table.defaultTemplateId,
+    builder: (column) => column,
+  );
+
+  Expression<T> productBatchesRefs<T extends Object>(
+    Expression<T> Function($$ProductBatchesTableAnnotationComposer a) f,
+  ) {
+    final $$ProductBatchesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.productBatches,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductBatchesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.productBatches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProductsTableTableManager
@@ -11494,9 +12068,9 @@ class $$ProductsTableTableManager
           $$ProductsTableAnnotationComposer,
           $$ProductsTableCreateCompanionBuilder,
           $$ProductsTableUpdateCompanionBuilder,
-          (Product, BaseReferences<_$AppDatabase, $ProductsTable, Product>),
+          (Product, $$ProductsTableReferences),
           Product,
-          PrefetchHooks Function()
+          PrefetchHooks Function({bool productBatchesRefs})
         > {
   $$ProductsTableTableManager(_$AppDatabase db, $ProductsTable table)
     : super(
@@ -11525,6 +12099,7 @@ class $$ProductsTableTableManager
                 Value<String?> notes = const Value.absent(),
                 Value<String?> imageAssetId = const Value.absent(),
                 Value<DateTime?> updatedAt = const Value.absent(),
+                Value<String?> defaultTemplateId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProductsCompanion(
                 id: id,
@@ -11541,6 +12116,7 @@ class $$ProductsTableTableManager
                 notes: notes,
                 imageAssetId: imageAssetId,
                 updatedAt: updatedAt,
+                defaultTemplateId: defaultTemplateId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -11559,6 +12135,7 @@ class $$ProductsTableTableManager
                 Value<String?> notes = const Value.absent(),
                 Value<String?> imageAssetId = const Value.absent(),
                 Value<DateTime?> updatedAt = const Value.absent(),
+                Value<String?> defaultTemplateId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProductsCompanion.insert(
                 id: id,
@@ -11575,21 +12152,49 @@ class $$ProductsTableTableManager
                 notes: notes,
                 imageAssetId: imageAssetId,
                 updatedAt: updatedAt,
+                defaultTemplateId: defaultTemplateId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$ProductsTable, Product>(table),
-                  BaseReferences<_$AppDatabase, $ProductsTable, Product>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  $$ProductsTableReferences(db, table, e),
                 ),
               )
               .toList(),
-          prefetchHooksCallback: null,
+          prefetchHooksCallback: ({productBatchesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (productBatchesRefs) db.productBatches,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (productBatchesRefs)
+                    await $_getPrefetchedDataByColumns<
+                      Product,
+                      $ProductsTable,
+                      ProductBatche,
+                      $ProductBatchesTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$ProductsTableReferences
+                          ._productBatchesRefsTable(db),
+                      managerFromTypedResult: (p0) => $$ProductsTableReferences(
+                        db,
+                        table,
+                        p0,
+                      ).productBatchesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'product_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
         ),
       );
 }
@@ -11604,9 +12209,352 @@ typedef $$ProductsTableProcessedTableManager =
       $$ProductsTableAnnotationComposer,
       $$ProductsTableCreateCompanionBuilder,
       $$ProductsTableUpdateCompanionBuilder,
-      (Product, BaseReferences<_$AppDatabase, $ProductsTable, Product>),
+      (Product, $$ProductsTableReferences),
       Product,
-      PrefetchHooks Function()
+      PrefetchHooks Function({bool productBatchesRefs})
+    >;
+typedef $$ProductBatchesTableCreateCompanionBuilder =
+    ProductBatchesCompanion Function({
+      required String id,
+      required String productId,
+      Value<String?> batchNo,
+      required DateTime expiry,
+      Value<int?> quantity,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$ProductBatchesTableUpdateCompanionBuilder =
+    ProductBatchesCompanion Function({
+      Value<String> id,
+      Value<String> productId,
+      Value<String?> batchNo,
+      Value<DateTime> expiry,
+      Value<int?> quantity,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$ProductBatchesTableReferences
+    extends BaseReferences<_$AppDatabase, $ProductBatchesTable, ProductBatche> {
+  $$ProductBatchesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ProductsTable _productIdTable(_$AppDatabase db) =>
+      db.products.createAlias('product_batches__product_id__products__id');
+
+  $$ProductsTableProcessedTableManager get productId {
+    final $_column = $_itemColumn<String>('product_id')!;
+
+    final manager = $$ProductsTableTableManager(
+      $_db,
+      $_db.products,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_productIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ProductBatchesTableFilterComposer
+    extends Composer<_$AppDatabase, $ProductBatchesTable> {
+  $$ProductBatchesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get batchNo => $composableBuilder(
+    column: $table.batchNo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get expiry => $composableBuilder(
+    column: $table.expiry,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quantity => $composableBuilder(
+    column: $table.quantity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProductsTableFilterComposer get productId {
+    final $$ProductsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableFilterComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProductBatchesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ProductBatchesTable> {
+  $$ProductBatchesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get batchNo => $composableBuilder(
+    column: $table.batchNo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get expiry => $composableBuilder(
+    column: $table.expiry,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quantity => $composableBuilder(
+    column: $table.quantity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProductsTableOrderingComposer get productId {
+    final $$ProductsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableOrderingComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProductBatchesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProductBatchesTable> {
+  $$ProductBatchesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get batchNo =>
+      $composableBuilder(column: $table.batchNo, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get expiry =>
+      $composableBuilder(column: $table.expiry, builder: (column) => column);
+
+  GeneratedColumn<int> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$ProductsTableAnnotationComposer get productId {
+    final $$ProductsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProductBatchesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProductBatchesTable,
+          ProductBatche,
+          $$ProductBatchesTableFilterComposer,
+          $$ProductBatchesTableOrderingComposer,
+          $$ProductBatchesTableAnnotationComposer,
+          $$ProductBatchesTableCreateCompanionBuilder,
+          $$ProductBatchesTableUpdateCompanionBuilder,
+          (ProductBatche, $$ProductBatchesTableReferences),
+          ProductBatche,
+          PrefetchHooks Function({bool productId})
+        > {
+  $$ProductBatchesTableTableManager(
+    _$AppDatabase db,
+    $ProductBatchesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProductBatchesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProductBatchesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProductBatchesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> productId = const Value.absent(),
+                Value<String?> batchNo = const Value.absent(),
+                Value<DateTime> expiry = const Value.absent(),
+                Value<int?> quantity = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProductBatchesCompanion(
+                id: id,
+                productId: productId,
+                batchNo: batchNo,
+                expiry: expiry,
+                quantity: quantity,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String productId,
+                Value<String?> batchNo = const Value.absent(),
+                required DateTime expiry,
+                Value<int?> quantity = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ProductBatchesCompanion.insert(
+                id: id,
+                productId: productId,
+                batchNo: batchNo,
+                expiry: expiry,
+                quantity: quantity,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProductBatchesTable, ProductBatche>(table),
+                  $$ProductBatchesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({productId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (productId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.productId,
+                                referencedTable: $$ProductBatchesTableReferences
+                                    ._productIdTable(db),
+                                referencedColumn:
+                                    $$ProductBatchesTableReferences
+                                        ._productIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ProductBatchesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProductBatchesTable,
+      ProductBatche,
+      $$ProductBatchesTableFilterComposer,
+      $$ProductBatchesTableOrderingComposer,
+      $$ProductBatchesTableAnnotationComposer,
+      $$ProductBatchesTableCreateCompanionBuilder,
+      $$ProductBatchesTableUpdateCompanionBuilder,
+      (ProductBatche, $$ProductBatchesTableReferences),
+      ProductBatche,
+      PrefetchHooks Function({bool productId})
     >;
 typedef $$PrintJobsTableCreateCompanionBuilder =
     PrintJobsCompanion Function({
@@ -13588,6 +14536,8 @@ class $AppDatabaseManager {
       $$DataRecordsTableTableManager(_db, _db.dataRecords);
   $$ProductsTableTableManager get products =>
       $$ProductsTableTableManager(_db, _db.products);
+  $$ProductBatchesTableTableManager get productBatches =>
+      $$ProductBatchesTableTableManager(_db, _db.productBatches);
   $$PrintJobsTableTableManager get printJobs =>
       $$PrintJobsTableTableManager(_db, _db.printJobs);
   $$PrintJobItemsTableTableManager get printJobItems =>

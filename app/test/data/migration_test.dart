@@ -15,7 +15,7 @@ void main() {
       "dpi, max_width_dots, is_default) VALUES ('p1','TLP','TLP 2844','epl2','usb','{}',203,832,0)",
     );
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     final p = await db.select(db.printers).getSingle();
     expect(p.imageMemoryBytes, 262144);
     expect(p.verifiedAt, isNull);
@@ -38,7 +38,7 @@ void main() {
         "VALUES ('pp1','p1','50x25','gap',50000,25000,3000,3,8,'topFirst',0,0)",
       );
       final db = AppDatabase(schema.newConnection());
-      await verifier.migrateAndValidate(db, 4);
+      await verifier.migrateAndValidate(db, 5);
       final p = await db.select(db.printers).getSingle();
       expect(
         (p.verifiedAt, p.detectedAs, p.imageMemoryBytes, p.isDefault),
@@ -57,10 +57,34 @@ void main() {
       "VALUES ('pr1','A1','أرز',2450,'SAR','6281007031233','manual')",
     );
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     final p = await db.select(db.products).getSingle();
     expect((p.nameAr, p.priceMinor, p.barcode), ('أرز', 2450, '6281007031233'));
     expect((p.expiryDays, p.notes, p.imageAssetId, p.updatedAt), (null, null, null, null));
+    await db.close();
+  });
+
+  test('v4 -> v5 adds default template, batches table and gallery categories', () async {
+    final schema = await verifier.schemaAt(4);
+    schema.rawDatabase.execute(
+      "INSERT INTO products (id, sku, name_ar, price_minor, currency, source) "
+      "VALUES ('pr1','A1','تمر',3000,'SAR','manual')",
+    );
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 5);
+    final p = await db.select(db.products).getSingle();
+    expect((p.nameAr, p.defaultTemplateId), ('تمر', null));
+    await db.into(db.productBatches).insert(
+      ProductBatchesCompanion.insert(
+        id: 'b1',
+        productId: 'pr1',
+        expiry: DateTime(2027, 1, 31),
+        createdAt: DateTime(2026, 12, 18),
+      ),
+    );
+    expect(await db.select(db.productBatches).get(), hasLength(1));
+    final cats = await db.select(db.templateCategories).get();
+    expect(cats.map((c) => c.key), containsAll(['food', 'scale', 'gs1', 'price']));
     await db.close();
   });
 }

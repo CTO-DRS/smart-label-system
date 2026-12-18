@@ -33,7 +33,7 @@ void main() {
     );
   });
 
-  test('seeds the six template categories idempotently', () async {
+  test('seeds the catalog and gallery template categories idempotently', () async {
     await db.seedTemplateCategories();
     final cats = await db.select(db.templateCategories).get();
     expect(cats.map((c) => c.key).toSet(), {
@@ -43,6 +43,14 @@ void main() {
       'barcode',
       'shipping',
       'shelf',
+      'food',
+      'pharmacy',
+      'asset',
+      'scale',
+      'jewelry',
+      'clothing',
+      'menu',
+      'gs1',
     });
   });
 

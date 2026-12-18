@@ -25,6 +25,7 @@ class ProductRepository {
     expiryDays: r.expiryDays,
     notes: r.notes,
     imageAssetId: r.imageAssetId,
+    defaultTemplateId: r.defaultTemplateId,
   );
 
   ProductsCompanion _row(ProductRecord p, String id) => ProductsCompanion.insert(
@@ -38,6 +39,7 @@ class ProductRepository {
     expiryDays: Value(p.expiryDays),
     notes: Value(p.notes),
     imageAssetId: Value(p.imageAssetId),
+    defaultTemplateId: Value(p.defaultTemplateId),
     updatedAt: Value(_now()),
   );
 
@@ -89,6 +91,14 @@ class ProductRepository {
     });
     await _audit.append('product.import', 'product', null, {'rows': ps.length});
     return ps.length;
+  }
+
+  /// Links [productId] to a built-in template (null clears it).
+  Future<void> setDefaultTemplate(String productId, String? templateId) async {
+    await (_db.update(_db.products)..where((t) => t.id.equals(productId))).write(
+      ProductsCompanion(defaultTemplateId: Value(templateId), updatedAt: Value(_now())),
+    );
+    await _audit.append('product.template', 'product', productId, {'template': templateId});
   }
 
   Future<void> delete(Iterable<String> ids) async {

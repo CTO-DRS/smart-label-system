@@ -163,6 +163,24 @@ class Products extends Table {
   TextColumn get imageAssetId => text().nullable()();
   DateTimeColumn get updatedAt => dateTime().nullable()();
 
+  /// Schema v5 (0.5.0): built-in template (catalog or gallery id) used when
+  /// printing this product from the library.
+  TextColumn get defaultTemplateId => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Schema v5 (0.5.0): product batches with an expiry date (expiry alerts,
+/// GS1 (17)/(10) prefill). Dates are stored as local midnight.
+class ProductBatches extends Table {
+  TextColumn get id => text()();
+  TextColumn get productId => text().references(Products, #id, onDelete: KeyAction.cascade)();
+  TextColumn get batchNo => text().nullable()();
+  DateTimeColumn get expiry => dateTime()();
+  IntColumn get quantity => integer().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+
   @override
   Set<Column> get primaryKey => {id};
 }

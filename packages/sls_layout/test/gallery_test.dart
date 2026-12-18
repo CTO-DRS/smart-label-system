@@ -77,4 +77,15 @@ void main() {
     expect(FormatPipeline.tryParse('gs1date')!.apply('270600'), '270600');
     expect(FormatPipeline.tryParse('gtin14')!.apply('6281007031233'), '06281007031233');
   });
+
+  test('prefill fills known fields only and keeps bindings', () {
+    final d = TemplateGallery.byId('g_food_58x40')!.instantiate(id: 'x');
+    final out = MergeEngine.prefill(d, {'name_ar': 'لبن', 'price': '4.5'});
+    final texts = out.elements.whereType<TextElement>().toList();
+    expect(texts.firstWhere((e) => e.binding?.field == 'name_ar').text, 'لبن');
+    expect(texts.firstWhere((e) => e.binding?.field == 'price').text, '4.50 ر.س');
+    final batch = texts.firstWhere((e) => e.binding?.field == 'batch');
+    expect(batch.text, 'التشغيلة: L2401');
+    expect(batch.binding, isNotNull);
+  });
 }

@@ -25,6 +25,7 @@ part 'database.g.dart';
     DataSources,
     DataRecords,
     Products,
+    ProductBatches,
     PrintJobs,
     PrintJobItems,
     AuditLog,
@@ -37,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -67,6 +68,14 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(products, products.updatedAt);
         await customStatement(_productIndexes);
       }
+      if (from < 5) {
+        // 0.5.0: default template per product, batches with expiry, the
+        // gallery's template categories.
+        await m.addColumn(products, products.defaultTemplateId);
+        await m.createTable(productBatches);
+        await customStatement(_batchIndexes);
+        await seedTemplateCategories();
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -87,8 +96,12 @@ class AppDatabase extends _$AppDatabase {
   static const _productIndexes =
       'CREATE INDEX IF NOT EXISTS idx_products_barcode ON products (barcode)';
 
+  static const _batchIndexes =
+      'CREATE INDEX IF NOT EXISTS idx_batches_expiry ON product_batches (expiry)';
+
   Future<void> _createIndexes() async {
     await customStatement(_productIndexes);
+    await customStatement(_batchIndexes);
     await customStatement(
       'CREATE INDEX IF NOT EXISTS idx_designs_updated ON designs (deleted_at, updated_at)',
     );
@@ -104,7 +117,7 @@ class AppDatabase extends _$AppDatabase {
   Future<void> seedTemplateCategories() async {
     await batch((b) {
       b.insertAll(templateCategories, [
-        for (final c in TemplateCatalog.categories)
+        for (final c in {...TemplateCatalog.categories, ...TemplateGallery.categories})
           TemplateCategoriesCompanion.insert(
             id: 'cat_${c.key}',
             key: c.key,

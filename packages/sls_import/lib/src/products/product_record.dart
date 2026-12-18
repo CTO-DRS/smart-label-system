@@ -15,6 +15,7 @@ class ProductRecord {
     this.expiryDays,
     this.notes,
     this.imageAssetId,
+    this.defaultTemplateId,
   });
 
   final String id;
@@ -30,7 +31,10 @@ class ProductRecord {
   final String? notes;
   final String? imageAssetId;
 
-  ProductRecord copyWith({String? id, String? sku}) => ProductRecord(
+  /// Built-in template printed from the library (0.5.0), or null.
+  final String? defaultTemplateId;
+
+  ProductRecord copyWith({String? id, String? sku, String? defaultTemplateId}) => ProductRecord(
     id: id ?? this.id,
     name: name,
     sku: sku ?? this.sku,
@@ -41,6 +45,7 @@ class ProductRecord {
     expiryDays: expiryDays,
     notes: notes,
     imageAssetId: imageAssetId,
+    defaultTemplateId: defaultTemplateId ?? this.defaultTemplateId,
   );
 
   /// `12.50` from 1250 minor units.
@@ -82,7 +87,8 @@ class ProductRecord {
       other.unit == unit &&
       other.expiryDays == expiryDays &&
       other.notes == notes &&
-      other.imageAssetId == imageAssetId;
+      other.imageAssetId == imageAssetId &&
+      other.defaultTemplateId == defaultTemplateId;
 
   @override
   int get hashCode => Object.hash(id, name, sku, barcode, priceMinor, currency, unit, expiryDays);

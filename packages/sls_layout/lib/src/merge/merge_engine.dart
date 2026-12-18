@@ -118,6 +118,29 @@ abstract final class MergeEngine {
     ];
   }
 
+  /// Fills only the elements whose bound field is in [record] (or is a
+  /// system field); every other element keeps its sample content. Bindings
+  /// stay, so the result still works as a batch template. Used to print a
+  /// built-in template for one product (0.5.0).
+  static LabelDocument prefill(
+    LabelDocument template,
+    Map<String, Object?> record, {
+    MergeContext? context,
+  }) {
+    final merged = merge(template, record, context: context).document;
+    final byId = {for (final e in merged.elements) e.id: e};
+    return template.copyWith(
+      elements: [
+        for (final e in template.elements)
+          switch (e.binding?.field) {
+            final String f when MergeContext.isSystemField(f) || lookupField(record, f) != null =>
+              byId[e.id]!,
+            _ => e,
+          },
+      ],
+    );
+  }
+
   /// The text/data a variable element carries in the template.
   static String contentOf(LabelElement e) => switch (e) {
     TextElement() => e.text,
