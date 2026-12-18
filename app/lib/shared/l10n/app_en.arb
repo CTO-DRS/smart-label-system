@@ -600,5 +600,22 @@
   "lanRevokeAll": "Revoke all",
   "lanRevokeConfirm": "«{name}» will need the PIN again to print on this PC.",
   "lanErrOldClient": "This phone runs an older app version. Update the app on the phone, then enter the PIN again.",
-  "lanSecurityNote": "Every request is signed with the phone's own key (HMAC); replayed or changed requests are refused. The connection itself is not encrypted: use it on the shop's private network only."
+  "lanSecurityNote": "Every request is signed with the phone's own key (HMAC); replayed or changed requests are refused. The connection itself is not encrypted: use it on the shop's private network only.",
+  "updateSection": "Updates",
+  "updateSwitch": "Check for a new version",
+  "updateSwitchNote": "Off by default. When on, it asks GitHub at most once a day at launch and sends nothing about you. Nothing is downloaded or installed automatically.",
+  "updateCheckNow": "Check now",
+  "updateChecking": "Checking…",
+  "updateCurrent": "Current version: {version}",
+  "updateUpToDate": "You have the latest version.",
+  "updateFailed": "Could not check now (offline?). It will try again tomorrow.",
+  "updateAvailable": "New version: {version}",
+  "updatePrerelease": "pre-release",
+  "updateNotes": "What's new",
+  "updateDownload": "Download {file}",
+  "updateDownloadSize": "Size: {mb} MB",
+  "updateReleasePage": "Release page",
+  "updateNoAsset": "No file for this device in this release; open the release page.",
+  "updateInstallNote": "After downloading, open the file yourself to install it. Compare its hash with SHA256SUMS.txt on the release page.",
+  "updateLastCheck": "Last check: {date}"
 }

@@ -3698,6 +3698,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'كل طلب موقَّع بمفتاح خاص بالهاتف (HMAC) ولا يُقبل طلب مكرر أو معدَّل، لكن الاتصال نفسه غير مشفّر: استخدمه على شبكة المحل الخاصة فقط.'**
   String get lanSecurityNote;
+
+  /// No description provided for @updateSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحديثات'**
+  String get updateSection;
+
+  /// No description provided for @updateSwitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقّق من وجود إصدار جديد'**
+  String get updateSwitch;
+
+  /// No description provided for @updateSwitchNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف افتراضياً. عند التفعيل يسأل GitHub مرة واحدة يومياً على الأكثر عند فتح التطبيق، ولا يُرسل شيئاً عنك. لا يُنزَّل أي تحديث ولا يُثبَّت تلقائياً.'**
+  String get updateSwitchNote;
+
+  /// No description provided for @updateCheckNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقّق الآن'**
+  String get updateCheckNow;
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحقق…'**
+  String get updateChecking;
+
+  /// No description provided for @updateCurrent.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار الحالي: {version}'**
+  String updateCurrent(String version);
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك أحدث إصدار.'**
+  String get updateUpToDate;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر التحقق الآن (لا اتصال بالإنترنت؟). سيحاول مرة أخرى غداً.'**
+  String get updateFailed;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار جديد: {version}'**
+  String updateAvailable(String version);
+
+  /// No description provided for @updatePrerelease.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجريبي'**
+  String get updatePrerelease;
+
+  /// No description provided for @updateNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الجديد'**
+  String get updateNotes;
+
+  /// No description provided for @updateDownload.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنزيل {file}'**
+  String updateDownload(String file);
+
+  /// No description provided for @updateDownloadSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحجم: {mb} ميغابايت'**
+  String updateDownloadSize(String mb);
+
+  /// No description provided for @updateReleasePage.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة الإصدار'**
+  String get updateReleasePage;
+
+  /// No description provided for @updateNoAsset.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد ملف مناسب لهذا الجهاز في هذا الإصدار؛ افتح صفحة الإصدار.'**
+  String get updateNoAsset;
+
+  /// No description provided for @updateInstallNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد التنزيل افتح الملف بنفسك لتثبيته. قارن بصمته مع SHA256SUMS.txt في صفحة الإصدار.'**
+  String get updateInstallNote;
+
+  /// No description provided for @updateLastCheck.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تحقق: {date}'**
+  String updateLastCheck(String date);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

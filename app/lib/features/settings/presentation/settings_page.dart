@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../update/update_section.dart';
 import '../../lan/application/lan_providers.dart';
 import '../../lan/presentation/lan_host_section.dart';
 import '../../../app/app_settings.dart';
@@ -123,6 +124,9 @@ class SettingsPage extends ConsumerWidget {
                           const SizedBox(height: SlsSpace.sm),
                           SelectableText(l.backupFolder(root), style: t.bodySmall),
                         ],
+                      ]),
+                      group(Icons.system_update_alt_rounded, l.updateSection, [
+                        const UpdateSection(),
                       ]),
                       group(Icons.info_outline_rounded, l.about, [
                         Row(

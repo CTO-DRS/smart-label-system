@@ -1257,5 +1257,57 @@
     }
   },
   "lanErrOldClient": "هذا الهاتف يستخدم إصداراً أقدم من التطبيق. حدّث التطبيق على الهاتف ثم أدخل الرمز السري من جديد.",
-  "lanSecurityNote": "كل طلب موقَّع بمفتاح خاص بالهاتف (HMAC) ولا يُقبل طلب مكرر أو معدَّل، لكن الاتصال نفسه غير مشفّر: استخدمه على شبكة المحل الخاصة فقط."
+  "lanSecurityNote": "كل طلب موقَّع بمفتاح خاص بالهاتف (HMAC) ولا يُقبل طلب مكرر أو معدَّل، لكن الاتصال نفسه غير مشفّر: استخدمه على شبكة المحل الخاصة فقط.",
+  "updateSection": "التحديثات",
+  "updateSwitch": "تحقّق من وجود إصدار جديد",
+  "updateSwitchNote": "متوقف افتراضياً. عند التفعيل يسأل GitHub مرة واحدة يومياً على الأكثر عند فتح التطبيق، ولا يُرسل شيئاً عنك. لا يُنزَّل أي تحديث ولا يُثبَّت تلقائياً.",
+  "updateCheckNow": "تحقّق الآن",
+  "updateChecking": "جارٍ التحقق…",
+  "updateCurrent": "الإصدار الحالي: {version}",
+  "@updateCurrent": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateUpToDate": "لديك أحدث إصدار.",
+  "updateFailed": "تعذّر التحقق الآن (لا اتصال بالإنترنت؟). سيحاول مرة أخرى غداً.",
+  "updateAvailable": "إصدار جديد: {version}",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updatePrerelease": "تجريبي",
+  "updateNotes": "ما الجديد",
+  "updateDownload": "تنزيل {file}",
+  "@updateDownload": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadSize": "الحجم: {mb} ميغابايت",
+  "@updateDownloadSize": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "updateReleasePage": "صفحة الإصدار",
+  "updateNoAsset": "لا يوجد ملف مناسب لهذا الجهاز في هذا الإصدار؛ افتح صفحة الإصدار.",
+  "updateInstallNote": "بعد التنزيل افتح الملف بنفسك لتثبيته. قارن بصمته مع SHA256SUMS.txt في صفحة الإصدار.",
+  "updateLastCheck": "آخر تحقق: {date}",
+  "@updateLastCheck": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

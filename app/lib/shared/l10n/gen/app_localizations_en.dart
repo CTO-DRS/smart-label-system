@@ -2002,4 +2002,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lanSecurityNote =>
       'Every request is signed with the phone\'s own key (HMAC); replayed or changed requests are refused. The connection itself is not encrypted: use it on the shop\'s private network only.';
+
+  @override
+  String get updateSection => 'Updates';
+
+  @override
+  String get updateSwitch => 'Check for a new version';
+
+  @override
+  String get updateSwitchNote =>
+      'Off by default. When on, it asks GitHub at most once a day at launch and sends nothing about you. Nothing is downloaded or installed automatically.';
+
+  @override
+  String get updateCheckNow => 'Check now';
+
+  @override
+  String get updateChecking => 'Checking…';
+
+  @override
+  String updateCurrent(String version) {
+    return 'Current version: $version';
+  }
+
+  @override
+  String get updateUpToDate => 'You have the latest version.';
+
+  @override
+  String get updateFailed => 'Could not check now (offline?). It will try again tomorrow.';
+
+  @override
+  String updateAvailable(String version) {
+    return 'New version: $version';
+  }
+
+  @override
+  String get updatePrerelease => 'pre-release';
+
+  @override
+  String get updateNotes => 'What\'s new';
+
+  @override
+  String updateDownload(String file) {
+    return 'Download $file';
+  }
+
+  @override
+  String updateDownloadSize(String mb) {
+    return 'Size: $mb MB';
+  }
+
+  @override
+  String get updateReleasePage => 'Release page';
+
+  @override
+  String get updateNoAsset => 'No file for this device in this release; open the release page.';
+
+  @override
+  String get updateInstallNote =>
+      'After downloading, open the file yourself to install it. Compare its hash with SHA256SUMS.txt on the release page.';
+
+  @override
+  String updateLastCheck(String date) {
+    return 'Last check: $date';
+  }
 }

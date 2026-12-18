@@ -2003,4 +2003,67 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get lanSecurityNote =>
       'كل طلب موقَّع بمفتاح خاص بالهاتف (HMAC) ولا يُقبل طلب مكرر أو معدَّل، لكن الاتصال نفسه غير مشفّر: استخدمه على شبكة المحل الخاصة فقط.';
+
+  @override
+  String get updateSection => 'التحديثات';
+
+  @override
+  String get updateSwitch => 'تحقّق من وجود إصدار جديد';
+
+  @override
+  String get updateSwitchNote =>
+      'متوقف افتراضياً. عند التفعيل يسأل GitHub مرة واحدة يومياً على الأكثر عند فتح التطبيق، ولا يُرسل شيئاً عنك. لا يُنزَّل أي تحديث ولا يُثبَّت تلقائياً.';
+
+  @override
+  String get updateCheckNow => 'تحقّق الآن';
+
+  @override
+  String get updateChecking => 'جارٍ التحقق…';
+
+  @override
+  String updateCurrent(String version) {
+    return 'الإصدار الحالي: $version';
+  }
+
+  @override
+  String get updateUpToDate => 'لديك أحدث إصدار.';
+
+  @override
+  String get updateFailed => 'تعذّر التحقق الآن (لا اتصال بالإنترنت؟). سيحاول مرة أخرى غداً.';
+
+  @override
+  String updateAvailable(String version) {
+    return 'إصدار جديد: $version';
+  }
+
+  @override
+  String get updatePrerelease => 'تجريبي';
+
+  @override
+  String get updateNotes => 'ما الجديد';
+
+  @override
+  String updateDownload(String file) {
+    return 'تنزيل $file';
+  }
+
+  @override
+  String updateDownloadSize(String mb) {
+    return 'الحجم: $mb ميغابايت';
+  }
+
+  @override
+  String get updateReleasePage => 'صفحة الإصدار';
+
+  @override
+  String get updateNoAsset => 'لا يوجد ملف مناسب لهذا الجهاز في هذا الإصدار؛ افتح صفحة الإصدار.';
+
+  @override
+  String get updateInstallNote =>
+      'بعد التنزيل افتح الملف بنفسك لتثبيته. قارن بصمته مع SHA256SUMS.txt في صفحة الإصدار.';
+
+  @override
+  String updateLastCheck(String date) {
+    return 'آخر تحقق: $date';
+  }
 }
