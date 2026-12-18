@@ -7,9 +7,11 @@ import 'package:sls_lan/sls_lan.dart';
 
 import '../../../app/providers.dart';
 import '../../../data/repositories/settings_repository.dart';
+import '../../../shared/secure/secret_store.dart';
 import '../../printing/application/printing_providers.dart';
 import '../../printing/application/transport_factory.dart' as tf;
 import 'lan_job_printer.dart';
+import 'lan_trust_store.dart';
 
 /// «مضيف طباعة» exists on Windows only (the PC with the printers).
 final lanHostSupportedProvider = Provider<bool>((ref) => Platform.isWindows);
@@ -37,6 +39,7 @@ class LanHostState {
     this.addresses = const [],
     this.log = const [],
     this.paired = 0,
+    this.devices = const [],
     this.error,
   });
   final bool loaded, enabled, running;
@@ -45,6 +48,9 @@ class LanHostState {
   final List<String> addresses;
   final List<LanJobRecord> log;
   final int paired;
+
+  /// Phones that may print without a PIN, newest first.
+  final List<TrustedDevice> devices;
 
   /// Why the server did not start (port in use…), shown under the switch.
   final String? error;
@@ -59,6 +65,11 @@ class LanHostState {
 class LanHostController extends Notifier<LanHostState> {
   LanHost? _host;
   StreamSubscription<void>? _sub;
+  final _registry = DeviceRegistry();
+  Set<String> _savedIds = {};
+
+  LanTrustStore get _trust =>
+      LanTrustStore(ref.read(settingsRepositoryProvider), ref.read(secretStoreProvider));
 
   @override
   LanHostState build() {
@@ -75,7 +86,18 @@ class LanHostController extends Notifier<LanHostState> {
   Future<void> _load() async {
     final on = await _repo.readBool(SettingsRepository.lanHost) ?? false;
     final port = await _repo.read(SettingsRepository.lanPort);
-    state = LanHostState(loaded: true, port: port is int ? port : lanDefaultPort);
+    await _trust.loadInto(_registry);
+    _savedIds = {for (final d in _registry.devices) d.id};
+    _registry.onChanged = () {
+      unawaited(_persist());
+      _refresh(force: true);
+    };
+    state = LanHostState(
+      loaded: true,
+      port: port is int ? port : lanDefaultPort,
+      devices: _devices,
+      paired: _registry.count,
+    );
     if (on) await setEnabled(true);
   }
 
@@ -85,8 +107,29 @@ class LanHostController extends Notifier<LanHostState> {
       await _start();
     } else {
       await _stop();
-      state = LanHostState(loaded: true, port: state.port);
+      state = LanHostState(
+        loaded: true,
+        port: state.port,
+        devices: _devices,
+        paired: _registry.count,
+      );
     }
+  }
+
+  List<TrustedDevice> get _devices =>
+      _registry.devices.toList()..sort((a, b) => b.pairedAt.compareTo(a.pairedAt));
+
+  Future<void> _persist() async {
+    await _trust.save(_registry, _savedIds);
+    _savedIds = {for (final d in _registry.devices) d.id};
+  }
+
+  /// Ends trust in one phone, or in all of them with `null`; that phone
+  /// needs the PIN again.
+  Future<void> revoke([String? deviceId]) async {
+    deviceId == null ? _registry.revokeAll() : _registry.revoke(deviceId);
+    await _persist();
+    _refresh(force: true);
   }
 
   Future<void> setPort(int port) async {
@@ -94,7 +137,7 @@ class LanHostController extends Notifier<LanHostState> {
     await _repo.write(SettingsRepository.lanPort, port);
     final wasOn = state.enabled;
     await _stop();
-    state = LanHostState(loaded: true, port: port);
+    state = LanHostState(loaded: true, port: port, devices: _devices, paired: _registry.count);
     if (wasOn) await _start();
   }
 
@@ -106,6 +149,7 @@ class LanHostController extends Notifier<LanHostState> {
   Future<void> _start() async {
     await _stop();
     final host = LanHost(
+      registry: _registry,
       name: Platform.localHostname,
       delegate: LanJobPrinter(
         printersRepo: ref.read(printerRepositoryProvider),
@@ -117,7 +161,14 @@ class LanHostController extends Notifier<LanHostState> {
     try {
       await ref.read(lanBindProvider)(host, state.port);
     } on Object catch (e) {
-      state = LanHostState(loaded: true, enabled: true, port: state.port, error: '$e');
+      state = LanHostState(
+        loaded: true,
+        enabled: true,
+        port: state.port,
+        devices: _devices,
+        paired: _registry.count,
+        error: '$e',
+      );
       return;
     }
     _host = host;
@@ -130,6 +181,8 @@ class LanHostController extends Notifier<LanHostState> {
       port: state.port,
       pin: host.pin,
       addresses: addresses,
+      devices: _devices,
+      paired: _registry.count,
     );
   }
 
@@ -140,9 +193,19 @@ class LanHostController extends Notifier<LanHostState> {
     _host = null;
   }
 
-  void _refresh() {
+  void _refresh({bool force = false}) {
     final h = _host;
-    if (h == null) return;
+    if (h == null) {
+      if (force) {
+        state = LanHostState(
+          loaded: true,
+          port: state.port,
+          devices: _devices,
+          paired: _registry.count,
+        );
+      }
+      return;
+    }
     state = LanHostState(
       loaded: true,
       enabled: true,
@@ -152,6 +215,7 @@ class LanHostController extends Notifier<LanHostState> {
       addresses: state.addresses,
       log: h.log,
       paired: h.pairedDevices,
+      devices: _devices,
     );
   }
 

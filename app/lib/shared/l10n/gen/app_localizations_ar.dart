@@ -1575,7 +1575,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر الوصول إلى الحاسوب. تأكد أن الجهازين على نفس الشبكة وأن مضيف الطباعة مفعّل.';
 
   @override
-  String get lanErrUnauthorized => 'انتهى الاقتران. أدخل الرمز السري من جديد.';
+  String get lanErrUnauthorized =>
+      'أُلغيت الثقة بهذا الهاتف أو انتهى الاقتران. أدخل الرمز السري من جديد.';
 
   @override
   String get lanErrTooWide => 'الملصق أعرض من رأس هذه الطابعة.';
@@ -1615,7 +1616,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String lanPaired(String count) {
-    return 'هواتف مقترنة: $count';
+    return 'هواتف موثوقة: $count';
   }
 
   @override
@@ -1962,4 +1963,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get queueAppStopped => 'توقّف التطبيق أثناء الإرسال.';
+
+  @override
+  String get lanTrustedTitle => 'الأجهزة الموثوقة';
+
+  @override
+  String get lanTrustedNone =>
+      'لا توجد هواتف موثوقة بعد. يصبح الهاتف موثوقاً بعد إدخال الرمز السري مرة واحدة.';
+
+  @override
+  String get lanTrustedNote =>
+      'الهاتف الموثوق يطبع دون رمز سري حتى بعد إعادة تشغيل الحاسوب أو تغيير الرمز. ألغِ الثقة بأي هاتف لا تعرفه أو لم تعد تستخدمه.';
+
+  @override
+  String lanTrustedSince(String date) {
+    return 'موثوق منذ $date';
+  }
+
+  @override
+  String lanLastSeen(String date) {
+    return 'آخر طلب $date';
+  }
+
+  @override
+  String get lanRevoke => 'إلغاء الثقة';
+
+  @override
+  String get lanRevokeAll => 'إلغاء الثقة بالكل';
+
+  @override
+  String lanRevokeConfirm(String name) {
+    return 'سيحتاج «$name» إلى الرمز السري من جديد ليطبع على هذا الحاسوب.';
+  }
+
+  @override
+  String get lanErrOldClient =>
+      'هذا الهاتف يستخدم إصداراً أقدم من التطبيق. حدّث التطبيق على الهاتف ثم أدخل الرمز السري من جديد.';
+
+  @override
+  String get lanSecurityNote =>
+      'كل طلب موقَّع بمفتاح خاص بالهاتف (HMAC) ولا يُقبل طلب مكرر أو معدَّل، لكن الاتصال نفسه غير مشفّر: استخدمه على شبكة المحل الخاصة فقط.';
 }

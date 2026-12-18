@@ -1576,7 +1576,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Can\'t reach the PC. Check both are on the same network and the print host is on.';
 
   @override
-  String get lanErrUnauthorized => 'Pairing expired. Enter the PIN again.';
+  String get lanErrUnauthorized => 'This phone is no longer trusted. Enter the PIN again.';
 
   @override
   String get lanErrTooWide => 'The label is wider than this printer\'s head.';
@@ -1615,7 +1615,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lanPaired(String count) {
-    return 'Paired phones: $count';
+    return 'Trusted phones: $count';
   }
 
   @override
@@ -1962,4 +1962,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get queueAppStopped => 'The app stopped while sending.';
+
+  @override
+  String get lanTrustedTitle => 'Trusted phones';
+
+  @override
+  String get lanTrustedNone =>
+      'No trusted phones yet. A phone becomes trusted after entering the PIN once.';
+
+  @override
+  String get lanTrustedNote =>
+      'A trusted phone prints without the PIN, even after a restart or a new PIN. Revoke any phone you do not know or no longer use.';
+
+  @override
+  String lanTrustedSince(String date) {
+    return 'Trusted since $date';
+  }
+
+  @override
+  String lanLastSeen(String date) {
+    return 'Last request $date';
+  }
+
+  @override
+  String get lanRevoke => 'Revoke';
+
+  @override
+  String get lanRevokeAll => 'Revoke all';
+
+  @override
+  String lanRevokeConfirm(String name) {
+    return '«$name» will need the PIN again to print on this PC.';
+  }
+
+  @override
+  String get lanErrOldClient =>
+      'This phone runs an older app version. Update the app on the phone, then enter the PIN again.';
+
+  @override
+  String get lanSecurityNote =>
+      'Every request is signed with the phone\'s own key (HMAC); replayed or changed requests are refused. The connection itself is not encrypted: use it on the shop\'s private network only.';
 }

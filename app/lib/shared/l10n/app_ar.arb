@@ -893,7 +893,7 @@
   "lanErrLocked": "محاولات خاطئة كثيرة. انتظر ٥ دقائق ثم حاول.",
   "lanErrRateLimited": "طلبات كثيرة. انتظر دقيقة.",
   "lanErrUnreachable": "تعذّر الوصول إلى الحاسوب. تأكد أن الجهازين على نفس الشبكة وأن مضيف الطباعة مفعّل.",
-  "lanErrUnauthorized": "انتهى الاقتران. أدخل الرمز السري من جديد.",
+  "lanErrUnauthorized": "أُلغيت الثقة بهذا الهاتف أو انتهى الاقتران. أدخل الرمز السري من جديد.",
   "lanErrTooWide": "الملصق أعرض من رأس هذه الطابعة.",
   "lanErrPrint": "فشلت الطباعة على الحاسوب: {detail}",
   "@lanErrPrint": {
@@ -918,7 +918,7 @@
   "lanHostPin": "الرمز السري",
   "lanNewPin": "رمز جديد",
   "lanScanFromPhone": "من الهاتف: الطباعة ← اطبع عبر الحاسوب ← امسح الرمز.",
-  "lanPaired": "هواتف مقترنة: {count}",
+  "lanPaired": "هواتف موثوقة: {count}",
   "@lanPaired": {
     "placeholders": {
       "count": {
@@ -1226,5 +1226,36 @@
       }
     }
   },
-  "queueAppStopped": "توقّف التطبيق أثناء الإرسال."
+  "queueAppStopped": "توقّف التطبيق أثناء الإرسال.",
+  "lanTrustedTitle": "الأجهزة الموثوقة",
+  "lanTrustedNone": "لا توجد هواتف موثوقة بعد. يصبح الهاتف موثوقاً بعد إدخال الرمز السري مرة واحدة.",
+  "lanTrustedNote": "الهاتف الموثوق يطبع دون رمز سري حتى بعد إعادة تشغيل الحاسوب أو تغيير الرمز. ألغِ الثقة بأي هاتف لا تعرفه أو لم تعد تستخدمه.",
+  "lanTrustedSince": "موثوق منذ {date}",
+  "@lanTrustedSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lanLastSeen": "آخر طلب {date}",
+  "@lanLastSeen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lanRevoke": "إلغاء الثقة",
+  "lanRevokeAll": "إلغاء الثقة بالكل",
+  "lanRevokeConfirm": "سيحتاج «{name}» إلى الرمز السري من جديد ليطبع على هذا الحاسوب.",
+  "@lanRevokeConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lanErrOldClient": "هذا الهاتف يستخدم إصداراً أقدم من التطبيق. حدّث التطبيق على الهاتف ثم أدخل الرمز السري من جديد.",
+  "lanSecurityNote": "كل طلب موقَّع بمفتاح خاص بالهاتف (HMAC) ولا يُقبل طلب مكرر أو معدَّل، لكن الاتصال نفسه غير مشفّر: استخدمه على شبكة المحل الخاصة فقط."
 }

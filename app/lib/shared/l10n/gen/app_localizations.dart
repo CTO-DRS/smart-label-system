@@ -2988,7 +2988,7 @@ abstract class AppLocalizations {
   /// No description provided for @lanErrUnauthorized.
   ///
   /// In ar, this message translates to:
-  /// **'انتهى الاقتران. أدخل الرمز السري من جديد.'**
+  /// **'أُلغيت الثقة بهذا الهاتف أو انتهى الاقتران. أدخل الرمز السري من جديد.'**
   String get lanErrUnauthorized;
 
   /// No description provided for @lanErrTooWide.
@@ -3054,7 +3054,7 @@ abstract class AppLocalizations {
   /// No description provided for @lanPaired.
   ///
   /// In ar, this message translates to:
-  /// **'هواتف مقترنة: {count}'**
+  /// **'هواتف موثوقة: {count}'**
   String lanPaired(String count);
 
   /// No description provided for @lanJobLog.
@@ -3638,6 +3638,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'توقّف التطبيق أثناء الإرسال.'**
   String get queueAppStopped;
+
+  /// No description provided for @lanTrustedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجهزة الموثوقة'**
+  String get lanTrustedTitle;
+
+  /// No description provided for @lanTrustedNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد هواتف موثوقة بعد. يصبح الهاتف موثوقاً بعد إدخال الرمز السري مرة واحدة.'**
+  String get lanTrustedNone;
+
+  /// No description provided for @lanTrustedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهاتف الموثوق يطبع دون رمز سري حتى بعد إعادة تشغيل الحاسوب أو تغيير الرمز. ألغِ الثقة بأي هاتف لا تعرفه أو لم تعد تستخدمه.'**
+  String get lanTrustedNote;
+
+  /// No description provided for @lanTrustedSince.
+  ///
+  /// In ar, this message translates to:
+  /// **'موثوق منذ {date}'**
+  String lanTrustedSince(String date);
+
+  /// No description provided for @lanLastSeen.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر طلب {date}'**
+  String lanLastSeen(String date);
+
+  /// No description provided for @lanRevoke.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الثقة'**
+  String get lanRevoke;
+
+  /// No description provided for @lanRevokeAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الثقة بالكل'**
+  String get lanRevokeAll;
+
+  /// No description provided for @lanRevokeConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيحتاج «{name}» إلى الرمز السري من جديد ليطبع على هذا الحاسوب.'**
+  String lanRevokeConfirm(String name);
+
+  /// No description provided for @lanErrOldClient.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الهاتف يستخدم إصداراً أقدم من التطبيق. حدّث التطبيق على الهاتف ثم أدخل الرمز السري من جديد.'**
+  String get lanErrOldClient;
+
+  /// No description provided for @lanSecurityNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل طلب موقَّع بمفتاح خاص بالهاتف (HMAC) ولا يُقبل طلب مكرر أو معدَّل، لكن الاتصال نفسه غير مشفّر: استخدمه على شبكة المحل الخاصة فقط.'**
+  String get lanSecurityNote;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

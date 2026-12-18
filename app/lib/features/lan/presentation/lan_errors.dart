@@ -8,6 +8,7 @@ String lanErrorText(AppLocalizations l, LanException e) => switch (e.code) {
   LanError.locked => l.lanErrLocked,
   LanError.rateLimited => l.lanErrRateLimited,
   LanError.unauthorized => l.lanErrUnauthorized,
+  LanError.oldClient => l.lanErrOldClient,
   LanError.unknownPrinter => l.lanNoPrinters,
   LanError.printFailed => l.lanErrPrint(e.detail ?? ''),
   'too_wide' => l.lanErrTooWide,

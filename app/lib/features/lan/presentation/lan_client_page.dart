@@ -6,6 +6,7 @@ import 'package:sls_lan/sls_lan.dart';
 
 import '../../../app/providers.dart';
 import '../../../designsystem/tokens.dart';
+import '../../../shared/secure/secret_store.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../scan/barcode_scanner.dart';
 import '../application/lan_client_service.dart';
@@ -46,12 +47,16 @@ class _LanClientPageState extends ConsumerState<LanClientPage> {
 
   Future<void> _init() async {
     final doc = await ref.read(designRepositoryProvider).load(widget.designId);
-    final saved = await SavedLanHost.load(ref.read(settingsRepositoryProvider));
+    final saved = await SavedLanHost.load(
+      ref.read(settingsRepositoryProvider),
+      ref.read(secretStoreProvider),
+    );
     if (!mounted) return;
     setState(() => _doc = doc);
     if (saved != null) {
       final c = ref.read(lanClientFactoryProvider)(saved.host, saved.port)
-        ..token = saved.token
+        ..deviceId = saved.deviceId
+        ..secret = saved.secret
         ..hostName = saved.name;
       await _run(() => _loadPrinters(c), forgetOnAuth: true);
     }
@@ -67,7 +72,10 @@ class _LanClientPageState extends ConsumerState<LanClientPage> {
       await f();
     } on LanException catch (e) {
       if (forgetOnAuth && e.code == LanError.unauthorized) {
-        await SavedLanHost.clear(ref.read(settingsRepositoryProvider));
+        await SavedLanHost.clear(
+          ref.read(settingsRepositoryProvider),
+          ref.read(secretStoreProvider),
+        );
       }
       if (mounted) setState(() => _error = lanErrorText(AppLocalizations.of(context), e));
     } finally {
@@ -88,13 +96,14 @@ class _LanClientPageState extends ConsumerState<LanClientPage> {
 
   Future<void> _connect(PairingPayload p) => _run(() async {
     final c = ref.read(lanClientFactoryProvider)(p.host, p.port);
-    final token = await c.pair(p.pin, device: 'Android');
+    final paired = await c.pair(p.pin, device: 'Android');
     await SavedLanHost(
       p.host,
       p.port,
-      token,
+      paired.deviceId,
+      paired.secret,
       c.hostName ?? p.host,
-    ).save(ref.read(settingsRepositoryProvider));
+    ).save(ref.read(settingsRepositoryProvider), ref.read(secretStoreProvider));
     await _loadPrinters(c);
   });
 
@@ -110,7 +119,7 @@ class _LanClientPageState extends ConsumerState<LanClientPage> {
   }
 
   Future<void> _disconnect() async {
-    await SavedLanHost.clear(ref.read(settingsRepositoryProvider));
+    await SavedLanHost.clear(ref.read(settingsRepositoryProvider), ref.read(secretStoreProvider));
     _client?.close();
     setState(() {
       _client = null;

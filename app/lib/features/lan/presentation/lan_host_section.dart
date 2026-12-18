@@ -8,10 +8,11 @@ import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/lan_providers.dart';
 import 'lan_errors.dart';
+import 'lan_trusted_devices.dart';
 
 /// Settings → «مضيف طباعة» (Windows): off by default. When on, shows the
 /// PIN, the address and a QR code (`ip:port:pin`) for phones, and the log
-/// of print requests.
+/// of print requests; «الأجهزة الموثوقة» lists the trusted phones.
 class LanHostSection extends ConsumerStatefulWidget {
   const LanHostSection({super.key});
 
@@ -69,6 +70,9 @@ class _LanHostSectionState extends ConsumerState<LanHostSection> {
         ),
         const SizedBox(height: SlsSpace.sm),
         _note(context, Icons.shield_outlined, l.lanFirewallNote),
+        _note(context, Icons.lock_outline_rounded, l.lanSecurityNote),
+        const SizedBox(height: SlsSpace.sm),
+        if (s.loaded) const LanTrustedDevices(),
         if (s.error != null)
           Text(
             l.lanHostError(s.error!),

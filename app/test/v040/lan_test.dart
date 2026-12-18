@@ -11,6 +11,7 @@ import 'package:sls_app/features/lan/application/lan_client_service.dart';
 import 'package:sls_app/features/lan/application/lan_job_printer.dart';
 import 'package:sls_app/features/lan/application/lan_providers.dart';
 import 'package:sls_app/features/scan/barcode_scanner.dart';
+import 'package:sls_app/shared/secure/secret_store.dart';
 import 'package:sls_lan/sls_lan.dart';
 import 'package:sls_printing/sls_printing.dart';
 
@@ -29,11 +30,13 @@ class FakeLanClient extends LanClient {
   static final jobs = <LanJob>[];
   static String? pinTried;
   @override
-  Future<String> pair(String pin, {String device = ''}) async {
+  Future<({String deviceId, String secret})> pair(String pin, {String device = ''}) async {
     pinTried = pin;
     if (pin != '042113') throw const LanException(LanError.badPin);
     hostName = 'حاسوب المحل';
-    return token = 'tok';
+    deviceId = 'dev1';
+    secret = 'sekret';
+    return (deviceId: 'dev1', secret: 'sekret');
   }
 
   @override
@@ -46,7 +49,10 @@ class FakeLanClient extends LanClient {
   Future<void> send(LanJob job) async => jobs.add(job);
 }
 
+final secrets = MemorySecretStore();
+
 List<Override> clientOverrides(String? scan) => [
+  secretStoreProvider.overrideWithValue(secrets),
   lanClientSupportedProvider.overrideWithValue(true),
   barcodeScannerProvider.overrideWithValue(FakeScanner(scan)),
   lanClientFactoryProvider.overrideWithValue(FakeLanClient.new),
@@ -54,6 +60,7 @@ List<Override> clientOverrides(String? scan) => [
 ];
 
 List<Override> hostOverrides() => [
+  secretStoreProvider.overrideWithValue(secrets),
   lanHostSupportedProvider.overrideWithValue(true),
   lanBindProvider.overrideWithValue((host, port) async {}),
   lanAddressesProvider.overrideWithValue(() async => ['192.168.1.20']),
@@ -63,6 +70,7 @@ void main() {
   setUp(() {
     FakeLanClient.jobs.clear();
     FakeLanClient.pinTried = null;
+    secrets.values.clear();
   });
 
   testWidgets('phone: scan the PC QR, pick its printer, send the rendered label', (t) async {
@@ -84,8 +92,11 @@ void main() {
       ['p1', 1, 203, 5000, 400],
     );
     expect(find.byKey(const Key('lan-done')), findsOneWidget);
-    final saved = await t.runAsync(() => SavedLanHost.load(settingsOf(t)));
-    expect(saved?.token, 'tok');
+    final saved = await t.runAsync(() => SavedLanHost.load(settingsOf(t), secrets));
+    expect((saved?.deviceId, saved?.secret), ('dev1', 'sekret'));
+    expect(secrets.values[SavedLanHost.secretKey], 'sekret', reason: 'secret in the key store');
+    final row = await t.runAsync(() => settingsOf(t).read(SavedLanHost.key));
+    expect('$row', isNot(contains('sekret')), reason: 'never in the database');
     await disposeApp(t, db);
   });
 
