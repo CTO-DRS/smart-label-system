@@ -179,10 +179,16 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
                     if (v == 'export') _export();
                     if (v == 'batch') context.go('/batch/${widget.designId}');
                     if (v == 'fill') _act.fillWithProduct();
+                    if (v == 'thermal') _act.print(thermal: true);
                   },
                   itemBuilder: (_) => [
                     PopupMenuItem(value: 'fill', child: Text(l.fillFromProduct)),
                     PopupMenuItem(value: 'batch', child: Text(l.batchPrint)),
+                    PopupMenuItem(
+                      key: const Key('menu-thermal'),
+                      value: 'thermal',
+                      child: Text(l.thermalPreview),
+                    ),
                     PopupMenuItem(value: 'export', child: Text(l.exportSlabel)),
                   ],
                 ),

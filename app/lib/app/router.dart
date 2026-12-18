@@ -85,7 +85,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/print/:id',
-        builder: (_, state) => PrintPage(designId: state.pathParameters['id']!),
+        builder: (_, state) => PrintPage(
+          designId: state.pathParameters['id']!,
+          thermal: state.uri.queryParameters['view'] == 'thermal',
+        ),
       ),
       GoRoute(
         path: '/editor/:id',

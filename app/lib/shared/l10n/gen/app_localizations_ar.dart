@@ -1786,4 +1786,50 @@ class AppLocalizationsAr extends AppLocalizations {
   String ocrLowCount(String n) {
     return '$n من النصوص بثقة منخفضة، راجعها في المحرر قبل الطباعة.';
   }
+
+  @override
+  String get thermalPreview => 'معاينة حرارية';
+
+  @override
+  String get thermalPreviewHint =>
+      'كل مربع نقطة واحدة يسخّنها رأس الطباعة. كبّر بإصبعين أو بعجلة الفأرة لرؤية النقاط.';
+
+  @override
+  String get thermalLegendBitmap => 'صورة نقطية';
+
+  @override
+  String get thermalLegendNative => 'أمر الطابعة';
+
+  @override
+  String get thermalLegendText => 'نص بخط الطابعة (تقريبي)';
+
+  @override
+  String thermalSize(String size, String dpi) {
+    return '$size نقطة · $dpi نقطة/بوصة';
+  }
+
+  @override
+  String get thermalNoClip => 'لا شيء خارج منطقة الطباعة.';
+
+  @override
+  String thermalClipped(String name, String dots, String edge) {
+    return '«$name» يُقصّ منه $dots نقطة عند $edge.';
+  }
+
+  @override
+  String thermalClippedHead(String name, String dots) {
+    return '«$name» يتجاوز عرض رأس الطباعة بـ $dots نقطة ولن يُطبع هذا الجزء.';
+  }
+
+  @override
+  String get edgeLeft => 'الحافة اليسرى';
+
+  @override
+  String get edgeRight => 'الحافة اليمنى';
+
+  @override
+  String get edgeTop => 'الحافة العليا';
+
+  @override
+  String get edgeBottom => 'الحافة السفلى';
 }

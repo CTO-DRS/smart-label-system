@@ -32,11 +32,12 @@ class EditorActions {
     if (context.mounted) _toast(l.savedNow);
   }
 
-  Future<void> print() async {
+  /// Opens the print dialog; [thermal] starts it on «معاينة حرارية».
+  Future<void> print({bool thermal = false}) async {
     final doc = ref.read(editorControllerProvider(designId)).document;
     if (doc == null || !await ensureRequiredFilled(context, doc)) return;
     await _ctrl.flush();
-    if (context.mounted) context.go('/print/$designId');
+    if (context.mounted) context.go('/print/$designId${thermal ? '?view=thermal' : ''}');
   }
 
   Future<void> fillWithProduct() async {

@@ -1786,4 +1786,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String ocrLowCount(String n) {
     return '$n text(s) have low confidence; review them in the editor before printing.';
   }
+
+  @override
+  String get thermalPreview => 'Thermal preview';
+
+  @override
+  String get thermalPreviewHint =>
+      'Each square is one dot the print head heats. Pinch or scroll to zoom in on the dots.';
+
+  @override
+  String get thermalLegendBitmap => 'Bitmap';
+
+  @override
+  String get thermalLegendNative => 'Printer command';
+
+  @override
+  String get thermalLegendText => 'Printer font text (approximate)';
+
+  @override
+  String thermalSize(String size, String dpi) {
+    return '$size dots · $dpi dpi';
+  }
+
+  @override
+  String get thermalNoClip => 'Nothing falls outside the printable area.';
+
+  @override
+  String thermalClipped(String name, String dots, String edge) {
+    return '“$name” loses $dots dots at $edge.';
+  }
+
+  @override
+  String thermalClippedHead(String name, String dots) {
+    return '“$name” runs $dots dots past the print head; that part will not print.';
+  }
+
+  @override
+  String get edgeLeft => 'the left edge';
+
+  @override
+  String get edgeRight => 'the right edge';
+
+  @override
+  String get edgeTop => 'the top edge';
+
+  @override
+  String get edgeBottom => 'the bottom edge';
 }

@@ -3344,6 +3344,84 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{n} من النصوص بثقة منخفضة، راجعها في المحرر قبل الطباعة.'**
   String ocrLowCount(String n);
+
+  /// No description provided for @thermalPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة حرارية'**
+  String get thermalPreview;
+
+  /// No description provided for @thermalPreviewHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل مربع نقطة واحدة يسخّنها رأس الطباعة. كبّر بإصبعين أو بعجلة الفأرة لرؤية النقاط.'**
+  String get thermalPreviewHint;
+
+  /// No description provided for @thermalLegendBitmap.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة نقطية'**
+  String get thermalLegendBitmap;
+
+  /// No description provided for @thermalLegendNative.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمر الطابعة'**
+  String get thermalLegendNative;
+
+  /// No description provided for @thermalLegendText.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص بخط الطابعة (تقريبي)'**
+  String get thermalLegendText;
+
+  /// No description provided for @thermalSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'{size} نقطة · {dpi} نقطة/بوصة'**
+  String thermalSize(String size, String dpi);
+
+  /// No description provided for @thermalNoClip.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء خارج منطقة الطباعة.'**
+  String get thermalNoClip;
+
+  /// No description provided for @thermalClipped.
+  ///
+  /// In ar, this message translates to:
+  /// **'«{name}» يُقصّ منه {dots} نقطة عند {edge}.'**
+  String thermalClipped(String name, String dots, String edge);
+
+  /// No description provided for @thermalClippedHead.
+  ///
+  /// In ar, this message translates to:
+  /// **'«{name}» يتجاوز عرض رأس الطباعة بـ {dots} نقطة ولن يُطبع هذا الجزء.'**
+  String thermalClippedHead(String name, String dots);
+
+  /// No description provided for @edgeLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحافة اليسرى'**
+  String get edgeLeft;
+
+  /// No description provided for @edgeRight.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحافة اليمنى'**
+  String get edgeRight;
+
+  /// No description provided for @edgeTop.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحافة العليا'**
+  String get edgeTop;
+
+  /// No description provided for @edgeBottom.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحافة السفلى'**
+  String get edgeBottom;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

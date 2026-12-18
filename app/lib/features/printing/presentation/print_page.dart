@@ -14,14 +14,18 @@ import '../application/print_service.dart';
 import '../application/printing_providers.dart';
 import 'bitmap_view.dart';
 import 'print_feedback.dart';
+import 'thermal_preview_view.dart';
 import '../../lan/application/lan_providers.dart';
 import '../../smart/application/smart_providers.dart';
 import '../../smart/presentation/help_button.dart';
 
 /// Print dialog with an exact 1-bit preview of what will be sent.
 class PrintPage extends ConsumerStatefulWidget {
-  const PrintPage({super.key, required this.designId});
+  const PrintPage({super.key, required this.designId, this.thermal = false});
   final String designId;
+
+  /// Opens with «معاينة حرارية» on (editor menu).
+  final bool thermal;
 
   @override
   ConsumerState<PrintPage> createState() => _PrintPageState();
@@ -35,6 +39,7 @@ class _PrintPageState extends ConsumerState<PrintPage> {
   PreparedJob? _job;
   Object? _error;
   var _busy = false;
+  late var _thermal = widget.thermal;
 
   @override
   void initState() {
@@ -195,12 +200,23 @@ class _PrintPageState extends ConsumerState<PrintPage> {
                     style: TextStyle(color: Theme.of(context).colorScheme.error),
                   ),
                 if (job != null) ...[
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 640, maxHeight: 520),
-                      child: BitmapView(key: const Key('print-bitmap'), bitmap: job.preview),
-                    ),
+                  SwitchListTile(
+                    key: const Key('thermal-toggle'),
+                    contentPadding: EdgeInsets.zero,
+                    secondary: const Icon(Icons.grid_on_rounded),
+                    title: Text(l.thermalPreview),
+                    value: _thermal,
+                    onChanged: (v) => setState(() => _thermal = v),
                   ),
+                  if (_thermal)
+                    ThermalPreviewSection(job: job)
+                  else
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 640, maxHeight: 520),
+                        child: BitmapView(key: const Key('print-bitmap'), bitmap: job.preview),
+                      ),
+                    ),
                   const SizedBox(height: SlsSpace.md),
                   Text(l.pathLabel(job.plan.path.name), key: const Key('print-path')),
                   Text(

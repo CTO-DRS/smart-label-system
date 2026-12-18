@@ -541,5 +541,18 @@
   "ocrPackFailed": "Could not download the pack ({error}). Check the connection and try again.",
   "ocrPackChecksum": "The downloaded file did not match its expected checksum, so it was deleted and not used. Try again.",
   "ocrLowConfidence": "low confidence — review",
-  "ocrLowCount": "{n} text(s) have low confidence; review them in the editor before printing."
+  "ocrLowCount": "{n} text(s) have low confidence; review them in the editor before printing.",
+  "thermalPreview": "Thermal preview",
+  "thermalPreviewHint": "Each square is one dot the print head heats. Pinch or scroll to zoom in on the dots.",
+  "thermalLegendBitmap": "Bitmap",
+  "thermalLegendNative": "Printer command",
+  "thermalLegendText": "Printer font text (approximate)",
+  "thermalSize": "{size} dots · {dpi} dpi",
+  "thermalNoClip": "Nothing falls outside the printable area.",
+  "thermalClipped": "“{name}” loses {dots} dots at {edge}.",
+  "thermalClippedHead": "“{name}” runs {dots} dots past the print head; that part will not print.",
+  "edgeLeft": "the left edge",
+  "edgeRight": "the right edge",
+  "edgeTop": "the top edge",
+  "edgeBottom": "the bottom edge"
 }

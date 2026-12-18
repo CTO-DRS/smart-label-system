@@ -1049,5 +1049,51 @@
         "type": "String"
       }
     }
+  },
+  "thermalPreview": "معاينة حرارية",
+  "thermalPreviewHint": "كل مربع نقطة واحدة يسخّنها رأس الطباعة. كبّر بإصبعين أو بعجلة الفأرة لرؤية النقاط.",
+  "thermalLegendBitmap": "صورة نقطية",
+  "thermalLegendNative": "أمر الطابعة",
+  "thermalLegendText": "نص بخط الطابعة (تقريبي)",
+  "thermalSize": "{size} نقطة · {dpi} نقطة/بوصة",
+  "thermalNoClip": "لا شيء خارج منطقة الطباعة.",
+  "thermalClipped": "«{name}» يُقصّ منه {dots} نقطة عند {edge}.",
+  "@thermalClipped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dots": {
+        "type": "String"
+      },
+      "edge": {
+        "type": "String"
+      }
+    }
+  },
+  "thermalClippedHead": "«{name}» يتجاوز عرض رأس الطباعة بـ {dots} نقطة ولن يُطبع هذا الجزء.",
+  "@thermalClippedHead": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dots": {
+        "type": "String"
+      }
+    }
+  },
+  "edgeLeft": "الحافة اليسرى",
+  "edgeRight": "الحافة اليمنى",
+  "edgeTop": "الحافة العليا",
+  "edgeBottom": "الحافة السفلى",
+  "@thermalSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "dpi": {
+        "type": "String"
+      }
+    }
   }
 }
