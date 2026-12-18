@@ -31,6 +31,12 @@ set(CMAKE_CXX_FLAGS_PROFILE "${CMAKE_CXX_FLAGS_RELEASE}")
 
 # Use Unicode for all projects.
 add_definitions(-DUNICODE -D_UNICODE)
+# flutter_local_notifications_windows 1.0.3 (pulled in by
+# flutter_local_notifications 19.4.2) includes <experimental/coroutine>, which
+# MSVC 14.5x (Visual Studio 2026) rejects with STL1011 unless this is defined.
+# Its DLL must still be built: the plugin opens it when it registers at
+# start-up, although the app never initialises notifications on Windows.
+add_definitions(-D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
 
 # Compilation settings that should be applied to most targets.
 #
