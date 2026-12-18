@@ -32,3 +32,4 @@ export 'src/wizard/wizard_session.dart';
 export 'src/ocr/ocr_mapping.dart';
 export 'src/ocr/ocr_pack.dart';
 export 'src/ocr/tesseract_lines.dart';
+export 'src/sizing/label_size_advisor.dart';
