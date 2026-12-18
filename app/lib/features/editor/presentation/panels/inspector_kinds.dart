@@ -8,6 +8,10 @@ import 'binding_editor.dart';
 import 'fields.dart';
 import 'scan_barcode_button.dart';
 
+/// Sample GS1 element string used when a QR element is switched to GS1
+/// DataMatrix and its data is not one (GTIN from GS1's own examples).
+const gs1SampleData = '(01)09501101530003';
+
 /// First validation error for [e] using the core validator (no duplicated
 /// rules in the UI), or null.
 String? elementError(LabelDocument doc, LabelElement e) {
@@ -158,8 +162,26 @@ List<Widget> kindFields(
       Text(l.barcodePreviewNote, style: Theme.of(context).textTheme.bodySmall),
     ],
     QrElement() => [
+      SegmentedButton<MatrixSymbology>(
+        key: const Key('matrix-symbology'),
+        segments: [
+          ButtonSegment(value: MatrixSymbology.qr, label: Text(l.matrixQr)),
+          ButtonSegment(value: MatrixSymbology.gs1DataMatrix, label: Text(l.matrixGs1Dm)),
+        ],
+        selected: {e.symbology},
+        onSelectionChanged: (v) {
+          var next = e.copyWith(symbology: v.first);
+          // Data that is not a GS1 element string gets a valid sample to edit.
+          if (elementError(doc, next) != null && v.first == MatrixSymbology.gs1DataMatrix) {
+            next = next.copyWith(data: gs1SampleData);
+          }
+          apply(next, l.invalidValue);
+        },
+      ),
+      if (e.symbology == MatrixSymbology.gs1DataMatrix)
+        Text(l.matrixGs1Note, style: Theme.of(context).textTheme.bodySmall),
       CommitField(
-        label: l.qrData,
+        label: e.symbology == MatrixSymbology.qr ? l.qrData : l.gs1Data,
         value: e.data,
         maxLines: 3,
         textDirection: TextDirection.ltr,

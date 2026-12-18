@@ -155,7 +155,8 @@ class ElementRenderer {
   void _qr(Canvas c, QrElement e, double w, double h) {
     final MatrixSymbol sym;
     try {
-      sym = encodeQr(e.data, e.errorCorrection);
+      // QR or GS1 DataMatrix, the same encoder the printer path uses.
+      sym = encodeMatrix(e);
     } on SymbolEncodingException {
       return _invalid(c, w, h);
     }
