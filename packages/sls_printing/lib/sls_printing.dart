@@ -34,3 +34,4 @@ export 'src/transport/tcp_transport.dart';
 export 'src/zpl/zpl_builder.dart';
 export 'src/batch/batch_plan.dart';
 export 'src/batch/batch_planner.dart';
+export 'src/preview/thermal_preview.dart';
