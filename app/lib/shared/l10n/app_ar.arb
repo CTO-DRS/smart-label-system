@@ -1095,5 +1095,23 @@
         "type": "String"
       }
     }
+  },
+  "sizeSuggestTitle": "مقاس أنسب",
+  "sizeApply": "طبّق المقاس (تحجيم {pct}٪)",
+  "@sizeApply": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeApplied": "تم تغيير مقاس الملصق وتحجيم التصميم. يمكنك التراجع.",
+  "sizeSkippedWide": "استُبعد {n} من المقاسات لأنها أعرض من رأس الطباعة.",
+  "@sizeSkippedWide": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1832,4 +1832,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get edgeBottom => 'the bottom edge';
+
+  @override
+  String get sizeSuggestTitle => 'Best label size';
+
+  @override
+  String sizeApply(String pct) {
+    return 'Apply size (scale $pct%)';
+  }
+
+  @override
+  String get sizeApplied => 'Label size changed and the design scaled. You can undo.';
+
+  @override
+  String sizeSkippedWide(String n) {
+    return '$n sizes left out: wider than the print head.';
+  }
 }

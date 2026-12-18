@@ -136,7 +136,7 @@ void main() {
     await scrollHomeTo(t, find.byKey(const ValueKey('design-e1')));
     await t.tap(find.byKey(const ValueKey('design-e1')));
     await settle(t);
-    await t.tap(find.byType(PopupMenuButton<String>).last);
+    await t.tap(find.byKey(const Key('editor-menu')));
     await settle(t);
     await t.tap(find.text('Export .slabel'));
     await settle(t);

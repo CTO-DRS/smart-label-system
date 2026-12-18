@@ -554,5 +554,9 @@
   "edgeLeft": "the left edge",
   "edgeRight": "the right edge",
   "edgeTop": "the top edge",
-  "edgeBottom": "the bottom edge"
+  "edgeBottom": "the bottom edge",
+  "sizeSuggestTitle": "Best label size",
+  "sizeApply": "Apply size (scale {pct}%)",
+  "sizeApplied": "Label size changed and the design scaled. You can undo.",
+  "sizeSkippedWide": "{n} sizes left out: wider than the print head."
 }

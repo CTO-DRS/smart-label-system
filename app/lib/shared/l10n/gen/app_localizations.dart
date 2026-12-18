@@ -3422,6 +3422,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الحافة السفلى'**
   String get edgeBottom;
+
+  /// No description provided for @sizeSuggestTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقاس أنسب'**
+  String get sizeSuggestTitle;
+
+  /// No description provided for @sizeApply.
+  ///
+  /// In ar, this message translates to:
+  /// **'طبّق المقاس (تحجيم {pct}٪)'**
+  String sizeApply(String pct);
+
+  /// No description provided for @sizeApplied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير مقاس الملصق وتحجيم التصميم. يمكنك التراجع.'**
+  String get sizeApplied;
+
+  /// No description provided for @sizeSkippedWide.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُبعد {n} من المقاسات لأنها أعرض من رأس الطباعة.'**
+  String sizeSkippedWide(String n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

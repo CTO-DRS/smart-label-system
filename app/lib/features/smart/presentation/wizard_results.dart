@@ -13,6 +13,7 @@ import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../designs/design_service.dart';
 import '../application/smart_providers.dart';
+import 'size_suggestion_card.dart';
 import 'tip_banner.dart';
 
 /// The 2–3 scored layouts at the end of the wizard, with «افتح في المحرر»,
@@ -28,6 +29,9 @@ class WizardResults extends ConsumerStatefulWidget {
 class _WizardResultsState extends ConsumerState<WizardResults> {
   int _pick = 0;
   bool _busy = false;
+
+  /// The picked variant after «طبّق المقاس» (cleared when the pick changes).
+  LabelDocument? _sized;
 
   Future<void> _finish(LabelDocument doc, String how) async {
     if (_busy) return;
@@ -62,7 +66,7 @@ class _WizardResultsState extends ConsumerState<WizardResults> {
       dpi: pf.dpi,
     );
     final pick = _pick.clamp(0, variants.length - 1);
-    final doc = variants[pick].document;
+    final doc = _sized ?? variants[pick].document;
     final facts = documentFacts(doc, printerLanguage: pf.language, stockW: pf.w, stockH: pf.h)
       ..[Facts.printerLanguage] = pf.language?.toUpperCase();
     final wide = MediaQuery.sizeOf(context).width >= SlsBreakpoints.medium;
@@ -70,10 +74,14 @@ class _WizardResultsState extends ConsumerState<WizardResults> {
       for (final (i, v) in variants.indexed)
         _VariantCard(
           v: v,
+          document: i == pick ? doc : v.document,
           best: i == 0,
           selected: i == pick,
           lang: lang,
-          onTap: () => setState(() => _pick = i),
+          onTap: () => setState(() {
+            _pick = i;
+            _sized = null;
+          }),
         ),
     ];
     return SafeArea(
@@ -102,6 +110,8 @@ class _WizardResultsState extends ConsumerState<WizardResults> {
                 padding: const EdgeInsets.only(bottom: SlsSpace.md),
                 child: c,
               ),
+          SizeSuggestionCard(document: doc, onApply: (d) => setState(() => _sized = d)),
+          const SizedBox(height: SlsSpace.md),
           TipBanner(facts: facts, screen: 'print'),
           const SizedBox(height: SlsSpace.lg),
           Wrap(
@@ -143,12 +153,14 @@ class _WizardResultsState extends ConsumerState<WizardResults> {
 class _VariantCard extends StatelessWidget {
   const _VariantCard({
     required this.v,
+    required this.document,
     required this.best,
     required this.selected,
     required this.lang,
     required this.onTap,
   });
   final LayoutVariant v;
+  final LabelDocument document;
   final bool best, selected;
   final String lang;
   final VoidCallback onTap;
@@ -164,7 +176,7 @@ class _VariantCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: 140, child: LabelPreview(document: v.document)),
+          SizedBox(height: 140, child: LabelPreview(document: document)),
           const SizedBox(height: SlsSpace.sm),
           Row(
             children: [

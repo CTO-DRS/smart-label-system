@@ -1832,4 +1832,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get edgeBottom => 'الحافة السفلى';
+
+  @override
+  String get sizeSuggestTitle => 'مقاس أنسب';
+
+  @override
+  String sizeApply(String pct) {
+    return 'طبّق المقاس (تحجيم $pct٪)';
+  }
+
+  @override
+  String get sizeApplied => 'تم تغيير مقاس الملصق وتحجيم التصميم. يمكنك التراجع.';
+
+  @override
+  String sizeSkippedWide(String n) {
+    return 'استُبعد $n من المقاسات لأنها أعرض من رأس الطباعة.';
+  }
 }

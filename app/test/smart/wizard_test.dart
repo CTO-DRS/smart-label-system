@@ -59,6 +59,12 @@ void main() {
     expect(cards.evaluate().length, inInclusiveRange(2, 3));
     expect(find.text('الأفضل'), findsOneWidget);
 
+    // The «مقاس أنسب» card sits between the layouts and the actions.
+    await t.scrollUntilVisible(
+      find.byKey(const Key('wizard-template')),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tapKey(t, 'wizard-template');
     expect(find.text('حُفظ في «قوالبي»'), findsOneWidget);
     final saved = await templates(t, db);

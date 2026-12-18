@@ -8,6 +8,7 @@ import 'package:sls_assistant/sls_assistant.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../library/presentation/product_picker.dart';
 import '../../printing/application/required_check.dart';
+import '../../smart/presentation/size_suggestion_card.dart';
 import '../application/editor_controller.dart';
 
 /// Editor commands shared by the app bar, the menu and the keyboard
@@ -48,6 +49,16 @@ class EditorActions {
     if (identical(filled, doc)) return _toast(l.nothingToFill);
     _ctrl.replaceDocument(filled);
     _toast(l.filledFromProduct(p.name));
+  }
+
+  /// «مقاس أنسب»: suggestion sheet; applying scales the design (undoable).
+  Future<void> suggestSize() async {
+    final doc = ref.read(editorControllerProvider(designId)).document;
+    if (doc == null) return;
+    await showSizeSuggestion(context, doc, (scaled) {
+      _ctrl.replaceDocument(scaled);
+      _toast(l.sizeApplied);
+    });
   }
 
   /// Shows «حُذف العنصر · تراجع» after each delete; returns the listener.

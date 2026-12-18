@@ -15,6 +15,7 @@ import 'package:sls_core/sls_core.dart';
 
 import 'canvas/canvas_view_controller.dart';
 import 'editor_actions.dart';
+import 'editor_menu.dart';
 import 'canvas/inline_text_editor.dart';
 import 'canvas/canvas_area.dart';
 import 'panels/inspector_panel.dart';
@@ -173,24 +174,14 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
                   icon: const Icon(Icons.print_rounded),
                   onPressed: _act.print,
                 ),
-                PopupMenuButton<String>(
-                  key: const Key('editor-menu'),
-                  onSelected: (v) {
-                    if (v == 'export') _export();
-                    if (v == 'batch') context.go('/batch/${widget.designId}');
-                    if (v == 'fill') _act.fillWithProduct();
-                    if (v == 'thermal') _act.print(thermal: true);
+                EditorMenu(
+                  onSelected: (v) => switch (v) {
+                    EditorMenuItem.export => _export(),
+                    EditorMenuItem.batch => context.go('/batch/${widget.designId}'),
+                    EditorMenuItem.fill => _act.fillWithProduct(),
+                    EditorMenuItem.thermal => _act.print(thermal: true),
+                    EditorMenuItem.size => _act.suggestSize(),
                   },
-                  itemBuilder: (_) => [
-                    PopupMenuItem(value: 'fill', child: Text(l.fillFromProduct)),
-                    PopupMenuItem(value: 'batch', child: Text(l.batchPrint)),
-                    PopupMenuItem(
-                      key: const Key('menu-thermal'),
-                      value: 'thermal',
-                      child: Text(l.thermalPreview),
-                    ),
-                    PopupMenuItem(value: 'export', child: Text(l.exportSlabel)),
-                  ],
                 ),
               ],
       ),
