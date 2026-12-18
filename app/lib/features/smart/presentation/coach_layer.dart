@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sls_assistant/sls_assistant.dart';
 
+import '../../../app/popup_watch.dart';
+import '../../../app/router.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/smart_providers.dart';
@@ -19,6 +21,8 @@ String? coachScreenFor(String path) => switch (path) {
 /// Router-level overlay for coach marks. It follows the router location,
 /// finds each step's target by its `Key`, and shows a small card that
 /// never blocks the page: «أرني» outlines the target, «نفّذها عني» taps it.
+/// It sits above the navigator, so it hides itself while a bottom sheet,
+/// dialog or menu is open and comes back when that closes.
 class CoachLayer extends ConsumerStatefulWidget {
   const CoachLayer({super.key, required this.router, required this.child});
   final GoRouter router;
@@ -34,17 +38,24 @@ class _CoachLayerState extends ConsumerState<CoachLayer> {
   int _i = 0;
   Rect? _highlight;
   bool _found = false;
+  late final PopupWatch _popups;
+
+  void _onPopups() {
+    if (mounted) setState(() {});
+  }
 
   @override
   void initState() {
     super.initState();
     widget.router.routerDelegate.addListener(_onRoute);
+    _popups = ref.read(popupWatchProvider)..addListener(_onPopups);
     WidgetsBinding.instance.addPostFrameCallback((_) => _onRoute());
   }
 
   @override
   void dispose() {
     widget.router.routerDelegate.removeListener(_onRoute);
+    _popups.removeListener(_onPopups);
     super.dispose();
   }
 
@@ -142,7 +153,7 @@ class _CoachLayerState extends ConsumerState<CoachLayer> {
     ref.watch(guidanceMemoryProvider);
     ref.watch(guidanceEngineProvider);
     final steps = _steps;
-    final step = _found && _i < steps.length ? steps[_i] : null;
+    final step = _found && _i < steps.length && !_popups.isOpen ? steps[_i] : null;
     return Stack(
       key: _stack,
       children: [

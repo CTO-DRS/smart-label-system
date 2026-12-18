@@ -36,19 +36,21 @@ void main() {
     for (var i = 0; i < 3; i++) {
       await settle(t);
     }
-    // The first-run coach card sits over the bottom of the screen.
-    if (find.byKey(const Key('coach-close')).evaluate().isNotEmpty) await tapKey(t, 'coach-close');
+    // The first-run coach card is up; it must step aside for the sheet.
+    expect(find.byKey(const Key('coach-close')), findsOneWidget);
     await t.tap(find.byKey(const Key('editor-menu')));
     await settle(t);
     await t.tap(find.byKey(const Key('menu-size')));
     await settle(t);
     expect(find.byKey(const Key('size-suggest')), findsOneWidget);
+    expect(find.byKey(const Key('coach-close')), findsNothing);
     expect(find.text('\u206650 × 25\u2069 مم'), findsOneWidget);
     expect(find.textContaining('أصغر مقاس يتسع للتصميم مقروءًا'), findsOneWidget);
     expect(find.textContaining('«الاسم» يحتاج 7.0 نقطة طباعية'), findsOneWidget);
     await t.tap(find.byKey(const Key('size-apply')));
     await settle(t);
     expect(find.byKey(const Key('size-suggest')), findsNothing);
+    expect(find.byKey(const Key('coach-close')), findsOneWidget, reason: 'back once the sheet closes');
     final doc = ProviderScope.containerOf(
       t.element(find.byType(SlsApp)),
     ).read(editorControllerProvider('d1')).document!;

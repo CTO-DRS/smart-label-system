@@ -19,6 +19,7 @@ import '../features/settings/presentation/settings_page.dart';
 import '../features/smart/presentation/help_page.dart';
 import '../features/smart/presentation/wizard_page.dart';
 import '../features/templates/presentation/templates_page.dart';
+import 'popup_watch.dart';
 import 'shell.dart';
 
 abstract final class Routes {
@@ -40,10 +41,20 @@ abstract final class Routes {
 /// command line (double-clicked `.slabel` file).
 final initialLocationProvider = Provider<String>((ref) => Routes.home);
 
+/// Open sheets/dialogs on the app's navigators (see [PopupWatch]).
+final popupWatchProvider = Provider<PopupWatch>((ref) {
+  final w = PopupWatch();
+  ref.onDispose(w.dispose);
+  return w;
+});
+
 final routerProvider = Provider<GoRouter>((ref) {
+  final popups = ref.read(popupWatchProvider);
   final router = GoRouter(
     initialLocation: ref.read(initialLocationProvider),
+    observers: [popups.observer()],
     routes: [
+      // Shell navigators also report to the root observers (notifyRootObserver).
       ShellRoute(
         builder: (context, state, child) => AppShell(location: state.uri.path, child: child),
         routes: [

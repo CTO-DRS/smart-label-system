@@ -92,8 +92,6 @@ void main() {
       seedMore: (db) =>
           DesignRepository(db, AuditRepository(db)).create(bigDoc().copyWith(id: 'sz1')),
       before: () async {
-        final coach = find.byKey(const Key('coach-close'));
-        if (coach.evaluate().isNotEmpty) await tapKey(t, 'coach-close');
         await t.tap(find.byKey(const Key('editor-menu')));
         await settle(t);
         await t.tap(find.byKey(const Key('menu-size')));
