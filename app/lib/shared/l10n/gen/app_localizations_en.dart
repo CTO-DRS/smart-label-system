@@ -1640,7 +1640,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ocrLatinOnly =>
-      'Reads Latin (English) letters, digits and bar codes only. Google ML Kit has no on-device Arabic model, so add Arabic text yourself in the editor.';
+      'The “Fast Latin” engine (Google ML Kit) reads Latin letters, digits and bar codes only; Arabic is not supported by it. To read Arabic, download the Arabic pack below, or type the Arabic text in the editor.';
 
   @override
   String get ocrLabelSize => 'New label size';
@@ -1723,5 +1723,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String btBleSkipped(int count) {
     return '$count BLE-only device(s) hidden (not supported).';
+  }
+
+  @override
+  String get ocrTesseractNote =>
+      'Reads Arabic, English and digits on the device, offline (Tesseract). Slower than “Fast Latin”; it can misread decorative fonts and tilted photos, and doubtful text is marked “review”.';
+
+  @override
+  String get ocrEngineTitle => 'Reading engine';
+
+  @override
+  String get ocrEngineAuto => 'Auto';
+
+  @override
+  String get ocrEngineLatin => 'Fast Latin';
+
+  @override
+  String get ocrEngineArabic => 'Arabic + English';
+
+  @override
+  String get ocrArabicPack => 'Arabic language pack';
+
+  @override
+  String ocrPackNotInstalled(String size) {
+    return 'Not installed. Downloaded once, only if you ask ($size); reading then works offline. Source: official Tesseract data (Apache-2.0); every file is checksum-verified.';
+  }
+
+  @override
+  String ocrPackInstalled(String size) {
+    return 'Installed ($size) and works offline. “Auto” now uses it.';
+  }
+
+  @override
+  String ocrPackDownload(String size) {
+    return 'Download pack ($size)';
+  }
+
+  @override
+  String ocrPackDownloading(String done, String total) {
+    return 'Downloading… $done of $total';
+  }
+
+  @override
+  String get ocrPackCancel => 'Cancel download';
+
+  @override
+  String get ocrPackRemove => 'Remove pack';
+
+  @override
+  String ocrPackFailed(String error) {
+    return 'Could not download the pack ($error). Check the connection and try again.';
+  }
+
+  @override
+  String get ocrPackChecksum =>
+      'The downloaded file did not match its expected checksum, so it was deleted and not used. Try again.';
+
+  @override
+  String get ocrLowConfidence => 'low confidence — review';
+
+  @override
+  String ocrLowCount(String n) {
+    return '$n text(s) have low confidence; review them in the editor before printing.';
   }
 }

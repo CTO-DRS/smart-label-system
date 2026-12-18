@@ -1640,7 +1640,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ocrLatinOnly =>
-      'يقرأ الحروف اللاتينية (الإنجليزية) والأرقام والباركود فقط. قراءة النص العربي غير مدعومة في Google ML Kit على الجهاز، فأضف النص العربي بنفسك في المحرر.';
+      'محرك «لاتيني سريع» (Google ML Kit) يقرأ الحروف اللاتينية والأرقام والباركود فقط، وقراءة النص العربي غير مدعومة فيه. لقراءة العربية نزّل حزمة العربية أدناه، أو أضف النص العربي بنفسك في المحرر.';
 
   @override
   String get ocrLabelSize => 'مقاس الملصق الجديد';
@@ -1723,5 +1723,67 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String btBleSkipped(int count) {
     return 'أُخفي $count جهاز BLE فقط (غير مدعوم).';
+  }
+
+  @override
+  String get ocrTesseractNote =>
+      'يقرأ العربية والإنجليزية والأرقام على الجهاز دون إنترنت (Tesseract). القراءة أبطأ من «لاتيني سريع» وقد تخطئ في الخطوط المزخرفة والصور المائلة، والنصوص غير المؤكدة تُعلَّم «راجع».';
+
+  @override
+  String get ocrEngineTitle => 'محرك القراءة';
+
+  @override
+  String get ocrEngineAuto => 'تلقائي';
+
+  @override
+  String get ocrEngineLatin => 'لاتيني سريع';
+
+  @override
+  String get ocrEngineArabic => 'عربي + إنجليزي';
+
+  @override
+  String get ocrArabicPack => 'حزمة اللغة العربية';
+
+  @override
+  String ocrPackNotInstalled(String size) {
+    return 'غير مثبتة. تُنزَّل مرة واحدة فقط إذا طلبت ($size)، ثم تعمل القراءة دون إنترنت. المصدر: بيانات Tesseract الرسمية (رخصة Apache-2.0)، ويُتحقَّق من بصمة كل ملف.';
+  }
+
+  @override
+  String ocrPackInstalled(String size) {
+    return 'مثبتة ($size) وتعمل دون إنترنت. «تلقائي» يستعملها الآن.';
+  }
+
+  @override
+  String ocrPackDownload(String size) {
+    return 'نزّل الحزمة ($size)';
+  }
+
+  @override
+  String ocrPackDownloading(String done, String total) {
+    return 'جارٍ التنزيل… $done من $total';
+  }
+
+  @override
+  String get ocrPackCancel => 'إلغاء التنزيل';
+
+  @override
+  String get ocrPackRemove => 'احذف الحزمة';
+
+  @override
+  String ocrPackFailed(String error) {
+    return 'تعذّر تنزيل الحزمة ($error). تأكد من الاتصال بالإنترنت وحاول مرة أخرى.';
+  }
+
+  @override
+  String get ocrPackChecksum =>
+      'الملف الذي وصل لا يطابق البصمة المتوقعة فحُذف ولم يُستعمل. حاول مرة أخرى.';
+
+  @override
+  String get ocrLowConfidence => 'ثقة منخفضة — راجع';
+
+  @override
+  String ocrLowCount(String n) {
+    return '$n من النصوص بثقة منخفضة، راجعها في المحرر قبل الطباعة.';
   }
 }

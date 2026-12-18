@@ -11,8 +11,9 @@ import 'package:sls_assistant/sls_assistant.dart';
 
 /// Reads text (and bar codes) from a photo. Android only: Google ML Kit
 /// text recognition v2 with the bundled **Latin** model (on-device, free,
-/// no network, no key). ML Kit has no Arabic model, so Arabic text is not
-/// read (ADR 0013). Windows: [available] is false and the feature is hidden.
+/// no network, no key). ML Kit has no Arabic model, so Arabic text is read
+/// by the Tesseract reader instead when its pack is installed (ADR 0013,
+/// 0015). Windows: [available] is false and the feature is hidden.
 abstract class PhotoTextReader {
   bool get available;
 
@@ -31,6 +32,7 @@ class MlKitPhotoTextReader implements PhotoTextReader {
     final f = await ImagePicker().pickImage(
       source: camera ? ImageSource.camera : ImageSource.gallery,
       maxWidth: 2400,
+      maxHeight: 2400,
       imageQuality: 92,
     );
     return f?.path;
@@ -52,7 +54,7 @@ class MlKitPhotoTextReader implements PhotoTextReader {
     } finally {
       await recognizer.close();
     }
-    return OcrScan(imageWidth: w, imageHeight: h, blocks: blocks, codes: await _codes(path));
+    return OcrScan(imageWidth: w, imageHeight: h, blocks: blocks, codes: await readCodes(path));
   }
 
   static OcrTextBlock _block(TextBlock b) {
@@ -72,7 +74,7 @@ class MlKitPhotoTextReader implements PhotoTextReader {
 
   /// Bar codes in the same photo (mobile_scanner's bundled ML Kit model).
   /// Any failure just means no codes.
-  static Future<List<OcrCode>> _codes(String path) async {
+  static Future<List<OcrCode>> readCodes(String path) async {
     final c = ms.MobileScannerController(autoStart: false);
     try {
       final cap = await c.analyzeImage(path);

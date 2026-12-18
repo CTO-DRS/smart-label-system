@@ -939,7 +939,7 @@
   "lanNoNetwork": "الحاسوب غير متصل بشبكة محلية.",
   "lanApply": "تطبيق",
   "ocrTitle": "ملصق من صورة",
-  "ocrLatinOnly": "يقرأ الحروف اللاتينية (الإنجليزية) والأرقام والباركود فقط. قراءة النص العربي غير مدعومة في Google ML Kit على الجهاز، فأضف النص العربي بنفسك في المحرر.",
+  "ocrLatinOnly": "محرك «لاتيني سريع» (Google ML Kit) يقرأ الحروف اللاتينية والأرقام والباركود فقط، وقراءة النص العربي غير مدعومة فيه. لقراءة العربية نزّل حزمة العربية أدناه، أو أضف النص العربي بنفسك في المحرر.",
   "ocrLabelSize": "مقاس الملصق الجديد",
   "ocrTakePhoto": "التقط صورة",
   "ocrPickPhoto": "من المعرض",
@@ -986,6 +986,67 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "ocrTesseractNote": "يقرأ العربية والإنجليزية والأرقام على الجهاز دون إنترنت (Tesseract). القراءة أبطأ من «لاتيني سريع» وقد تخطئ في الخطوط المزخرفة والصور المائلة، والنصوص غير المؤكدة تُعلَّم «راجع».",
+  "ocrEngineTitle": "محرك القراءة",
+  "ocrEngineAuto": "تلقائي",
+  "ocrEngineLatin": "لاتيني سريع",
+  "ocrEngineArabic": "عربي + إنجليزي",
+  "ocrArabicPack": "حزمة اللغة العربية",
+  "ocrPackNotInstalled": "غير مثبتة. تُنزَّل مرة واحدة فقط إذا طلبت ({size})، ثم تعمل القراءة دون إنترنت. المصدر: بيانات Tesseract الرسمية (رخصة Apache-2.0)، ويُتحقَّق من بصمة كل ملف.",
+  "@ocrPackNotInstalled": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrPackInstalled": "مثبتة ({size}) وتعمل دون إنترنت. «تلقائي» يستعملها الآن.",
+  "@ocrPackInstalled": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrPackDownload": "نزّل الحزمة ({size})",
+  "@ocrPackDownload": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrPackDownloading": "جارٍ التنزيل… {done} من {total}",
+  "@ocrPackDownloading": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrPackCancel": "إلغاء التنزيل",
+  "ocrPackRemove": "احذف الحزمة",
+  "ocrPackFailed": "تعذّر تنزيل الحزمة ({error}). تأكد من الاتصال بالإنترنت وحاول مرة أخرى.",
+  "@ocrPackFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrPackChecksum": "الملف الذي وصل لا يطابق البصمة المتوقعة فحُذف ولم يُستعمل. حاول مرة أخرى.",
+  "ocrLowConfidence": "ثقة منخفضة — راجع",
+  "ocrLowCount": "{n} من النصوص بثقة منخفضة، راجعها في المحرر قبل الطباعة.",
+  "@ocrLowCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
       }
     }
   }

@@ -9,6 +9,8 @@ import '../../designsystem/label_preview.dart';
 import '../../designsystem/tokens.dart';
 import '../../shared/l10n/gen/app_localizations.dart';
 import '../designs/design_service.dart';
+import 'ocr_engine.dart';
+import 'ocr_engine_card.dart';
 import 'photo_text_reader.dart';
 
 /// Label sizes offered for the new design (mm).
@@ -45,8 +47,16 @@ class _OcrPageState extends ConsumerState<OcrPage> {
     });
   }
 
+  OcrEngine get _engine => resolveOcrEngine(
+    ref.read(ocrEngineChoiceProvider).value ?? OcrEngineChoice.auto,
+    packInstalled: ref.read(ocrPackStateProvider).value == OcrPackState.installed,
+    supported: ref.read(tesseractSupportedProvider),
+  );
+
   Future<void> _take(bool camera) async {
-    final reader = ref.read(photoTextReaderProvider);
+    final reader = _engine == OcrEngine.tesseract
+        ? await ref.read(tesseractReaderProvider.future)
+        : ref.read(photoTextReaderProvider);
     final path = await reader.pick(camera: camera);
     if (path == null || !mounted) return;
     setState(() {
@@ -74,6 +84,9 @@ class _OcrPageState extends ConsumerState<OcrPage> {
     final t = Theme.of(context).textTheme;
     final c = Theme.of(context).colorScheme;
     final r = _result;
+    ref.watch(ocrEngineChoiceProvider);
+    ref.watch(ocrPackStateProvider);
+    final arabic = _engine == OcrEngine.tesseract;
     return Scaffold(
       appBar: AppBar(
         title: Text(l.ocrTitle),
@@ -83,7 +96,7 @@ class _OcrPageState extends ConsumerState<OcrPage> {
         padding: const EdgeInsets.all(SlsSpace.xl),
         children: [
           Container(
-            key: const Key('ocr-latin-note'),
+            key: Key(arabic ? 'ocr-arabic-note' : 'ocr-latin-note'),
             padding: const EdgeInsets.all(SlsSpace.md),
             decoration: BoxDecoration(
               color: c.tertiaryContainer,
@@ -96,13 +109,17 @@ class _OcrPageState extends ConsumerState<OcrPage> {
                 const SizedBox(width: SlsSpace.sm),
                 Expanded(
                   child: Text(
-                    l.ocrLatinOnly,
+                    arabic ? l.ocrTesseractNote : l.ocrLatinOnly,
                     style: t.bodyMedium?.copyWith(color: c.onTertiaryContainer),
                   ),
                 ),
               ],
             ),
           ),
+          if (ref.watch(tesseractSupportedProvider)) ...[
+            const SizedBox(height: SlsSpace.md),
+            const OcrEngineCard(),
+          ],
           const SizedBox(height: SlsSpace.lg),
           Text(l.ocrLabelSize, style: t.titleSmall),
           const SizedBox(height: SlsSpace.xs),
@@ -155,13 +172,19 @@ class _OcrPageState extends ConsumerState<OcrPage> {
               key: const Key('ocr-found'),
               style: t.titleSmall,
             ),
+            if (r.lowConfidence.isNotEmpty)
+              Text(
+                l.ocrLowCount('${r.lowConfidence.length}'),
+                key: const Key('ocr-low-count'),
+                style: t.bodyMedium?.copyWith(color: c.error),
+              ),
             const SizedBox(height: SlsSpace.sm),
             AspectRatio(
               aspectRatio: r.document.canvas.width / r.document.canvas.height,
               child: LabelPreview(key: const Key('ocr-preview'), document: r.document),
             ),
             const SizedBox(height: SlsSpace.sm),
-            for (final e in r.document.elements) _row(e),
+            for (final e in r.document.elements) _row(e, low: r.lowConfidence.contains(e.id)),
             const SizedBox(height: SlsSpace.md),
             FilledButton.icon(
               key: const Key('ocr-open'),
@@ -177,14 +200,20 @@ class _OcrPageState extends ConsumerState<OcrPage> {
     );
   }
 
-  Widget _row(LabelElement e) => ListTile(
+  Widget _row(LabelElement e, {bool low = false}) => ListTile(
+    key: low ? Key('ocr-low-${e.id}') : null,
     dense: true,
     contentPadding: EdgeInsets.zero,
-    leading: Icon(switch (e) {
-      BarcodeElement() => Icons.view_week_rounded,
-      QrElement() => Icons.qr_code_2_rounded,
-      _ => Icons.text_fields_rounded,
-    }),
+    leading: Icon(
+      low
+          ? Icons.warning_amber_rounded
+          : switch (e) {
+              BarcodeElement() => Icons.view_week_rounded,
+              QrElement() => Icons.qr_code_2_rounded,
+              _ => Icons.text_fields_rounded,
+            },
+      color: low ? Theme.of(context).colorScheme.error : null,
+    ),
     title: Text(
       switch (e) {
         TextElement(:final text) => text,
@@ -194,8 +223,12 @@ class _OcrPageState extends ConsumerState<OcrPage> {
       },
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
-      textDirection: TextDirection.ltr,
+      textDirection: _hasArabic(e) ? TextDirection.rtl : TextDirection.ltr,
     ),
-    subtitle: Text(e.name ?? ''),
+    subtitle: Text(
+      low ? '${e.name ?? ''} · ${AppLocalizations.of(context).ocrLowConfidence}' : (e.name ?? ''),
+    ),
   );
 }
+
+bool _hasArabic(LabelElement e) => e is TextElement && RegExp('[\u0600-\u06FF]').hasMatch(e.text);

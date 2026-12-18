@@ -3096,7 +3096,7 @@ abstract class AppLocalizations {
   /// No description provided for @ocrLatinOnly.
   ///
   /// In ar, this message translates to:
-  /// **'يقرأ الحروف اللاتينية (الإنجليزية) والأرقام والباركود فقط. قراءة النص العربي غير مدعومة في Google ML Kit على الجهاز، فأضف النص العربي بنفسك في المحرر.'**
+  /// **'محرك «لاتيني سريع» (Google ML Kit) يقرأ الحروف اللاتينية والأرقام والباركود فقط، وقراءة النص العربي غير مدعومة فيه. لقراءة العربية نزّل حزمة العربية أدناه، أو أضف النص العربي بنفسك في المحرر.'**
   String get ocrLatinOnly;
 
   /// No description provided for @ocrLabelSize.
@@ -3248,6 +3248,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أُخفي {count} جهاز BLE فقط (غير مدعوم).'**
   String btBleSkipped(int count);
+
+  /// No description provided for @ocrTesseractNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ العربية والإنجليزية والأرقام على الجهاز دون إنترنت (Tesseract). القراءة أبطأ من «لاتيني سريع» وقد تخطئ في الخطوط المزخرفة والصور المائلة، والنصوص غير المؤكدة تُعلَّم «راجع».'**
+  String get ocrTesseractNote;
+
+  /// No description provided for @ocrEngineTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'محرك القراءة'**
+  String get ocrEngineTitle;
+
+  /// No description provided for @ocrEngineAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي'**
+  String get ocrEngineAuto;
+
+  /// No description provided for @ocrEngineLatin.
+  ///
+  /// In ar, this message translates to:
+  /// **'لاتيني سريع'**
+  String get ocrEngineLatin;
+
+  /// No description provided for @ocrEngineArabic.
+  ///
+  /// In ar, this message translates to:
+  /// **'عربي + إنجليزي'**
+  String get ocrEngineArabic;
+
+  /// No description provided for @ocrArabicPack.
+  ///
+  /// In ar, this message translates to:
+  /// **'حزمة اللغة العربية'**
+  String get ocrArabicPack;
+
+  /// No description provided for @ocrPackNotInstalled.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مثبتة. تُنزَّل مرة واحدة فقط إذا طلبت ({size})، ثم تعمل القراءة دون إنترنت. المصدر: بيانات Tesseract الرسمية (رخصة Apache-2.0)، ويُتحقَّق من بصمة كل ملف.'**
+  String ocrPackNotInstalled(String size);
+
+  /// No description provided for @ocrPackInstalled.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثبتة ({size}) وتعمل دون إنترنت. «تلقائي» يستعملها الآن.'**
+  String ocrPackInstalled(String size);
+
+  /// No description provided for @ocrPackDownload.
+  ///
+  /// In ar, this message translates to:
+  /// **'نزّل الحزمة ({size})'**
+  String ocrPackDownload(String size);
+
+  /// No description provided for @ocrPackDownloading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التنزيل… {done} من {total}'**
+  String ocrPackDownloading(String done, String total);
+
+  /// No description provided for @ocrPackCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التنزيل'**
+  String get ocrPackCancel;
+
+  /// No description provided for @ocrPackRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف الحزمة'**
+  String get ocrPackRemove;
+
+  /// No description provided for @ocrPackFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تنزيل الحزمة ({error}). تأكد من الاتصال بالإنترنت وحاول مرة أخرى.'**
+  String ocrPackFailed(String error);
+
+  /// No description provided for @ocrPackChecksum.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف الذي وصل لا يطابق البصمة المتوقعة فحُذف ولم يُستعمل. حاول مرة أخرى.'**
+  String get ocrPackChecksum;
+
+  /// No description provided for @ocrLowConfidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثقة منخفضة — راجع'**
+  String get ocrLowConfidence;
+
+  /// No description provided for @ocrLowCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} من النصوص بثقة منخفضة، راجعها في المحرر قبل الطباعة.'**
+  String ocrLowCount(String n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
