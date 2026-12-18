@@ -1,5 +1,5 @@
 name: sls_integration
-description: "Neutral integration contracts (ProductDto, InvoiceLabelDto)."
+description: "Neutral integration contracts (ProductDto, InvoiceLabelDto), Open Food Facts lookup and the opt-in GitHub update check."
 version: 0.1.0
 publish_to: none
 resolution: workspace
