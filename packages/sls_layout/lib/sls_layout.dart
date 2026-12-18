@@ -15,6 +15,7 @@ export 'src/merge/merge_engine.dart';
 export 'src/snapping/snap_engine.dart';
 export 'src/templates/template_builder.dart';
 export 'src/templates/template_catalog.dart';
+export 'src/templates/template_gallery.dart';
 export 'src/variables/dates.dart';
 export 'src/variables/merge_context.dart';
 export 'src/variables/sample_data.dart';

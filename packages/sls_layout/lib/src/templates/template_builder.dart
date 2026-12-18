@@ -51,6 +51,7 @@ class RelativeLayout {
     bool bold = false,
     TextAlignment align = TextAlignment.start,
     double scale = 1,
+    TextDir dir = TextDir.auto,
   }) {
     final f = frame(x, y, w, h);
     _els.add(
@@ -62,6 +63,7 @@ class RelativeLayout {
             fontSizePt: (fontFor(f.height) * scale).clamp(4, 120).roundToDouble(),
             bold: bold,
             align: align,
+            direction: dir,
           ),
           name: field,
         ),
@@ -79,6 +81,7 @@ class RelativeLayout {
     BarcodeSymbology symbology = BarcodeSymbology.ean13,
     String sample = '6281007031233',
     String? field = 'barcode',
+    bool showText = true,
   }) => _els.add(
     BarcodeElement(
       _c(
@@ -88,10 +91,18 @@ class RelativeLayout {
       ),
       symbology: symbology,
       data: sample,
+      showText: showText,
     ),
   );
 
-  void qr(double x, double y, double size, {String sample = 'https://example.com', String? field}) {
+  void qr(
+    double x,
+    double y,
+    double size, {
+    String sample = 'https://example.com',
+    String? field,
+    MatrixSymbology symbology = MatrixSymbology.qr,
+  }) {
     final f = frame(x, y, size, size);
     final side = f.width < f.height ? f.width : f.height;
     _els.add(
@@ -102,6 +113,7 @@ class RelativeLayout {
           name: field,
         ),
         data: sample,
+        symbology: symbology,
       ),
     );
   }

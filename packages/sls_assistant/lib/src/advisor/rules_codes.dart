@@ -117,7 +117,7 @@ List<Suggestion> codeRules(LabelDocument merged, int dpi) {
     } else if (e is QrElement && e.data.isNotEmpty) {
       final MatrixSymbol sym;
       try {
-        sym = encodeQr(e.data, e.errorCorrection);
+        sym = encodeMatrix(e);
       } on SymbolEncodingException {
         out.add(Suggestion('qr.too_dense', AdviceLevel.error, elementId: e.id));
         continue;

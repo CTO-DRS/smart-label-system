@@ -10,6 +10,7 @@ export 'src/advisor/rules_layout.dart' show fitIntoSafeArea;
 export 'src/advisor/suggestion.dart';
 export 'src/advisor/text_metrics.dart';
 export 'src/arabic_normalizer.dart';
+export 'src/expiry/expiry_engine.dart';
 export 'src/guidance/checklist.dart';
 export 'src/guidance/guidance_engine.dart';
 export 'src/guidance/guidance_facts.dart';

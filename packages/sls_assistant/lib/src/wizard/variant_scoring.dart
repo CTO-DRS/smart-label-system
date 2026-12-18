@@ -96,7 +96,7 @@ VariantScore scoreLayout(
   }
   for (final q in doc.elements.whereType<QrElement>()) {
     final side = min(q.frame.width, q.frame.height);
-    final n = encodeQr(q.data, q.errorCorrection).size + 8;
+    final n = _matrixSize(q) + 8;
     final dots = _dots(side / n, dpi);
     fits.add(1);
     legs.add(min(1, side / 1200) * (dots >= 2 ? 1 : 0.4));
@@ -118,4 +118,13 @@ VariantScore scoreLayout(
     legibility: legibility,
     issues: List.unmodifiable(issues.toSet()),
   );
+}
+
+/// Modules per side, 21 (smallest QR) when the data cannot be encoded yet.
+int _matrixSize(QrElement q) {
+  try {
+    return encodeMatrix(q).size;
+  } on SymbolEncodingException {
+    return 21;
+  }
 }

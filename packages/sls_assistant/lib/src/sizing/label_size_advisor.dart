@@ -99,10 +99,10 @@ abstract final class LabelSizeAdvisor {
               minBarHeightHmm * 1.0,
             ),
           );
-        case QrElement(:final data, :final errorCorrection) when data.isNotEmpty:
+        case final QrElement q when q.data.isNotEmpty:
           final MatrixSymbol sym;
           try {
-            sym = encodeQr(data, errorCorrection);
+            sym = encodeMatrix(q);
           } on SymbolEncodingException {
             continue;
           }

@@ -11,6 +11,10 @@ abstract final class ProductFields {
   static const unit = 'unit';
   static const expiry = 'expiry';
   static const notes = 'notes';
+
+  /// Bracketed GS1 element string for GS1-128 / GS1 DataMatrix (0.5.0).
+  static const gs1 = 'gs1';
+  static const batch = 'batch';
 }
 
 /// Words that point an element at a product field (element name or binding
@@ -23,6 +27,8 @@ const _aliases = <String, List<String>>{
   ProductFields.unit: ['unit', 'وحده'],
   ProductFields.expiry: ['expiry', 'exp', 'date', 'انتهاء', 'صلاحيه', 'تاريخ'],
   ProductFields.notes: ['notes', 'note', 'extra', 'ملاحظات'],
+  ProductFields.gs1: ['gs1'],
+  ProductFields.batch: ['batch', 'lot', 'تشغيله'],
 };
 
 /// The product field an element stands for, from its binding field or its
