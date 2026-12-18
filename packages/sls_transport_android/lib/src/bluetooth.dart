@@ -68,7 +68,12 @@ class BluetoothState {
   final bool supported, enabled, connectGranted, scanGranted;
 }
 
-TransportException _bt(PlatformException e) => TransportException('Bluetooth ${e.code}: ${e.message}');
+/// Write failures carry the bytes already sent in `details`, which the print
+/// queue uses to decide whether a chunk may be resent.
+TransportException _bt(PlatformException e) => TransportException(
+  'Bluetooth ${e.code}: ${e.message}',
+  bytesSent: e.details is int && (e.details as int) >= 0 ? e.details as int : null,
+);
 
 /// Adapter state (no permission prompt).
 Future<BluetoothState> bluetoothState() async {

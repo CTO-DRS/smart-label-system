@@ -35,3 +35,8 @@ export 'src/zpl/zpl_builder.dart';
 export 'src/batch/batch_plan.dart';
 export 'src/batch/batch_planner.dart';
 export 'src/preview/thermal_preview.dart';
+export 'src/queue/queue_engine.dart';
+export 'src/queue/queue_io.dart';
+export 'src/queue/queue_job.dart';
+export 'src/queue/queue_store.dart';
+export 'src/queue/queue_rate.dart';

@@ -107,7 +107,11 @@ void main() {
     final t = AndroidBluetoothTransport('DC:0D:51:5F:43:3E');
     await expectLater(
       sendAll(t, Uint8List(2000)),
-      throwsA(isA<TransportException>().having((e) => e.message, 'message', contains('write_failed'))),
+      throwsA(
+        isA<TransportException>()
+            .having((e) => e.message, 'message', contains('write_failed'))
+            .having((e) => e.bytesSent, 'bytesSent (for the print queue)', 512),
+      ),
     );
     expect(methods().where((m) => m == 'btWrite').length, 1);
     expect(methods().last, 'btClose');

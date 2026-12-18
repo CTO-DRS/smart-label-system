@@ -13,8 +13,12 @@ abstract interface class PrinterTransport {
 
 /// Failure while opening or writing to a printer connection.
 class TransportException implements Exception {
-  TransportException(this.message);
+  TransportException(this.message, {this.bytesSent});
   final String message;
+
+  /// Bytes of the failed write that reached the printer, when the transport
+  /// knows (`0` = nothing went out, safe to resend); `null` = unknown.
+  final int? bytesSent;
   @override
   String toString() => 'TransportException: $message';
 }

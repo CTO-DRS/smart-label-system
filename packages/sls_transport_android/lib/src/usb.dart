@@ -85,7 +85,9 @@ class AndroidUsbTransport implements PrinterTransport {
       });
       return n ?? 0;
     } on PlatformException catch (e) {
-      throw TransportException('USB ${e.code}: ${e.message}');
+      // The plugin reports the bytes already sent in `details`.
+      final sent = e.details is int && (e.details as int) >= 0 ? e.details as int : null;
+      throw TransportException('USB ${e.code}: ${e.message}', bytesSent: sent);
     }
   }
 
