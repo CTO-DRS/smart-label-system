@@ -12,3 +12,8 @@ pubspec_overrides.yaml
 *.tmp
 installer/windows/Output/
 dist/
+
+# Android release signing (ADR 0020): never commit
+*.jks
+*.keystore
+**/android/key.properties

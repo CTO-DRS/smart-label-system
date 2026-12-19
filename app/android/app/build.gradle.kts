@@ -1,8 +1,26 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Release signing (ADR 0020). Values come from the environment (CI decodes the
+// ANDROID_KEYSTORE_* secrets) or from an untracked android/key.properties.
+// Without them, release builds fall back to the debug key (local/forks).
+val keyProps = Properties().apply {
+    val f = rootProject.file("key.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun signingValue(env: String, prop: String): String? =
+    System.getenv(env)?.takeIf { it.isNotBlank() } ?: keyProps.getProperty(prop)
+val releaseStoreFile = signingValue("SLS_KEYSTORE_PATH", "storeFile")
+val releaseStorePassword = signingValue("SLS_KEYSTORE_PASSWORD", "storePassword")
+val releaseKeyAlias = signingValue("SLS_KEY_ALIAS", "keyAlias")
+val releaseKeyPassword = signingValue("SLS_KEY_PASSWORD", "keyPassword")
+val hasReleaseKey = listOf(releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword)
+    .all { it != null } && file(releaseStoreFile!!).exists()
 
 android {
     namespace = "com.ctodrs.sls_app"
@@ -31,11 +49,25 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Release key when configured, else the debug key (not for distribution).
+            signingConfig = if (hasReleaseKey) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

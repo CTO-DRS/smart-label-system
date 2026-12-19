@@ -56,14 +56,33 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Build universal APK (release, signed with debug key — NOT for distribution)
+      - name: Decode release keystore (ADR 0020; skipped when the secret is absent, e.g. forks)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/sls-release.jks"
+            echo "SLS_KEYSTORE_PATH=$RUNNER_TEMP/sls-release.jks" >> "$GITHUB_ENV"
+            echo "Release keystore decoded."
+          else
+            echo "No release keystore secret: release builds use the debug key."
+          fi
+      - name: Build universal APK (release; release key when the secrets exist)
         working-directory: app
+        env:
+          SLS_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          SLS_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SLS_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           flutter build apk --release
           mkdir -p ../dist/android
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/android/SmartLabel-universal.apk
       - name: Build per-ABI APKs (--split-per-abi)
         working-directory: app
+        env:
+          SLS_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          SLS_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SLS_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           flutter build apk --release --split-per-abi
           for abi in arm64-v8a armeabi-v7a x86_64; do
