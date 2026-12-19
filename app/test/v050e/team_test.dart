@@ -14,13 +14,13 @@ import '../widgets/harness.dart';
 
 const cheap = PinCrypto(iterations: 2);
 
-/// A saved team: admin «مدير» 2580, supervisor «مشرف» 1357, operator «مشغّل» 2468.
+/// A saved team: admin «سارة» 2580, supervisor «خالد» 1357, operator «ريم» 2468.
 Future<InitialTeam> savedTeam({ApprovalPolicy policy = ApprovalPolicy.off}) async {
   final d = TeamDirectory(crypto: cheap);
-  await d.setup('مدير', '2580');
+  await d.setup('سارة', '2580');
   final admin = d.users.single;
-  await d.addUser(admin, 'مشرف', Role.supervisor, '1357');
-  await d.addUser(admin, 'مشغّل', Role.operator, '2468');
+  await d.addUser(admin, 'خالد', Role.supervisor, '1357');
+  await d.addUser(admin, 'ريم', Role.operator, '2468');
   return InitialTeam(directory: d.toJson(), approval: policy.toJson());
 }
 
@@ -128,7 +128,7 @@ void main() {
     final team = await savedTeam();
     final db = await pumpApp(t, size: const Size(1200, 900), overrides: teamOverrides(team));
     expect(find.byKey(const Key('team-sign-in')), findsOneWidget);
-    await t.tap(find.byKey(const Key('team-user-مشغّل')));
+    await t.tap(find.byKey(const Key('team-user-ريم')));
     await settle(t, 2);
     await t.enterText(find.byKey(const Key('team-pin')), '0000');
     await t.tap(find.byKey(const Key('team-sign-in')));

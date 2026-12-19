@@ -769,7 +769,7 @@
   "teamEnableTitle": "Create the first admin",
   "teamForbidden": "You don't have permission for this.",
   "teamForgotAdmin": "Forgot the admin PIN?",
-  "teamIntro": "Roles are optional and off by default. The admin manages everything, the supervisor edits, prints and approves, the operator only prints. PINs are kept as salted hashes on this device only.",
+  "teamIntro": "Roles are optional and off by default. The admin manages everything, the supervisor edits, prints and approves, the operator only prints. PINs themselves are never stored, only a salted hash, on this device only.",
   "teamLastAdmin": "At least one admin must remain.",
   "teamLock": "Lock",
   "teamLocked": "Too many attempts. Try again in {minutes} min.",

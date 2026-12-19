@@ -172,9 +172,19 @@ class _SyncPageState extends ConsumerState<SyncPage> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.shield_outlined),
+                  Icon(
+                    Icons.shield_outlined,
+                    color: Theme.of(context).colorScheme.onTertiaryContainer,
+                  ),
                   const SizedBox(width: SlsSpace.sm),
-                  Expanded(child: Text(l.syncSecurityNote, style: t.bodySmall)),
+                  Expanded(
+                    child: Text(
+                      l.syncSecurityNote,
+                      style: t.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onTertiaryContainer,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

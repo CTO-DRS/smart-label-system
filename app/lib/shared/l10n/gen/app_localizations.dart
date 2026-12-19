@@ -4710,7 +4710,7 @@ abstract class AppLocalizations {
   /// No description provided for @teamIntro.
   ///
   /// In ar, this message translates to:
-  /// **'الأدوار اختيارية ومتوقفة افتراضياً. المدير يدير كل شيء، والمشرف يعدّل ويطبع ويوافق، والمشغّل يطبع فقط. الرموز تُحفظ مشفّرة بتجزئة مملّحة على هذا الجهاز فقط.'**
+  /// **'الأدوار اختيارية ومتوقفة افتراضياً. المدير يدير كل شيء، والمشرف يعدّل ويطبع ويوافق، والمشغّل يطبع فقط. لا تُحفظ الرموز نفسها، بل تجزئة مملّحة لها على هذا الجهاز فقط.'**
   String get teamIntro;
 
   /// No description provided for @teamLastAdmin.

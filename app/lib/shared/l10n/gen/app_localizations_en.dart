@@ -2605,7 +2605,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get teamIntro =>
-      'Roles are optional and off by default. The admin manages everything, the supervisor edits, prints and approves, the operator only prints. PINs are kept as salted hashes on this device only.';
+      'Roles are optional and off by default. The admin manages everything, the supervisor edits, prints and approves, the operator only prints. PINs themselves are never stored, only a salted hash, on this device only.';
 
   @override
   String get teamLastAdmin => 'At least one admin must remain.';

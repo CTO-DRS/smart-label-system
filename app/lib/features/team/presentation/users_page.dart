@@ -37,11 +37,11 @@ class UsersPage extends ConsumerWidget {
         leading: IconButton(icon: const BackButtonIcon(), onPressed: () => context.go('/settings')),
         actions: [
           if (team.on)
-            TextButton.icon(
+            IconButton(
               key: const Key('team-audit'),
+              tooltip: l.auditTitle,
               onPressed: () => context.go('/team/audit'),
               icon: const Icon(Icons.receipt_long_outlined),
-              label: Text(l.auditTitle),
             ),
         ],
       ),

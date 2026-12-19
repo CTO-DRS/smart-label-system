@@ -83,14 +83,14 @@ void main() {
     final (db, sourceId) = await seed(t);
     final tr = FlakyTransport();
     await pump(t, db, tr, const ApprovalPolicy(enabled: true, maxLabels: 2));
-    await signIn(t, 'مشغّل', '2468');
+    await signIn(t, 'ريم', '2468');
     await goTo(t, '/batch/d1?source=$sourceId');
     await t.tap(find.byKey(const Key('batch-queue')));
     await settle(t);
     await t.tap(find.byKey(const Key('queue-confirm')));
     await settleMore(t);
     expect(find.text('بانتظار الموافقة'), findsOneWidget);
-    expect(find.text('طلبها مشغّل'), findsOneWidget);
+    expect(find.text('طلبها ريم'), findsOneWidget);
     expect(tr.sent, isEmpty);
     await t.tap(find.byKey(const Key('queue-approve')));
     await settle(t);
@@ -103,15 +103,15 @@ void main() {
     await t.tap(find.byKey(const Key('approval-ok')));
     await settleMore(t);
     expect(find.text('اكتمل'), findsOneWidget);
-    expect(find.text('طلبها مشغّل · وافق مدير'), findsOneWidget);
+    expect(find.text('طلبها ريم · وافق سارة'), findsOneWidget);
     expect(tr.sent, hasLength(1));
     final log = await t.runAsync(() => AuditRepository(db).recent(actionPrefix: 'print.'));
     final actions = {for (final e in log!) e.action: e.actor};
-    expect(actions['print.queued'], 'مشغّل');
-    expect(actions['print.approved'], 'مشغّل', reason: 'signed-in user; approver in details');
-    expect(actions['print.queue_done'], 'مشغّل');
+    expect(actions['print.queued'], 'ريم');
+    expect(actions['print.approved'], 'ريم', reason: 'signed-in user; approver in details');
+    expect(actions['print.queue_done'], 'ريم');
     final approved = log.firstWhere((e) => e.action == 'print.approved');
-    expect(jsonDecode(approved.detailsJson)['approver'], 'مدير');
+    expect(jsonDecode(approved.detailsJson)['approver'], 'سارة');
     await disposeApp(t, db);
   });
 
@@ -121,7 +121,7 @@ void main() {
     final (db, _) = await seed(t);
     final tr = FlakyTransport();
     await pump(t, db, tr, const ApprovalPolicy(enabled: true, templateIds: {'d1'}));
-    await signIn(t, 'مشغّل', '2468');
+    await signIn(t, 'ريم', '2468');
     await goTo(t, '/print/d1');
     await t.tap(find.byKey(const Key('do-print')));
     await settle(t);
@@ -133,7 +133,7 @@ void main() {
     await settle(t);
     await t.tap(find.byKey(const Key('approval-user')));
     await settle(t, 2);
-    await t.tap(find.text('مشرف · مشرف').last);
+    await t.tap(find.text('خالد · مشرف').last);
     await settle(t, 2);
     await t.enterText(find.byKey(const Key('approval-pin')), '1357');
     await t.tap(find.byKey(const Key('approval-ok')));
