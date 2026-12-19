@@ -3918,7 +3918,7 @@ abstract class AppLocalizations {
   /// No description provided for @expiryQty.
   ///
   /// In ar, this message translates to:
-  /// **'الكمية {qty}'**
+  /// **'الكمية {qty}'**
   String expiryQty(int qty);
 
   /// No description provided for @expiryQtyLabel.

@@ -138,11 +138,17 @@ class _Gs1PageState extends ConsumerState<Gs1Page> {
                     style: TextStyle(color: Theme.of(context).colorScheme.error),
                   )
                 else ...[
-                  SelectableText(
-                    r.bracketed!,
-                    key: const Key('gs1-result'),
-                    textDirection: TextDirection.ltr,
-                    style: Theme.of(context).textTheme.titleMedium,
+                  // One line, scaled down: element strings have no spaces to wrap at.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: SelectableText(
+                      r.bracketed!,
+                      key: const Key('gs1-result'),
+                      textDirection: TextDirection.ltr,
+                      maxLines: 1,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                   ),
                   const SizedBox(height: SlsSpace.sm),
                   AspectRatio(

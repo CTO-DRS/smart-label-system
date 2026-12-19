@@ -1371,7 +1371,7 @@
   },
   "expiryToday": "تنتهي اليوم",
   "expiryBatchNo": "التشغيلة",
-  "expiryQty": "الكمية {qty}",
+  "expiryQty": "الكمية {qty}",
   "@expiryQty": {
     "placeholders": {
       "qty": {

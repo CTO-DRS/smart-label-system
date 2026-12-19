@@ -45,11 +45,17 @@ class ExpiryPage extends ConsumerWidget {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('expiry-add'),
-        onPressed: () => showBatchDialog(context, ref),
-        icon: const Icon(Icons.add_rounded),
-        label: Text(l.expiryAddBatch),
+      // Phone: lift the button above the shell's floating bottom bar.
+      floatingActionButton: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.sizeOf(context).width < SlsBreakpoints.wide ? 84 : 0,
+        ),
+        child: FloatingActionButton.extended(
+          key: const Key('expiry-add'),
+          onPressed: () => showBatchDialog(context, ref),
+          icon: const Icon(Icons.add_rounded),
+          label: Text(l.expiryAddBatch),
+        ),
       ),
       body: report == null
           ? const Center(child: CircularProgressIndicator())
@@ -157,10 +163,12 @@ class _BatchTile extends ConsumerWidget {
         subtitle: Text(
           [
             '\u2066${expiryDate(b.expiry)}\u2069',
-            if (b.batch != null) '${l.expiryBatchNo}: \u2066${b.batch}\u2069',
-            if (b.quantity != null) l.expiryQty(b.quantity!),
-          ].join(' · '),
-          maxLines: 2,
+            [
+              if (b.batch != null) '${l.expiryBatchNo}:\u00A0\u2066${b.batch}\u2069',
+              if (b.quantity != null) l.expiryQty(b.quantity!),
+            ].join(' · '),
+          ].where((s) => s.isNotEmpty).join('\n'),
+          maxLines: 3,
           overflow: TextOverflow.ellipsis,
         ),
         trailing: Row(

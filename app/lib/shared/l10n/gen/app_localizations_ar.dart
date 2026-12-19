@@ -2169,7 +2169,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String expiryQty(int qty) {
-    return 'الكمية $qty';
+    return 'الكمية $qty';
   }
 
   @override

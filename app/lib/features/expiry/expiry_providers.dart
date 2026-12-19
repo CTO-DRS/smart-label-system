@@ -49,7 +49,7 @@ ExpiryAlert alertFor(AppLocalizations l, ExpiryNotice n) {
       : e.daysLeft == 0
       ? l.expiryToday
       : l.expiryDaysLeft(e.daysLeft);
-  final batch = b.batch == null ? '' : '${l.expiryBatchNo}: ${b.batch} · ';
+  final batch = b.batch == null ? '' : '${l.expiryBatchNo}:\u00A0${b.batch} · ';
   return (
     id: n.key.hashCode & 0x7fffffff,
     title: title,
