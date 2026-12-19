@@ -1,3 +1,4 @@
+import '../../../shared/errors/friendly_error.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -32,7 +33,7 @@ class LibraryActions {
       if (f == null) return;
       await importBytes(f.name, f.bytes);
     } on Object catch (e) {
-      _toast(l.operationFailed('$e'));
+      _toast(friendlyError(l, e));
     }
   }
 
@@ -60,7 +61,7 @@ class LibraryActions {
           );
       if (saved != null && context.mounted) _toast(l.productsExported(saved.path));
     } on Object catch (e) {
-      _toast(l.operationFailed('$e'));
+      _toast(friendlyError(l, e));
     }
   }
 

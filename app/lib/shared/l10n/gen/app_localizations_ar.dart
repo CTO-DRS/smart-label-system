@@ -2725,4 +2725,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get teamYou => 'أنت';
+
+  @override
+  String get fileErrTooLarge => 'الملف أكبر من الحجم المسموح.';
+
+  @override
+  String get fileErrDamaged => 'الملف تالف أو غير مكتمل. جرّب نسخة أخرى منه.';
+
+  @override
+  String get fileErrUnsupported => 'صيغة الملف غير مدعومة.';
+
+  @override
+  String get fileErrNoData => 'لم نجد بيانات في الملف.';
+
+  @override
+  String get fileErrTooManyColumns => 'عدد الأعمدة أكبر من المسموح (200).';
+
+  @override
+  String get fileErrNewer => 'الملف من إصدار أحدث من التطبيق. حدّث التطبيق أولاً.';
+
+  @override
+  String get fileErrChecksum => 'فشل التحقق من الملف: ربما تغيّر أو تلف أثناء النسخ.';
 }

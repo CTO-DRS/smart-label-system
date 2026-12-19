@@ -801,5 +801,12 @@
   "teamUsersTitle": "Users and permissions",
   "teamWhoIsUsing": "Who is using the app?",
   "teamWrongPin": "Wrong PIN. {left} attempts left.",
-  "teamYou": "you"
+  "teamYou": "you",
+  "fileErrTooLarge": "The file is larger than allowed.",
+  "fileErrDamaged": "The file is damaged or incomplete. Try another copy.",
+  "fileErrUnsupported": "This file type is not supported.",
+  "fileErrNoData": "No data was found in the file.",
+  "fileErrTooManyColumns": "Too many columns (the limit is 200).",
+  "fileErrNewer": "The file is from a newer app version. Update the app first.",
+  "fileErrChecksum": "The file failed its integrity check: it may have changed or been damaged while copying."
 }

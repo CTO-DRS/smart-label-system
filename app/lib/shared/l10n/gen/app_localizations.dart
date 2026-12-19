@@ -4904,6 +4904,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أنت'**
   String get teamYou;
+
+  /// No description provided for @fileErrTooLarge.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف أكبر من الحجم المسموح.'**
+  String get fileErrTooLarge;
+
+  /// No description provided for @fileErrDamaged.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف تالف أو غير مكتمل. جرّب نسخة أخرى منه.'**
+  String get fileErrDamaged;
+
+  /// No description provided for @fileErrUnsupported.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيغة الملف غير مدعومة.'**
+  String get fileErrUnsupported;
+
+  /// No description provided for @fileErrNoData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نجد بيانات في الملف.'**
+  String get fileErrNoData;
+
+  /// No description provided for @fileErrTooManyColumns.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الأعمدة أكبر من المسموح (200).'**
+  String get fileErrTooManyColumns;
+
+  /// No description provided for @fileErrNewer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف من إصدار أحدث من التطبيق. حدّث التطبيق أولاً.'**
+  String get fileErrNewer;
+
+  /// No description provided for @fileErrChecksum.
+  ///
+  /// In ar, this message translates to:
+  /// **'فشل التحقق من الملف: ربما تغيّر أو تلف أثناء النسخ.'**
+  String get fileErrChecksum;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,3 +1,4 @@
+import '../../../shared/errors/friendly_error.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -55,7 +56,7 @@ class HomeActions {
       if (file == null) return;
       bytes = await file.readAsBytes();
     } catch (e) {
-      _toast(l.operationFailed('$e'));
+      _toast(friendlyError(l, e));
       return;
     }
     try {
@@ -63,7 +64,7 @@ class HomeActions {
       _toast(l.importedDesign);
       if (context.mounted) context.go(Routes.editor(id));
     } catch (e) {
-      _toast(l.operationFailed('$e'));
+      _toast(friendlyError(l, e));
     }
   }
 

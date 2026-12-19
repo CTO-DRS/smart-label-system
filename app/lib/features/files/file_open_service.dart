@@ -1,3 +1,4 @@
+import '../../shared/errors/friendly_error.dart';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -63,7 +64,7 @@ class FileOpener {
     } on PickerUnavailable {
       if (context.mounted) context.go(Routes.data);
     } on Object catch (e) {
-      _toast(l.operationFailed('$e'));
+      _toast(friendlyError(l, e));
     }
   }
 
@@ -99,7 +100,7 @@ class FileOpener {
           _toast(l.dropUnsupported(name));
       }
     } on Object catch (e) {
-      _toast(l.operationFailed('$e'));
+      _toast(friendlyError(l, e));
     }
   }
 

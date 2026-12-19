@@ -1,3 +1,4 @@
+import '../../../shared/errors/friendly_error.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,7 +26,7 @@ Future<void> pasteAndImport(BuildContext context, WidgetRef ref) async {
     ref.read(guidanceMemoryProvider.notifier).master('import');
     if (context.mounted) context.go(Routes.dataSource(id));
   } on ImportException catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text(l.operationFailed(e.code))));
+    messenger.showSnackBar(SnackBar(content: Text(friendlyError(l, e))));
   }
 }
 

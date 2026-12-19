@@ -1,3 +1,4 @@
+import '../../../shared/errors/friendly_error.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -45,7 +46,7 @@ class _SyncPageState extends ConsumerState<SyncPage> {
     try {
       msg = await f(l);
     } on SyncBundleException catch (e) {
-      msg = l.syncBadFile(e.code);
+      msg = friendlyError(l, e);
     } on Object catch (e) {
       msg = l.operationFailed('$e');
     }

@@ -1,3 +1,4 @@
+import '../../../shared/errors/friendly_error.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -52,7 +53,7 @@ class DataSourcesPage extends ConsumerWidget {
             Skeleton(height: 72),
           ],
         ),
-        error: (e, _) => Center(child: Text(l.operationFailed('$e'))),
+        error: (e, _) => Center(child: Text(friendlyError(l, e))),
         data: (items) => items.isEmpty
             ? _Empty(folder: ref.read(dataImportServiceProvider).folderPath)
             : ListView.separated(
@@ -83,7 +84,7 @@ Future<void> importDataFile(BuildContext context, WidgetRef ref) async {
     if (context.mounted) await importFromFolder(context, ref);
     return;
   } on Object catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text(l.operationFailed('$e'))));
+    messenger.showSnackBar(SnackBar(content: Text(friendlyError(l, e))));
     return;
   }
   if (picked == null || !context.mounted) return;
@@ -98,9 +99,9 @@ Future<void> _importBytes(BuildContext context, WidgetRef ref, String name, List
     ref.read(guidanceMemoryProvider.notifier).master('import');
     if (context.mounted) context.go(Routes.dataSource(id));
   } on ImportException catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text(l.operationFailed(e.code))));
+    messenger.showSnackBar(SnackBar(content: Text(friendlyError(l, e))));
   } on Object catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text(l.operationFailed('$e'))));
+    messenger.showSnackBar(SnackBar(content: Text(friendlyError(l, e))));
   }
 }
 

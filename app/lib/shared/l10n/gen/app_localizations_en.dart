@@ -2715,4 +2715,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get teamYou => 'you';
+
+  @override
+  String get fileErrTooLarge => 'The file is larger than allowed.';
+
+  @override
+  String get fileErrDamaged => 'The file is damaged or incomplete. Try another copy.';
+
+  @override
+  String get fileErrUnsupported => 'This file type is not supported.';
+
+  @override
+  String get fileErrNoData => 'No data was found in the file.';
+
+  @override
+  String get fileErrTooManyColumns => 'Too many columns (the limit is 200).';
+
+  @override
+  String get fileErrNewer => 'The file is from a newer app version. Update the app first.';
+
+  @override
+  String get fileErrChecksum =>
+      'The file failed its integrity check: it may have changed or been damaged while copying.';
 }

@@ -1,3 +1,4 @@
+import '../../../shared/errors/friendly_error.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
@@ -30,7 +31,7 @@ class BackupActions {
           );
       if (saved != null && context.mounted) _toast(l.exportedTo(saved.path));
     } catch (e) {
-      if (context.mounted) _toast(l.operationFailed('$e'));
+      if (context.mounted) _toast(friendlyError(l, e));
     }
   }
 
@@ -43,7 +44,7 @@ class BackupActions {
     } on PickerUnavailable {
       await _restoreFromFolder();
     } catch (e) {
-      if (context.mounted) _toast(l.operationFailed('$e'));
+      if (context.mounted) _toast(friendlyError(l, e));
     }
   }
 
@@ -99,7 +100,7 @@ class BackupActions {
       await svc.restore(bytes);
       if (context.mounted) _toast(l.restoreDone);
     } catch (e) {
-      if (context.mounted) _toast(l.operationFailed('$e'));
+      if (context.mounted) _toast(friendlyError(l, e));
     }
   }
 }
