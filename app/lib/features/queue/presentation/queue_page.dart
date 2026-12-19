@@ -10,6 +10,7 @@ import '../../printing/application/printing_providers.dart';
 import '../application/batch_queue_source.dart';
 import '../application/queue_providers.dart';
 import '../../lan/presentation/lan_errors.dart' show isolateSizes;
+import '../../team/presentation/queue_approval.dart';
 import 'uncertain_card.dart';
 
 /// «طابور الطباعة»: jobs per printer with progress, an ETA estimate and
@@ -64,6 +65,7 @@ String stateText(AppLocalizations l, QueueJobState s) => switch (s) {
   QueueJobState.done => l.queueStateDone,
   QueueJobState.failed => l.queueStateFailed,
   QueueJobState.cancelled => l.queueStateCancelled,
+  QueueJobState.awaitingApproval => l.queueStateAwaiting,
 };
 
 /// Unit → the row number the user sees in the data (1-based).
@@ -86,6 +88,7 @@ class _JobCard extends ConsumerWidget {
     final color = switch (s) {
       QueueJobState.failed => t.colorScheme.error,
       QueueJobState.done => t.colorScheme.primary,
+      QueueJobState.awaitingApproval => t.colorScheme.tertiary,
       _ => t.colorScheme.onSurfaceVariant,
     };
     return Card(
@@ -135,10 +138,30 @@ class _JobCard extends ConsumerWidget {
                 ),
                 style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.error),
               ),
+            if (job.requestedBy != null)
+              Text(
+                job.approvedBy == null
+                    ? l.queueRequestedBy(job.requestedBy!)
+                    : l.queueRequestedApproved(job.requestedBy!, job.approvedBy!),
+                style: t.textTheme.bodySmall,
+              ),
             if (job.uncertain != null) UncertainCard(job: job),
             Wrap(
               spacing: SlsSpace.sm,
               children: [
+                if (s == QueueJobState.awaitingApproval) ...[
+                  FilledButton.icon(
+                    key: const Key('queue-approve'),
+                    onPressed: () => decideApproval(context, ref, job, approve: true),
+                    icon: const Icon(Icons.verified_rounded),
+                    label: Text(l.approvalApprove),
+                  ),
+                  OutlinedButton(
+                    key: const Key('queue-reject'),
+                    onPressed: () => decideApproval(context, ref, job, approve: false),
+                    child: Text(l.approvalReject),
+                  ),
+                ],
                 if (s == QueueJobState.pending || s == QueueJobState.printing)
                   OutlinedButton.icon(
                     key: const Key('queue-pause'),
@@ -160,7 +183,7 @@ class _JobCard extends ConsumerWidget {
                     icon: const Icon(Icons.replay_rounded),
                     label: Text(l.queueRetryFrom('${rowOf(job, job.sentUnits)}')),
                   ),
-                if (!s.finished)
+                if (!s.finished && s != QueueJobState.awaitingApproval)
                   TextButton(
                     key: const Key('queue-cancel'),
                     onPressed: req == QueueJobState.cancelled

@@ -15,6 +15,7 @@ import 'batch_queue_action.dart';
 import 'batch_settings.dart';
 import '../../smart/application/smart_providers.dart';
 import '../../smart/presentation/help_button.dart';
+import '../../team/presentation/approval_dialog.dart';
 
 /// "N records × copies" with a record navigator over the exact merged
 /// labels, per-record checks, and printing in jobs after confirmation.
@@ -78,6 +79,14 @@ class _BatchPageState extends ConsumerState<BatchPage> {
       ),
     );
     if (ok != true || !mounted) return;
+    final approved = await ensureApproved(
+      context,
+      ref,
+      labels: plan.totalLabels,
+      designId: widget.designId,
+      title: s.template!.name,
+    );
+    if (!approved || !mounted) return;
     setState(() => _busy = true);
     try {
       final sent = await ref

@@ -85,7 +85,18 @@ class PrintJobRepository {
         finishedAt: Value(_now()),
       ),
     );
+    // Who printed what: the actor is the signed-in user (ADR 0018).
+    final job = await (_db.select(_db.printJobs)..where((t) => t.id.equals(id))).getSingleOrNull();
+    final design = job == null
+        ? null
+        : await (_db.select(
+            _db.designs,
+          )..where((d) => d.id.equals(job.designId))).getSingleOrNull();
     await _audit.append('print.${status.name}', 'print_job', id, {
+      'design': ?job?.designId,
+      'name': ?design?.name,
+      'records': ?job?.recordCount,
+      'copies': ?job?.copies,
       'path': ?path?.name,
       'error': ?error,
     });

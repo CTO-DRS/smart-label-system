@@ -18,6 +18,7 @@ import '../features/designs/design_service.dart';
 import '../features/expiry/expiry_providers.dart';
 import '../features/queue/application/queue_providers.dart';
 import '../shared/logging/app_logger.dart';
+import '../features/team/application/team_controller.dart';
 import 'app.dart';
 import 'app_settings.dart';
 import 'providers.dart';
@@ -55,6 +56,10 @@ Future<void> bootstrap([List<String> args = const []]) async {
   await root.create(recursive: true);
   final db = AppDatabase(NativeDatabase.createInBackground(File(p.join(root.path, 'sls.sqlite'))));
   final settings = await loadAppSettings(SettingsRepository(db));
+  final team = InitialTeam(
+    directory: await SettingsRepository(db).read(TeamKeys.directory),
+    approval: await SettingsRepository(db).read(TeamKeys.approval),
+  );
   final opened = await openLaunchFile(db, args);
   AppLogger.instance.info('started; data folder ${root.path}');
   runApp(
@@ -66,6 +71,7 @@ Future<void> bootstrap([List<String> args = const []]) async {
           JsonFileQueueStore(File(p.join(root.path, 'print_queue.json'))),
         ),
         initialSettingsProvider.overrideWithValue(settings),
+        initialTeamProvider.overrideWithValue(team),
         if (opened != null) initialLocationProvider.overrideWithValue(Routes.editor(opened)),
       ],
       child: const SlsApp(),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../update/update_section.dart';
 import '../../lan/application/lan_providers.dart';
@@ -101,6 +102,34 @@ class SettingsPage extends ConsumerWidget {
                       group(Icons.straighten_rounded, l.units, [const UnitsSetting()]),
                       group(Icons.qr_code_scanner_rounded, l.scanSection, [const ScanSettings()]),
                       group(Icons.school_outlined, l.guidanceSection, [const GuidanceSettings()]),
+                      group(Icons.groups_2_outlined, l.teamSettingsSection, [
+                        Text(l.teamSettingsHelp, style: t.bodySmall),
+                        const SizedBox(height: SlsSpace.sm),
+                        Wrap(
+                          spacing: SlsSpace.md,
+                          runSpacing: SlsSpace.md,
+                          children: [
+                            OutlinedButton.icon(
+                              key: const Key('settings-users'),
+                              onPressed: () => context.go('/team/users'),
+                              icon: const Icon(Icons.manage_accounts_outlined),
+                              label: Text(l.teamUsersTitle),
+                            ),
+                            OutlinedButton.icon(
+                              key: const Key('settings-audit'),
+                              onPressed: () => context.go('/team/audit'),
+                              icon: const Icon(Icons.receipt_long_outlined),
+                              label: Text(l.auditTitle),
+                            ),
+                            OutlinedButton.icon(
+                              key: const Key('settings-sync'),
+                              onPressed: () => context.go('/settings/sync'),
+                              icon: const Icon(Icons.sync_rounded),
+                              label: Text(l.syncTitle),
+                            ),
+                          ],
+                        ),
+                      ]),
                       if (ref.watch(lanHostSupportedProvider))
                         group(Icons.lan_outlined, l.lanHostSection, [const LanHostSection()]),
                       group(Icons.backup_outlined, l.backupRestore, [

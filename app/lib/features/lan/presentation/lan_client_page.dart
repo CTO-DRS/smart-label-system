@@ -12,6 +12,7 @@ import '../../scan/barcode_scanner.dart';
 import '../application/lan_client_service.dart';
 import 'lan_connect_form.dart';
 import 'lan_errors.dart';
+import '../../team/presentation/approval_dialog.dart';
 
 /// «اطبع عبر الحاسوب» (Android): pair with a PC running «مضيف طباعة» by
 /// QR or address + PIN, pick one of its printers and send the label,
@@ -128,7 +129,18 @@ class _LanClientPageState extends ConsumerState<LanClientPage> {
     });
   }
 
-  Future<void> _send() => _run(() async {
+  Future<void> _send() async {
+    final ok = await ensureApproved(
+      context,
+      ref,
+      labels: _copies,
+      designId: widget.designId,
+      title: _doc?.name,
+    );
+    if (ok && mounted) await _sendNow();
+  }
+
+  Future<void> _sendNow() => _run(() async {
     final l = AppLocalizations.of(context);
     final job = await buildLanJob(_doc!, _printer!, _copies, ref.read(lanRendererProvider));
     await _client!.send(job);

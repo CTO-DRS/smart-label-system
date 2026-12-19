@@ -2403,4 +2403,326 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scaleCreate => 'أنشئ ملصق ميزان';
+
+  @override
+  String get approvalApprove => 'وافق';
+
+  @override
+  String get approvalApprover => 'المشرف أو المدير';
+
+  @override
+  String get approvalMaxHelp => 'اتركه فارغاً لعدم وضع حد';
+
+  @override
+  String get approvalMaxLabels => 'الحد الأقصى للملصقات دون موافقة';
+
+  @override
+  String get approvalNoDesigns => 'لا توجد تصاميم محفوظة بعد.';
+
+  @override
+  String get approvalPolicyHelp =>
+      'مهام المشغّل الكبيرة أو على تصاميم مختارة تحتاج رمز مشرف أو مدير.';
+
+  @override
+  String get approvalPolicySwitch => 'اطلب موافقة على طباعة المشغّل';
+
+  @override
+  String get approvalPolicyTitle => 'موافقة الطباعة';
+
+  @override
+  String get approvalReasonTemplate => 'هذا التصميم يحتاج موافقة قبل الطباعة.';
+
+  @override
+  String approvalReasonTooMany(String max) {
+    return 'المهمة أكثر من $max ملصق وتحتاج موافقة.';
+  }
+
+  @override
+  String get approvalReject => 'ارفض';
+
+  @override
+  String get approvalSameDeviceNote =>
+      'الموافقة تتم على هذا الجهاز برمز المشرف أو المدير. المهام المُرسلة إلى الطابور تنتظر حتى يوافق أحدهم من شاشة الطابور.';
+
+  @override
+  String get approvalTemplates => 'تصاميم تحتاج موافقة دائماً';
+
+  @override
+  String get approvalTitle => 'موافقة المشرف';
+
+  @override
+  String get auditAll => 'كل الأحداث';
+
+  @override
+  String get auditEmpty => 'لا توجد أحداث بعد.';
+
+  @override
+  String get auditExport => 'تصدير CSV';
+
+  @override
+  String get auditLanJob => 'طباعة من هاتف';
+
+  @override
+  String get auditPrintApproved => 'وافق على طباعة';
+
+  @override
+  String get auditPrintDone => 'طباعة مكتملة';
+
+  @override
+  String get auditPrintFailed => 'طباعة تعذّرت';
+
+  @override
+  String get auditPrintsOnly => 'الطباعة فقط';
+
+  @override
+  String get auditSignIn => 'دخول';
+
+  @override
+  String get auditSignInFailed => 'رمز خاطئ';
+
+  @override
+  String get auditSingleUser => 'المستخدم المحلي';
+
+  @override
+  String get auditSync => 'مزامنة';
+
+  @override
+  String get auditTitle => 'سجل التدقيق';
+
+  @override
+  String get queueAddedAwaiting => 'أُضيفت إلى الطابور بانتظار موافقة المشرف.';
+
+  @override
+  String queueRequestedApproved(String who, String by) {
+    return 'طلبها $who · وافق $by';
+  }
+
+  @override
+  String queueRequestedBy(String who) {
+    return 'طلبها $who';
+  }
+
+  @override
+  String get queueStateAwaiting => 'بانتظار الموافقة';
+
+  @override
+  String get syncAllowLan => 'اسمح بالمزامنة من الأجهزة الموثوقة';
+
+  @override
+  String get syncAllowLanHelp =>
+      'الهواتف المقترنة بهذا الحاسوب تزامن المكتبة والقوالب والإعدادات العامة معه.';
+
+  @override
+  String syncBadFile(String code) {
+    return 'ملف المزامنة غير صالح ($code).';
+  }
+
+  @override
+  String syncDone(String applied, String conflicts, String failed) {
+    return 'طُبّق $applied تغيير · $conflicts تعارض حُلّ بآخر تعديل · $failed تعذّر';
+  }
+
+  @override
+  String get syncExport => 'صدّر ملف مزامنة';
+
+  @override
+  String get syncFiles => 'ملفات المزامنة';
+
+  @override
+  String syncFolderFiles(String count) {
+    return 'قُرئ $count ملف من أجهزة أخرى.';
+  }
+
+  @override
+  String get syncFolderHelp =>
+      'اختر مجلداً مشتركاً (شبكة أو ذاكرة USB). كل جهاز يكتب ملفه فيه ويقرأ ملفات الأجهزة الأخرى.';
+
+  @override
+  String get syncFolderTitle => 'مزامنة عبر مجلد أو USB';
+
+  @override
+  String get syncImport => 'استورد ملف مزامنة';
+
+  @override
+  String get syncIntro =>
+      'تُزامَن مكتبة المنتجات والتشغيلات والتصاميم والإعدادات العامة. إذا عُدّل السجل نفسه على جهازين يُعتمد آخر تعديل، والحذف ينتقل أيضاً.';
+
+  @override
+  String syncLanDone(String name) {
+    return 'تمت المزامنة مع $name.';
+  }
+
+  @override
+  String get syncLanHelp => 'يزامن مع الحاسوب الذي اقترن به هذا الهاتف في «اطبع عبر الحاسوب».';
+
+  @override
+  String get syncLanNotPaired => 'اقترن بالحاسوب أولاً من «اطبع عبر الحاسوب».';
+
+  @override
+  String get syncLanNow => 'زامن مع الحاسوب';
+
+  @override
+  String get syncLanOff => 'المزامنة غير مسموحة على الحاسوب. فعّلها من الإعدادات ← المزامنة.';
+
+  @override
+  String get syncLanTitle => 'المزامنة عبر الشبكة المحلية';
+
+  @override
+  String get syncNothingNew => 'لا جديد للمزامنة.';
+
+  @override
+  String get syncNow => 'زامن الآن';
+
+  @override
+  String get syncPickFolder => 'اختر المجلد';
+
+  @override
+  String get syncSecurityNote =>
+      'لا تُزامَن أبداً: المستخدمون ورموز PIN ورمز الاسترداد وأسرار ربط الأجهزة والطابعات وصور المنتجات. الاتصال عبر الشبكة غير مشفّر (بلا TLS) لكنه موقّع لكل طلب، فاستخدمه على شبكة المحل الخاصة فقط. ملف المزامنة غير موقّع: استورد ملفات أجهزتك فقط.';
+
+  @override
+  String syncSkippedFiles(String files) {
+    return 'تُجوهلت ملفات غير صالحة: $files';
+  }
+
+  @override
+  String get syncTitle => 'المزامنة بين الأجهزة';
+
+  @override
+  String get teamAddUser => 'أضف مستخدماً';
+
+  @override
+  String get teamChangePin => 'غيّر الرمز';
+
+  @override
+  String get teamDisable => 'أوقف الأدوار';
+
+  @override
+  String get teamDisableConfirm =>
+      'سيُحذف كل المستخدمين ورموزهم ويعود التطبيق لمستخدم واحد بلا رمز. سجل التدقيق يبقى.';
+
+  @override
+  String get teamEnable => 'فعّل الأدوار';
+
+  @override
+  String get teamEnableTitle => 'أنشئ حساب المدير الأول';
+
+  @override
+  String get teamForbidden => 'ليست لديك صلاحية لهذا.';
+
+  @override
+  String get teamForgotAdmin => 'نسيت رمز المدير؟';
+
+  @override
+  String get teamIntro =>
+      'الأدوار اختيارية ومتوقفة افتراضياً. المدير يدير كل شيء، والمشرف يعدّل ويطبع ويوافق، والمشغّل يطبع فقط. الرموز تُحفظ مشفّرة بتجزئة مملّحة على هذا الجهاز فقط.';
+
+  @override
+  String get teamLastAdmin => 'يجب أن يبقى مدير واحد على الأقل.';
+
+  @override
+  String get teamLock => 'قفل';
+
+  @override
+  String teamLocked(String minutes) {
+    return 'محاولات كثيرة. حاول بعد $minutes دقيقة.';
+  }
+
+  @override
+  String teamMakeRole(String role) {
+    return 'اجعله $role';
+  }
+
+  @override
+  String get teamName => 'الاسم';
+
+  @override
+  String get teamNameRequired => 'اكتب الاسم.';
+
+  @override
+  String get teamNameTaken => 'الاسم مستخدم أو غير صالح.';
+
+  @override
+  String teamNeedPermission(String permission) {
+    return 'هذه الصفحة تحتاج صلاحية «$permission». ادخل بمستخدم لديه الصلاحية.';
+  }
+
+  @override
+  String get teamNewPin => 'الرمز الجديد';
+
+  @override
+  String get teamPin => 'الرمز (PIN)';
+
+  @override
+  String get teamPinAgain => 'أعد كتابة الرمز';
+
+  @override
+  String get teamPinMismatch => 'الرمزان غير متطابقين.';
+
+  @override
+  String get teamPinRule => 'من 4 إلى 8 أرقام.';
+
+  @override
+  String get teamPinTrivial => 'رمز سهل التخمين (مثل 0000 أو 1234). اختر غيره.';
+
+  @override
+  String get teamRecoverHelp =>
+      'اكتب رمز الاسترداد الذي ظهر عند تفعيل الأدوار، ثم رمزاً جديداً للمدير. يعمل الرمز مرة واحدة ويظهر لك رمز جديد.';
+
+  @override
+  String get teamRecoverReset => 'أعد تعيين رمز المدير';
+
+  @override
+  String get teamRecoveryBody =>
+      'اكتب هذا الرمز واحفظه في مكان آمن خارج الجهاز. يُستخدم مرة واحدة إذا نسي المدير رمزه، ولن يظهر مرة أخرى. لا يوجد باب خلفي آخر: من دونه يلزم حذف بيانات التطبيق.';
+
+  @override
+  String get teamRecoveryExplain => 'رمز استرداد جديد يلغي القديم.';
+
+  @override
+  String get teamRecoverySaved => 'حفظته';
+
+  @override
+  String get teamRecoveryTitle => 'رمز الاسترداد';
+
+  @override
+  String get teamRenewCode => 'رمز استرداد جديد';
+
+  @override
+  String get teamSettingsHelp =>
+      'أدوار اختيارية برموز PIN، سجل من طبع ماذا ومتى، ومزامنة المكتبة والقوالب بين الأجهزة.';
+
+  @override
+  String get teamSettingsSection => 'المستخدمون والمزامنة';
+
+  @override
+  String get teamSignIn => 'دخول';
+
+  @override
+  String teamSignedInAs(String name, String role) {
+    return '$name · $role';
+  }
+
+  @override
+  String get teamSwitchTitle => 'تبديل المستخدم';
+
+  @override
+  String get teamUnknownUser => 'المستخدم غير موجود.';
+
+  @override
+  String get teamUsers => 'المستخدمون';
+
+  @override
+  String get teamUsersTitle => 'المستخدمون والصلاحيات';
+
+  @override
+  String get teamWhoIsUsing => 'من يستخدم التطبيق؟';
+
+  @override
+  String teamWrongPin(String left) {
+    return 'رمز خاطئ. باقي $left محاولات.';
+  }
+
+  @override
+  String get teamYou => 'أنت';
 }

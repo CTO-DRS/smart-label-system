@@ -4334,6 +4334,576 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أنشئ ملصق ميزان'**
   String get scaleCreate;
+
+  /// No description provided for @approvalApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'وافق'**
+  String get approvalApprove;
+
+  /// No description provided for @approvalApprover.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشرف أو المدير'**
+  String get approvalApprover;
+
+  /// No description provided for @approvalMaxHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتركه فارغاً لعدم وضع حد'**
+  String get approvalMaxHelp;
+
+  /// No description provided for @approvalMaxLabels.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأقصى للملصقات دون موافقة'**
+  String get approvalMaxLabels;
+
+  /// No description provided for @approvalNoDesigns.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تصاميم محفوظة بعد.'**
+  String get approvalNoDesigns;
+
+  /// No description provided for @approvalPolicyHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام المشغّل الكبيرة أو على تصاميم مختارة تحتاج رمز مشرف أو مدير.'**
+  String get approvalPolicyHelp;
+
+  /// No description provided for @approvalPolicySwitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب موافقة على طباعة المشغّل'**
+  String get approvalPolicySwitch;
+
+  /// No description provided for @approvalPolicyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة الطباعة'**
+  String get approvalPolicyTitle;
+
+  /// No description provided for @approvalReasonTemplate.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا التصميم يحتاج موافقة قبل الطباعة.'**
+  String get approvalReasonTemplate;
+
+  /// No description provided for @approvalReasonTooMany.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهمة أكثر من {max} ملصق وتحتاج موافقة.'**
+  String approvalReasonTooMany(String max);
+
+  /// No description provided for @approvalReject.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفض'**
+  String get approvalReject;
+
+  /// No description provided for @approvalSameDeviceNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقة تتم على هذا الجهاز برمز المشرف أو المدير. المهام المُرسلة إلى الطابور تنتظر حتى يوافق أحدهم من شاشة الطابور.'**
+  String get approvalSameDeviceNote;
+
+  /// No description provided for @approvalTemplates.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصاميم تحتاج موافقة دائماً'**
+  String get approvalTemplates;
+
+  /// No description provided for @approvalTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة المشرف'**
+  String get approvalTitle;
+
+  /// No description provided for @auditAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الأحداث'**
+  String get auditAll;
+
+  /// No description provided for @auditEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أحداث بعد.'**
+  String get auditEmpty;
+
+  /// No description provided for @auditExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير CSV'**
+  String get auditExport;
+
+  /// No description provided for @auditLanJob.
+  ///
+  /// In ar, this message translates to:
+  /// **'طباعة من هاتف'**
+  String get auditLanJob;
+
+  /// No description provided for @auditPrintApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'وافق على طباعة'**
+  String get auditPrintApproved;
+
+  /// No description provided for @auditPrintDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'طباعة مكتملة'**
+  String get auditPrintDone;
+
+  /// No description provided for @auditPrintFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'طباعة تعذّرت'**
+  String get auditPrintFailed;
+
+  /// No description provided for @auditPrintsOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطباعة فقط'**
+  String get auditPrintsOnly;
+
+  /// No description provided for @auditSignIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول'**
+  String get auditSignIn;
+
+  /// No description provided for @auditSignInFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز خاطئ'**
+  String get auditSignInFailed;
+
+  /// No description provided for @auditSingleUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستخدم المحلي'**
+  String get auditSingleUser;
+
+  /// No description provided for @auditSync.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزامنة'**
+  String get auditSync;
+
+  /// No description provided for @auditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل التدقيق'**
+  String get auditTitle;
+
+  /// No description provided for @queueAddedAwaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيفت إلى الطابور بانتظار موافقة المشرف.'**
+  String get queueAddedAwaiting;
+
+  /// No description provided for @queueRequestedApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبها {who} · وافق {by}'**
+  String queueRequestedApproved(String who, String by);
+
+  /// No description provided for @queueRequestedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبها {who}'**
+  String queueRequestedBy(String who);
+
+  /// No description provided for @queueStateAwaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الموافقة'**
+  String get queueStateAwaiting;
+
+  /// No description provided for @syncAllowLan.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمح بالمزامنة من الأجهزة الموثوقة'**
+  String get syncAllowLan;
+
+  /// No description provided for @syncAllowLanHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهواتف المقترنة بهذا الحاسوب تزامن المكتبة والقوالب والإعدادات العامة معه.'**
+  String get syncAllowLanHelp;
+
+  /// No description provided for @syncBadFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف المزامنة غير صالح ({code}).'**
+  String syncBadFile(String code);
+
+  /// No description provided for @syncDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'طُبّق {applied} تغيير · {conflicts} تعارض حُلّ بآخر تعديل · {failed} تعذّر'**
+  String syncDone(String applied, String conflicts, String failed);
+
+  /// No description provided for @syncExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'صدّر ملف مزامنة'**
+  String get syncExport;
+
+  /// No description provided for @syncFiles.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفات المزامنة'**
+  String get syncFiles;
+
+  /// No description provided for @syncFolderFiles.
+  ///
+  /// In ar, this message translates to:
+  /// **'قُرئ {count} ملف من أجهزة أخرى.'**
+  String syncFolderFiles(String count);
+
+  /// No description provided for @syncFolderHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مجلداً مشتركاً (شبكة أو ذاكرة USB). كل جهاز يكتب ملفه فيه ويقرأ ملفات الأجهزة الأخرى.'**
+  String get syncFolderHelp;
+
+  /// No description provided for @syncFolderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزامنة عبر مجلد أو USB'**
+  String get syncFolderTitle;
+
+  /// No description provided for @syncImport.
+  ///
+  /// In ar, this message translates to:
+  /// **'استورد ملف مزامنة'**
+  String get syncImport;
+
+  /// No description provided for @syncIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُزامَن مكتبة المنتجات والتشغيلات والتصاميم والإعدادات العامة. إذا عُدّل السجل نفسه على جهازين يُعتمد آخر تعديل، والحذف ينتقل أيضاً.'**
+  String get syncIntro;
+
+  /// No description provided for @syncLanDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت المزامنة مع {name}.'**
+  String syncLanDone(String name);
+
+  /// No description provided for @syncLanHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'يزامن مع الحاسوب الذي اقترن به هذا الهاتف في «اطبع عبر الحاسوب».'**
+  String get syncLanHelp;
+
+  /// No description provided for @syncLanNotPaired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترن بالحاسوب أولاً من «اطبع عبر الحاسوب».'**
+  String get syncLanNotPaired;
+
+  /// No description provided for @syncLanNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'زامن مع الحاسوب'**
+  String get syncLanNow;
+
+  /// No description provided for @syncLanOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزامنة غير مسموحة على الحاسوب. فعّلها من الإعدادات ← المزامنة.'**
+  String get syncLanOff;
+
+  /// No description provided for @syncLanTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزامنة عبر الشبكة المحلية'**
+  String get syncLanTitle;
+
+  /// No description provided for @syncNothingNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا جديد للمزامنة.'**
+  String get syncNothingNew;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'زامن الآن'**
+  String get syncNow;
+
+  /// No description provided for @syncPickFolder.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المجلد'**
+  String get syncPickFolder;
+
+  /// No description provided for @syncSecurityNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تُزامَن أبداً: المستخدمون ورموز PIN ورمز الاسترداد وأسرار ربط الأجهزة والطابعات وصور المنتجات. الاتصال عبر الشبكة غير مشفّر (بلا TLS) لكنه موقّع لكل طلب، فاستخدمه على شبكة المحل الخاصة فقط. ملف المزامنة غير موقّع: استورد ملفات أجهزتك فقط.'**
+  String get syncSecurityNote;
+
+  /// No description provided for @syncSkippedFiles.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُجوهلت ملفات غير صالحة: {files}'**
+  String syncSkippedFiles(String files);
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزامنة بين الأجهزة'**
+  String get syncTitle;
+
+  /// No description provided for @teamAddUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مستخدماً'**
+  String get teamAddUser;
+
+  /// No description provided for @teamChangePin.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّر الرمز'**
+  String get teamChangePin;
+
+  /// No description provided for @teamDisable.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقف الأدوار'**
+  String get teamDisable;
+
+  /// No description provided for @teamDisableConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُحذف كل المستخدمين ورموزهم ويعود التطبيق لمستخدم واحد بلا رمز. سجل التدقيق يبقى.'**
+  String get teamDisableConfirm;
+
+  /// No description provided for @teamEnable.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّل الأدوار'**
+  String get teamEnable;
+
+  /// No description provided for @teamEnableTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ حساب المدير الأول'**
+  String get teamEnableTitle;
+
+  /// No description provided for @teamForbidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست لديك صلاحية لهذا.'**
+  String get teamForbidden;
+
+  /// No description provided for @teamForgotAdmin.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت رمز المدير؟'**
+  String get teamForgotAdmin;
+
+  /// No description provided for @teamIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأدوار اختيارية ومتوقفة افتراضياً. المدير يدير كل شيء، والمشرف يعدّل ويطبع ويوافق، والمشغّل يطبع فقط. الرموز تُحفظ مشفّرة بتجزئة مملّحة على هذا الجهاز فقط.'**
+  String get teamIntro;
+
+  /// No description provided for @teamLastAdmin.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن يبقى مدير واحد على الأقل.'**
+  String get teamLastAdmin;
+
+  /// No description provided for @teamLock.
+  ///
+  /// In ar, this message translates to:
+  /// **'قفل'**
+  String get teamLock;
+
+  /// No description provided for @teamLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كثيرة. حاول بعد {minutes} دقيقة.'**
+  String teamLocked(String minutes);
+
+  /// No description provided for @teamMakeRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'اجعله {role}'**
+  String teamMakeRole(String role);
+
+  /// No description provided for @teamName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get teamName;
+
+  /// No description provided for @teamNameRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الاسم.'**
+  String get teamNameRequired;
+
+  /// No description provided for @teamNameTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم مستخدم أو غير صالح.'**
+  String get teamNameTaken;
+
+  /// No description provided for @teamNeedPermission.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصفحة تحتاج صلاحية «{permission}». ادخل بمستخدم لديه الصلاحية.'**
+  String teamNeedPermission(String permission);
+
+  /// No description provided for @teamNewPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز الجديد'**
+  String get teamNewPin;
+
+  /// No description provided for @teamPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز (PIN)'**
+  String get teamPin;
+
+  /// No description provided for @teamPinAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد كتابة الرمز'**
+  String get teamPinAgain;
+
+  /// No description provided for @teamPinMismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمزان غير متطابقين.'**
+  String get teamPinMismatch;
+
+  /// No description provided for @teamPinRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'من 4 إلى 8 أرقام.'**
+  String get teamPinRule;
+
+  /// No description provided for @teamPinTrivial.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز سهل التخمين (مثل 0000 أو 1234). اختر غيره.'**
+  String get teamPinTrivial;
+
+  /// No description provided for @teamRecoverHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رمز الاسترداد الذي ظهر عند تفعيل الأدوار، ثم رمزاً جديداً للمدير. يعمل الرمز مرة واحدة ويظهر لك رمز جديد.'**
+  String get teamRecoverHelp;
+
+  /// No description provided for @teamRecoverReset.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد تعيين رمز المدير'**
+  String get teamRecoverReset;
+
+  /// No description provided for @teamRecoveryBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب هذا الرمز واحفظه في مكان آمن خارج الجهاز. يُستخدم مرة واحدة إذا نسي المدير رمزه، ولن يظهر مرة أخرى. لا يوجد باب خلفي آخر: من دونه يلزم حذف بيانات التطبيق.'**
+  String get teamRecoveryBody;
+
+  /// No description provided for @teamRecoveryExplain.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز استرداد جديد يلغي القديم.'**
+  String get teamRecoveryExplain;
+
+  /// No description provided for @teamRecoverySaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظته'**
+  String get teamRecoverySaved;
+
+  /// No description provided for @teamRecoveryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز الاسترداد'**
+  String get teamRecoveryTitle;
+
+  /// No description provided for @teamRenewCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز استرداد جديد'**
+  String get teamRenewCode;
+
+  /// No description provided for @teamSettingsHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوار اختيارية برموز PIN، سجل من طبع ماذا ومتى، ومزامنة المكتبة والقوالب بين الأجهزة.'**
+  String get teamSettingsHelp;
+
+  /// No description provided for @teamSettingsSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستخدمون والمزامنة'**
+  String get teamSettingsSection;
+
+  /// No description provided for @teamSignIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول'**
+  String get teamSignIn;
+
+  /// No description provided for @teamSignedInAs.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name} · {role}'**
+  String teamSignedInAs(String name, String role);
+
+  /// No description provided for @teamSwitchTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبديل المستخدم'**
+  String get teamSwitchTitle;
+
+  /// No description provided for @teamUnknownUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستخدم غير موجود.'**
+  String get teamUnknownUser;
+
+  /// No description provided for @teamUsers.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستخدمون'**
+  String get teamUsers;
+
+  /// No description provided for @teamUsersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستخدمون والصلاحيات'**
+  String get teamUsersTitle;
+
+  /// No description provided for @teamWhoIsUsing.
+  ///
+  /// In ar, this message translates to:
+  /// **'من يستخدم التطبيق؟'**
+  String get teamWhoIsUsing;
+
+  /// No description provided for @teamWrongPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز خاطئ. باقي {left} محاولات.'**
+  String teamWrongPin(String left);
+
+  /// No description provided for @teamYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت'**
+  String get teamYou;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

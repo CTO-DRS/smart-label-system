@@ -1527,5 +1527,203 @@
       }
     }
   },
-  "scaleCreate": "أنشئ ملصق ميزان"
+  "scaleCreate": "أنشئ ملصق ميزان",
+  "approvalApprove": "وافق",
+  "approvalApprover": "المشرف أو المدير",
+  "approvalMaxHelp": "اتركه فارغاً لعدم وضع حد",
+  "approvalMaxLabels": "الحد الأقصى للملصقات دون موافقة",
+  "approvalNoDesigns": "لا توجد تصاميم محفوظة بعد.",
+  "approvalPolicyHelp": "مهام المشغّل الكبيرة أو على تصاميم مختارة تحتاج رمز مشرف أو مدير.",
+  "approvalPolicySwitch": "اطلب موافقة على طباعة المشغّل",
+  "approvalPolicyTitle": "موافقة الطباعة",
+  "approvalReasonTemplate": "هذا التصميم يحتاج موافقة قبل الطباعة.",
+  "approvalReasonTooMany": "المهمة أكثر من {max} ملصق وتحتاج موافقة.",
+  "@approvalReasonTooMany": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalReject": "ارفض",
+  "approvalSameDeviceNote": "الموافقة تتم على هذا الجهاز برمز المشرف أو المدير. المهام المُرسلة إلى الطابور تنتظر حتى يوافق أحدهم من شاشة الطابور.",
+  "approvalTemplates": "تصاميم تحتاج موافقة دائماً",
+  "approvalTitle": "موافقة المشرف",
+  "auditAll": "كل الأحداث",
+  "auditEmpty": "لا توجد أحداث بعد.",
+  "auditExport": "تصدير CSV",
+  "auditLanJob": "طباعة من هاتف",
+  "auditPrintApproved": "وافق على طباعة",
+  "auditPrintDone": "طباعة مكتملة",
+  "auditPrintFailed": "طباعة تعذّرت",
+  "auditPrintsOnly": "الطباعة فقط",
+  "auditSignIn": "دخول",
+  "auditSignInFailed": "رمز خاطئ",
+  "auditSingleUser": "المستخدم المحلي",
+  "auditSync": "مزامنة",
+  "auditTitle": "سجل التدقيق",
+  "queueAddedAwaiting": "أُضيفت إلى الطابور بانتظار موافقة المشرف.",
+  "queueRequestedApproved": "طلبها {who} · وافق {by}",
+  "@queueRequestedApproved": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "by": {
+        "type": "String"
+      }
+    }
+  },
+  "queueRequestedBy": "طلبها {who}",
+  "@queueRequestedBy": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "queueStateAwaiting": "بانتظار الموافقة",
+  "syncAllowLan": "اسمح بالمزامنة من الأجهزة الموثوقة",
+  "syncAllowLanHelp": "الهواتف المقترنة بهذا الحاسوب تزامن المكتبة والقوالب والإعدادات العامة معه.",
+  "syncBadFile": "ملف المزامنة غير صالح ({code}).",
+  "@syncBadFile": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDone": "طُبّق {applied} تغيير · {conflicts} تعارض حُلّ بآخر تعديل · {failed} تعذّر",
+  "@syncDone": {
+    "placeholders": {
+      "applied": {
+        "type": "String"
+      },
+      "conflicts": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "syncExport": "صدّر ملف مزامنة",
+  "syncFiles": "ملفات المزامنة",
+  "syncFolderFiles": "قُرئ {count} ملف من أجهزة أخرى.",
+  "@syncFolderFiles": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "syncFolderHelp": "اختر مجلداً مشتركاً (شبكة أو ذاكرة USB). كل جهاز يكتب ملفه فيه ويقرأ ملفات الأجهزة الأخرى.",
+  "syncFolderTitle": "مزامنة عبر مجلد أو USB",
+  "syncImport": "استورد ملف مزامنة",
+  "syncIntro": "تُزامَن مكتبة المنتجات والتشغيلات والتصاميم والإعدادات العامة. إذا عُدّل السجل نفسه على جهازين يُعتمد آخر تعديل، والحذف ينتقل أيضاً.",
+  "syncLanDone": "تمت المزامنة مع {name}.",
+  "@syncLanDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "syncLanHelp": "يزامن مع الحاسوب الذي اقترن به هذا الهاتف في «اطبع عبر الحاسوب».",
+  "syncLanNotPaired": "اقترن بالحاسوب أولاً من «اطبع عبر الحاسوب».",
+  "syncLanNow": "زامن مع الحاسوب",
+  "syncLanOff": "المزامنة غير مسموحة على الحاسوب. فعّلها من الإعدادات ← المزامنة.",
+  "syncLanTitle": "المزامنة عبر الشبكة المحلية",
+  "syncNothingNew": "لا جديد للمزامنة.",
+  "syncNow": "زامن الآن",
+  "syncPickFolder": "اختر المجلد",
+  "syncSecurityNote": "لا تُزامَن أبداً: المستخدمون ورموز PIN ورمز الاسترداد وأسرار ربط الأجهزة والطابعات وصور المنتجات. الاتصال عبر الشبكة غير مشفّر (بلا TLS) لكنه موقّع لكل طلب، فاستخدمه على شبكة المحل الخاصة فقط. ملف المزامنة غير موقّع: استورد ملفات أجهزتك فقط.",
+  "syncSkippedFiles": "تُجوهلت ملفات غير صالحة: {files}",
+  "@syncSkippedFiles": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "syncTitle": "المزامنة بين الأجهزة",
+  "teamAddUser": "أضف مستخدماً",
+  "teamChangePin": "غيّر الرمز",
+  "teamDisable": "أوقف الأدوار",
+  "teamDisableConfirm": "سيُحذف كل المستخدمين ورموزهم ويعود التطبيق لمستخدم واحد بلا رمز. سجل التدقيق يبقى.",
+  "teamEnable": "فعّل الأدوار",
+  "teamEnableTitle": "أنشئ حساب المدير الأول",
+  "teamForbidden": "ليست لديك صلاحية لهذا.",
+  "teamForgotAdmin": "نسيت رمز المدير؟",
+  "teamIntro": "الأدوار اختيارية ومتوقفة افتراضياً. المدير يدير كل شيء، والمشرف يعدّل ويطبع ويوافق، والمشغّل يطبع فقط. الرموز تُحفظ مشفّرة بتجزئة مملّحة على هذا الجهاز فقط.",
+  "teamLastAdmin": "يجب أن يبقى مدير واحد على الأقل.",
+  "teamLock": "قفل",
+  "teamLocked": "محاولات كثيرة. حاول بعد {minutes} دقيقة.",
+  "@teamLocked": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "teamMakeRole": "اجعله {role}",
+  "@teamMakeRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "teamName": "الاسم",
+  "teamNameRequired": "اكتب الاسم.",
+  "teamNameTaken": "الاسم مستخدم أو غير صالح.",
+  "teamNeedPermission": "هذه الصفحة تحتاج صلاحية «{permission}». ادخل بمستخدم لديه الصلاحية.",
+  "@teamNeedPermission": {
+    "placeholders": {
+      "permission": {
+        "type": "String"
+      }
+    }
+  },
+  "teamNewPin": "الرمز الجديد",
+  "teamPin": "الرمز (PIN)",
+  "teamPinAgain": "أعد كتابة الرمز",
+  "teamPinMismatch": "الرمزان غير متطابقين.",
+  "teamPinRule": "من 4 إلى 8 أرقام.",
+  "teamPinTrivial": "رمز سهل التخمين (مثل 0000 أو 1234). اختر غيره.",
+  "teamRecoverHelp": "اكتب رمز الاسترداد الذي ظهر عند تفعيل الأدوار، ثم رمزاً جديداً للمدير. يعمل الرمز مرة واحدة ويظهر لك رمز جديد.",
+  "teamRecoverReset": "أعد تعيين رمز المدير",
+  "teamRecoveryBody": "اكتب هذا الرمز واحفظه في مكان آمن خارج الجهاز. يُستخدم مرة واحدة إذا نسي المدير رمزه، ولن يظهر مرة أخرى. لا يوجد باب خلفي آخر: من دونه يلزم حذف بيانات التطبيق.",
+  "teamRecoveryExplain": "رمز استرداد جديد يلغي القديم.",
+  "teamRecoverySaved": "حفظته",
+  "teamRecoveryTitle": "رمز الاسترداد",
+  "teamRenewCode": "رمز استرداد جديد",
+  "teamSettingsHelp": "أدوار اختيارية برموز PIN، سجل من طبع ماذا ومتى، ومزامنة المكتبة والقوالب بين الأجهزة.",
+  "teamSettingsSection": "المستخدمون والمزامنة",
+  "teamSignIn": "دخول",
+  "teamSignedInAs": "{name} · {role}",
+  "@teamSignedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "teamSwitchTitle": "تبديل المستخدم",
+  "teamUnknownUser": "المستخدم غير موجود.",
+  "teamUsers": "المستخدمون",
+  "teamUsersTitle": "المستخدمون والصلاحيات",
+  "teamWhoIsUsing": "من يستخدم التطبيق؟",
+  "teamWrongPin": "رمز خاطئ. باقي {left} محاولات.",
+  "@teamWrongPin": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "teamYou": "أنت"
 }

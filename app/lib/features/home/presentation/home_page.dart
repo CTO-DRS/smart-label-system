@@ -13,6 +13,7 @@ import '../../palette/command_palette.dart';
 import '../../recovery/recovery_banner.dart';
 import '../application/home_providers.dart';
 import '../application/print_last.dart';
+import '../../team/presentation/user_button.dart';
 import '../../smart/presentation/guide_card.dart';
 import '../../smart/presentation/help_button.dart';
 import 'home_actions.dart';
@@ -81,6 +82,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     icon: const Icon(Icons.manage_search_rounded),
                     onPressed: palette,
                   ),
+                  const UserButton(),
                   const HelpButton(screen: 'home'),
                   IconButton(
                     key: const Key('home-settings'),

@@ -8,6 +8,7 @@ import '../designsystem/tokens.dart';
 import '../features/home/presentation/create_sheet.dart';
 import '../features/lan/application/lan_providers.dart';
 import '../features/queue/presentation/queue_badge.dart';
+import '../features/team/presentation/user_button.dart';
 import '../shared/l10n/gen/app_localizations.dart';
 import 'router.dart';
 
@@ -61,6 +62,10 @@ class AppShell extends ConsumerWidget {
             NavigationRail(
               selectedIndex: _index,
               onDestinationSelected: go,
+              trailing: const Padding(
+                padding: EdgeInsets.only(top: SlsSpace.lg),
+                child: UserButton(),
+              ),
               leading: Padding(
                 padding: const EdgeInsets.symmetric(vertical: SlsSpace.lg),
                 child: Column(

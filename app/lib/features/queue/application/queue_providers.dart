@@ -11,6 +11,8 @@ import '../../printing/application/flutter_rasterizer.dart';
 import '../../printing/application/label_output.dart';
 import '../../printing/application/printing_providers.dart';
 import '../../printing/application/transport_factory.dart' as tf;
+import '../../../data/repositories/audit_repository.dart';
+import '../../team/application/team_controller.dart';
 import 'batch_queue_source.dart';
 
 /// Where the queue is saved. Bootstrap overrides it with a JSON file in the
@@ -51,8 +53,33 @@ final queueEngineProvider = FutureProvider<QueueEngine>((ref) async {
     sourceFor: (job) => _sourceFor(ref, deps, job),
   );
   await engine.init();
+  _auditFinished(ref, engine);
   return engine;
 });
+
+/// Writes a line to the audit log when a queued job ends, in the name of
+/// whoever queued it (ADR 0018).
+void _auditFinished(Ref ref, QueueEngine engine) {
+  final seen = {for (final j in engine.jobs) j.id: j.state};
+  final sub = engine.changes.listen((_) async {
+    for (final j in engine.jobs) {
+      final before = seen[j.id];
+      seen[j.id] = j.state;
+      if (before == j.state ||
+          !(j.state == QueueJobState.done || j.state == QueueJobState.failed)) {
+        continue;
+      }
+      final audit = AuditRepository(ref.read(databaseProvider), actor: j.requestedBy);
+      await audit.append('print.queue_${j.state.name}', 'queue_job', j.id, {
+        'name': j.title,
+        'labels': j.sentLabels,
+        'approvedBy': ?j.approvedBy,
+        'error': ?j.error,
+      });
+    }
+  });
+  ref.onDispose(sub.cancel);
+}
 
 Future<QueueChunkSource> _sourceFor(Ref ref, QueueDeps deps, QueueJob job) async {
   final spec = BatchQueueSpec.fromJson(job.spec);
@@ -111,6 +138,7 @@ Future<QueueJob> enqueueBatch(
   int? to,
   int copies = 1,
   String? copiesField,
+  bool needsApproval = false,
 }) async {
   final q = await ref.read(queueEngineProvider.future);
   final first = sourceId == null ? 1 : (from ?? 1).clamp(1, rowCount);
@@ -122,10 +150,21 @@ Future<QueueJob> enqueueBatch(
     copies: copies,
     copiesField: copiesField,
   );
-  return q.enqueue(
+  final requestedBy = ref.read(teamProvider).current?.name;
+  final job = await q.enqueue(
     printerId: setup.info.id,
     title: template.name,
     totalUnits: last - first + 1,
     spec: spec.toJson(),
+    needsApproval: needsApproval,
+    requestedBy: requestedBy,
   );
+  await ref.read(auditRepositoryProvider).append('print.queued', 'design', template.id, {
+    'name': template.name,
+    'rows': last - first + 1,
+    'copies': copies,
+    'printer': setup.info.displayName,
+    if (needsApproval) 'awaiting': true,
+  });
+  return job;
 }

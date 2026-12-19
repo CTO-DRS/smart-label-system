@@ -18,6 +18,7 @@ import 'thermal_preview_view.dart';
 import '../../lan/application/lan_providers.dart';
 import '../../smart/application/smart_providers.dart';
 import '../../smart/presentation/help_button.dart';
+import '../../team/presentation/approval_dialog.dart';
 
 /// Print dialog with an exact 1-bit preview of what will be sent.
 class PrintPage extends ConsumerStatefulWidget {
@@ -88,6 +89,14 @@ class _PrintPageState extends ConsumerState<PrintPage> {
     if (job == null) return;
     if (doc != null && !await ensureRequiredFilled(context, doc)) return;
     if (!mounted) return;
+    final approved = await ensureApproved(
+      context,
+      ref,
+      labels: _copies,
+      designId: widget.designId,
+      title: doc?.name,
+    );
+    if (!approved || !mounted) return;
     setState(() => _busy = true);
     try {
       await ref.read(printServiceProvider).printDesign(job);

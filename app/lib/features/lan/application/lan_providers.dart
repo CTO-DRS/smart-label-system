@@ -10,6 +10,7 @@ import '../../../data/repositories/settings_repository.dart';
 import '../../../shared/secure/secret_store.dart';
 import '../../printing/application/printing_providers.dart';
 import '../../printing/application/transport_factory.dart' as tf;
+import '../../sync/application/sync_providers.dart';
 import 'lan_job_printer.dart';
 import 'lan_trust_store.dart';
 
@@ -41,8 +42,12 @@ class LanHostState {
     this.paired = 0,
     this.devices = const [],
     this.error,
+    this.allowSync = false,
   });
   final bool loaded, enabled, running;
+
+  /// Trusted phones may sync the library, designs and settings (ADR 0018).
+  final bool allowSync;
   final int port;
   final String pin;
   final List<String> addresses;
@@ -66,6 +71,7 @@ class LanHostController extends Notifier<LanHostState> {
   LanHost? _host;
   StreamSubscription<void>? _sub;
   final _registry = DeviceRegistry();
+  var _allowSync = false;
   Set<String> _savedIds = {};
 
   LanTrustStore get _trust =>
@@ -86,6 +92,7 @@ class LanHostController extends Notifier<LanHostState> {
   Future<void> _load() async {
     final on = await _repo.readBool(SettingsRepository.lanHost) ?? false;
     final port = await _repo.read(SettingsRepository.lanPort);
+    _allowSync = await _repo.readBool(allowSyncKey) ?? false;
     await _trust.loadInto(_registry);
     _savedIds = {for (final d in _registry.devices) d.id};
     _registry.onChanged = () {
@@ -93,6 +100,7 @@ class LanHostController extends Notifier<LanHostState> {
       _refresh(force: true);
     };
     state = LanHostState(
+      allowSync: _allowSync,
       loaded: true,
       port: port is int ? port : lanDefaultPort,
       devices: _devices,
@@ -108,6 +116,7 @@ class LanHostController extends Notifier<LanHostState> {
     } else {
       await _stop();
       state = LanHostState(
+        allowSync: _allowSync,
         loaded: true,
         port: state.port,
         devices: _devices,
@@ -137,8 +146,24 @@ class LanHostController extends Notifier<LanHostState> {
     await _repo.write(SettingsRepository.lanPort, port);
     final wasOn = state.enabled;
     await _stop();
-    state = LanHostState(loaded: true, port: port, devices: _devices, paired: _registry.count);
+    state = LanHostState(
+      allowSync: _allowSync,
+      loaded: true,
+      port: port,
+      devices: _devices,
+      paired: _registry.count,
+    );
     if (wasOn) await _start();
+  }
+
+  static const allowSyncKey = 'lan.allow_sync';
+
+  /// Lets trusted phones sync (off by default); applies at once.
+  Future<void> setAllowSync(bool on) async {
+    _allowSync = on;
+    await _repo.write(allowSyncKey, on);
+    _host?.sync = on ? lanSyncHost(ref) : null;
+    _refresh(force: true);
   }
 
   void newPin() {
@@ -151,6 +176,7 @@ class LanHostController extends Notifier<LanHostState> {
     final host = LanHost(
       registry: _registry,
       name: Platform.localHostname,
+      sync: _allowSync ? lanSyncHost(ref) : null,
       delegate: LanJobPrinter(
         printersRepo: ref.read(printerRepositoryProvider),
         audit: ref.read(auditRepositoryProvider),
@@ -162,6 +188,7 @@ class LanHostController extends Notifier<LanHostState> {
       await ref.read(lanBindProvider)(host, state.port);
     } on Object catch (e) {
       state = LanHostState(
+        allowSync: _allowSync,
         loaded: true,
         enabled: true,
         port: state.port,
@@ -175,6 +202,7 @@ class LanHostController extends Notifier<LanHostState> {
     _sub = host.changes.listen((_) => _refresh());
     final addresses = await ref.read(lanAddressesProvider)();
     state = LanHostState(
+      allowSync: _allowSync,
       loaded: true,
       enabled: true,
       running: true,
@@ -198,6 +226,7 @@ class LanHostController extends Notifier<LanHostState> {
     if (h == null) {
       if (force) {
         state = LanHostState(
+          allowSync: _allowSync,
           loaded: true,
           port: state.port,
           devices: _devices,
@@ -207,6 +236,7 @@ class LanHostController extends Notifier<LanHostState> {
       return;
     }
     state = LanHostState(
+      allowSync: _allowSync,
       loaded: true,
       enabled: true,
       running: true,

@@ -20,6 +20,7 @@ dependencies:
   sls_import: any
   sls_assistant: any
   sls_lan: any
+  sls_team: any
   qr: ^3.0.0
   intl: any
   flutter_riverpod: ^3.0.0

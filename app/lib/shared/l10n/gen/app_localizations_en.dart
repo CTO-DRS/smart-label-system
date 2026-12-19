@@ -2393,4 +2393,326 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scaleCreate => 'Create scale label';
+
+  @override
+  String get approvalApprove => 'Approve';
+
+  @override
+  String get approvalApprover => 'Supervisor or admin';
+
+  @override
+  String get approvalMaxHelp => 'Leave empty for no limit';
+
+  @override
+  String get approvalMaxLabels => 'Most labels without approval';
+
+  @override
+  String get approvalNoDesigns => 'No saved designs yet.';
+
+  @override
+  String get approvalPolicyHelp =>
+      'Large operator jobs, or jobs on chosen designs, need a supervisor\'s or admin\'s PIN.';
+
+  @override
+  String get approvalPolicySwitch => 'Require approval for operator prints';
+
+  @override
+  String get approvalPolicyTitle => 'Print approval';
+
+  @override
+  String get approvalReasonTemplate => 'This design needs approval before printing.';
+
+  @override
+  String approvalReasonTooMany(String max) {
+    return 'The job is over $max labels and needs approval.';
+  }
+
+  @override
+  String get approvalReject => 'Reject';
+
+  @override
+  String get approvalSameDeviceNote =>
+      'Approval happens on this device with a supervisor\'s or admin\'s PIN. Jobs sent to the queue wait until one of them approves on the queue screen.';
+
+  @override
+  String get approvalTemplates => 'Designs that always need approval';
+
+  @override
+  String get approvalTitle => 'Supervisor approval';
+
+  @override
+  String get auditAll => 'All events';
+
+  @override
+  String get auditEmpty => 'No events yet.';
+
+  @override
+  String get auditExport => 'Export CSV';
+
+  @override
+  String get auditLanJob => 'Print from a phone';
+
+  @override
+  String get auditPrintApproved => 'Approved a print';
+
+  @override
+  String get auditPrintDone => 'Print done';
+
+  @override
+  String get auditPrintFailed => 'Print failed';
+
+  @override
+  String get auditPrintsOnly => 'Prints only';
+
+  @override
+  String get auditSignIn => 'Signed in';
+
+  @override
+  String get auditSignInFailed => 'Wrong PIN';
+
+  @override
+  String get auditSingleUser => 'Local user';
+
+  @override
+  String get auditSync => 'Sync';
+
+  @override
+  String get auditTitle => 'Audit log';
+
+  @override
+  String get queueAddedAwaiting => 'Added to the queue, waiting for a supervisor\'s approval.';
+
+  @override
+  String queueRequestedApproved(String who, String by) {
+    return 'Requested by $who · approved by $by';
+  }
+
+  @override
+  String queueRequestedBy(String who) {
+    return 'Requested by $who';
+  }
+
+  @override
+  String get queueStateAwaiting => 'Awaiting approval';
+
+  @override
+  String get syncAllowLan => 'Allow sync from trusted devices';
+
+  @override
+  String get syncAllowLanHelp =>
+      'Phones paired with this PC sync the library, designs and general settings with it.';
+
+  @override
+  String syncBadFile(String code) {
+    return 'The sync file is not valid ($code).';
+  }
+
+  @override
+  String syncDone(String applied, String conflicts, String failed) {
+    return '$applied changes applied · $conflicts conflicts resolved by the latest edit · $failed failed';
+  }
+
+  @override
+  String get syncExport => 'Export sync file';
+
+  @override
+  String get syncFiles => 'Sync files';
+
+  @override
+  String syncFolderFiles(String count) {
+    return 'Read $count files from other devices.';
+  }
+
+  @override
+  String get syncFolderHelp =>
+      'Choose a shared folder (network or USB stick). Each device writes its file there and reads the others\'.';
+
+  @override
+  String get syncFolderTitle => 'Sync through a folder or USB';
+
+  @override
+  String get syncImport => 'Import sync file';
+
+  @override
+  String get syncIntro =>
+      'The product library, batches, designs and general settings sync. When the same record changed on two devices the latest edit wins; deletes travel too.';
+
+  @override
+  String syncLanDone(String name) {
+    return 'Synced with $name.';
+  }
+
+  @override
+  String get syncLanHelp => 'Syncs with the PC this phone paired with in «Print via PC».';
+
+  @override
+  String get syncLanNotPaired => 'Pair with the PC first from «Print via PC».';
+
+  @override
+  String get syncLanNow => 'Sync with the PC';
+
+  @override
+  String get syncLanOff => 'Sync is not allowed on the PC. Turn it on in Settings → Sync.';
+
+  @override
+  String get syncLanTitle => 'Sync over the local network';
+
+  @override
+  String get syncNothingNew => 'Nothing new to sync.';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncPickFolder => 'Choose folder';
+
+  @override
+  String get syncSecurityNote =>
+      'Never synced: users, PINs, the recovery code, device pairing secrets, printers and product pictures. The network link is not encrypted (no TLS) but every request is signed; use it on the shop\'s private network only. Sync files are not signed: import only your own devices\' files.';
+
+  @override
+  String syncSkippedFiles(String files) {
+    return 'Skipped invalid files: $files';
+  }
+
+  @override
+  String get syncTitle => 'Sync between devices';
+
+  @override
+  String get teamAddUser => 'Add user';
+
+  @override
+  String get teamChangePin => 'Change PIN';
+
+  @override
+  String get teamDisable => 'Turn roles off';
+
+  @override
+  String get teamDisableConfirm =>
+      'All users and PINs are deleted and the app returns to a single user without a PIN. The audit log stays.';
+
+  @override
+  String get teamEnable => 'Turn roles on';
+
+  @override
+  String get teamEnableTitle => 'Create the first admin';
+
+  @override
+  String get teamForbidden => 'You don\'t have permission for this.';
+
+  @override
+  String get teamForgotAdmin => 'Forgot the admin PIN?';
+
+  @override
+  String get teamIntro =>
+      'Roles are optional and off by default. The admin manages everything, the supervisor edits, prints and approves, the operator only prints. PINs are kept as salted hashes on this device only.';
+
+  @override
+  String get teamLastAdmin => 'At least one admin must remain.';
+
+  @override
+  String get teamLock => 'Lock';
+
+  @override
+  String teamLocked(String minutes) {
+    return 'Too many attempts. Try again in $minutes min.';
+  }
+
+  @override
+  String teamMakeRole(String role) {
+    return 'Make $role';
+  }
+
+  @override
+  String get teamName => 'Name';
+
+  @override
+  String get teamNameRequired => 'Enter a name.';
+
+  @override
+  String get teamNameTaken => 'The name is taken or not valid.';
+
+  @override
+  String teamNeedPermission(String permission) {
+    return 'This page needs the «$permission» permission. Sign in as a user who has it.';
+  }
+
+  @override
+  String get teamNewPin => 'New PIN';
+
+  @override
+  String get teamPin => 'PIN';
+
+  @override
+  String get teamPinAgain => 'PIN again';
+
+  @override
+  String get teamPinMismatch => 'The PINs don\'t match.';
+
+  @override
+  String get teamPinRule => '4 to 8 digits.';
+
+  @override
+  String get teamPinTrivial => 'Easy to guess (like 0000 or 1234). Choose another.';
+
+  @override
+  String get teamRecoverHelp =>
+      'Type the recovery code shown when roles were turned on, then a new admin PIN. The code works once and a new one is shown.';
+
+  @override
+  String get teamRecoverReset => 'Reset admin PIN';
+
+  @override
+  String get teamRecoveryBody =>
+      'Write this code down and keep it somewhere safe off the device. It is used once if the admin forgets the PIN and will not be shown again. There is no other back door: without it the app\'s data must be deleted.';
+
+  @override
+  String get teamRecoveryExplain => 'A new recovery code cancels the old one.';
+
+  @override
+  String get teamRecoverySaved => 'I saved it';
+
+  @override
+  String get teamRecoveryTitle => 'Recovery code';
+
+  @override
+  String get teamRenewCode => 'New recovery code';
+
+  @override
+  String get teamSettingsHelp =>
+      'Optional roles with PINs, a log of who printed what and when, and library/template sync between devices.';
+
+  @override
+  String get teamSettingsSection => 'Users and sync';
+
+  @override
+  String get teamSignIn => 'Sign in';
+
+  @override
+  String teamSignedInAs(String name, String role) {
+    return '$name · $role';
+  }
+
+  @override
+  String get teamSwitchTitle => 'Switch user';
+
+  @override
+  String get teamUnknownUser => 'Unknown user.';
+
+  @override
+  String get teamUsers => 'Users';
+
+  @override
+  String get teamUsersTitle => 'Users and permissions';
+
+  @override
+  String get teamWhoIsUsing => 'Who is using the app?';
+
+  @override
+  String teamWrongPin(String left) {
+    return 'Wrong PIN. $left attempts left.';
+  }
+
+  @override
+  String get teamYou => 'you';
 }

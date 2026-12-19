@@ -6,6 +6,7 @@ import '../../../shared/l10n/gen/app_localizations.dart';
 import '../../printing/presentation/print_feedback.dart';
 import '../../queue/application/queue_providers.dart';
 import '../application/batch_controller.dart';
+import '../../team/presentation/approval_dialog.dart';
 
 /// Sends the rows to the printer's queue (any size: the queue renders one
 /// chunk at a time, so batches over the direct limit go here).
@@ -32,6 +33,8 @@ Future<void> sendBatchToQueue(BuildContext context, WidgetRef ref, BatchState s)
     ),
   );
   if (ok != true || !context.mounted) return;
+  // Operators' big or listed jobs wait in the queue for approval (ADR 0018).
+  final held = approvalNeeded(ref, labels: rows * s.copies, designId: t.id) != null;
   await enqueueBatch(
     ref,
     template: t,
@@ -42,8 +45,9 @@ Future<void> sendBatchToQueue(BuildContext context, WidgetRef ref, BatchState s)
     to: s.to,
     copies: s.copies,
     copiesField: s.rows.isEmpty ? null : s.copiesField,
+    needsApproval: held,
   );
   if (!context.mounted) return;
-  showSnack(context, l.queueAdded);
+  showSnack(context, held ? l.queueAddedAwaiting : l.queueAdded);
   context.go('/printers/queue');
 }

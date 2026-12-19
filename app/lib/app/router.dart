@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sls_team/sls_team.dart';
 
 import '../features/expiry/expiry_page.dart';
 import '../features/gs1/gs1_page.dart';
@@ -24,6 +26,12 @@ import '../features/settings/presentation/settings_page.dart';
 import '../features/smart/presentation/help_page.dart';
 import '../features/smart/presentation/wizard_page.dart';
 import '../features/templates/presentation/templates_page.dart';
+import '../features/sync/presentation/sync_page.dart';
+import '../features/team/application/route_guard.dart';
+import '../features/team/application/team_controller.dart';
+import '../features/team/presentation/audit_page.dart';
+import '../features/team/presentation/switch_user_page.dart';
+import '../features/team/presentation/users_page.dart';
 import 'popup_watch.dart';
 import 'shell.dart';
 
@@ -42,6 +50,10 @@ abstract final class Routes {
   static const gs1 = '/library/gs1';
   static const scale = '/library/scale';
   static const gallery = '/templates/gallery';
+  static const switchUser = '/team/switch';
+  static const users = '/team/users';
+  static const audit = '/team/audit';
+  static const sync = '/settings/sync';
   static String editor(String id) => '/editor/$id';
   static String batch(String id) => '/batch/$id';
   static String dataSource(String id) => '/data/$id';
@@ -60,9 +72,15 @@ final popupWatchProvider = Provider<PopupWatch>((ref) {
 
 final routerProvider = Provider<GoRouter>((ref) {
   final popups = ref.read(popupWatchProvider);
+  // Roles (ADR 0018): re-run the redirect when the user or roles change.
+  final teamChanges = ValueNotifier(0);
+  ref.listen(teamProvider, (_, _) => teamChanges.value++);
+  ref.onDispose(teamChanges.dispose);
   final router = GoRouter(
     initialLocation: ref.read(initialLocationProvider),
     observers: [popups.observer()],
+    refreshListenable: teamChanges,
+    redirect: (_, state) => teamRedirect(ref.read(teamProvider), state.uri),
     routes: [
       // Shell navigators also report to the root observers (notifyRootObserver).
       ShellRoute(
@@ -78,6 +96,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: Routes.gs1, builder: (_, _) => const Gs1Page()),
           GoRoute(path: Routes.scale, builder: (_, _) => const ScalePage()),
           GoRoute(path: Routes.gallery, builder: (_, _) => const GalleryPage()),
+          GoRoute(path: Routes.users, builder: (_, _) => const UsersPage()),
+          GoRoute(path: Routes.audit, builder: (_, _) => const AuditPage()),
+          GoRoute(path: Routes.sync, builder: (_, _) => const SyncPage()),
           GoRoute(
             path: '/data/:id',
             builder: (_, state) => DataSourcePage(sourceId: state.pathParameters['id']!),
@@ -90,6 +111,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, state) => PrinterFormPage(printerId: state.pathParameters['id']!),
           ),
         ],
+      ),
+      GoRoute(
+        path: Routes.switchUser,
+        builder: (_, state) => SwitchUserPage(
+          need: Permission.values.asNameMap()[state.uri.queryParameters['need']],
+          from: state.uri.queryParameters['from'],
+        ),
       ),
       GoRoute(path: Routes.create, builder: (_, _) => const WizardPage()),
       GoRoute(path: Routes.help, builder: (_, _) => const HelpPage()),
