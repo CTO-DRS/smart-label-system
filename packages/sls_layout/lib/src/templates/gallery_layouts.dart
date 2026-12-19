@@ -21,9 +21,9 @@ void _gPrice(RelativeLayout l) {
 
 void _gFood(RelativeLayout l) {
   l.text(0, 0, 1, 0.18, 'اسم المنتج', field: 'name_ar', bold: true, dir: _r);
-  l.text(0.45, 0.2, 0.55, 0.13, 'تاريخ الإنتاج: 2026-12-16', field: 'prod_date', format: 'prefix:الإنتاج: ', dir: _r, scale: 0.9);
-  l.text(0.45, 0.34, 0.55, 0.13, 'تاريخ الانتهاء: 2027-06-30', field: 'expiry', format: 'prefix:الانتهاء: ', bold: true, dir: _r, scale: 0.9);
-  l.text(0.45, 0.48, 0.55, 0.12, 'التشغيلة: L2401', field: 'batch', format: 'prefix:التشغيلة: ', dir: _r, scale: 0.85);
+  l.text(0.45, 0.2, 0.55, 0.13, 'تاريخ الإنتاج: 2026-12-16', field: 'prod_date', format: 'prefix:الإنتاج: ', dir: _r, scale: 0.9, fit: true);
+  l.text(0.45, 0.34, 0.55, 0.13, 'تاريخ الانتهاء: 2027-06-30', field: 'expiry', format: 'prefix:الانتهاء: ', bold: true, dir: _r, scale: 0.9, fit: true);
+  l.text(0.45, 0.48, 0.55, 0.12, 'التشغيلة: L2401', field: 'batch', format: 'prefix:التشغيلة: ', dir: _r, scale: 0.85, fit: true);
   l.text(0, 0.2, 0.42, 0.4, '0.00', field: 'price', format: 'currency:SAR:2:ar', bold: true, align: _c);
   l.barcode(0.05, 0.64, 0.9, 0.36);
 }
@@ -31,20 +31,20 @@ void _gFood(RelativeLayout l) {
 void _gPharmacy(RelativeLayout l) {
   l.border(radius: 0);
   l.text(0.03, 0.02, 0.94, 0.17, 'اسم الدواء', field: 'name_ar', bold: true, dir: _r);
-  l.text(0.03, 0.2, 0.94, 0.15, 'المريض: الاسم', field: 'patient', format: 'prefix:المريض: ', dir: _r, scale: 0.9);
-  l.text(0.03, 0.36, 0.94, 0.2, 'الجرعة: حبة كل ٨ ساعات', field: 'dose', format: 'prefix:الجرعة: ', bold: true, dir: _r);
+  l.text(0.03, 0.2, 0.94, 0.15, 'المريض: الاسم', field: 'patient', format: 'prefix:المريض: ', dir: _r, scale: 0.9, fit: true);
+  l.text(0.03, 0.36, 0.94, 0.2, 'الجرعة: حبة كل ٨ ساعات', field: 'dose', format: 'prefix:الجرعة: ', bold: true, dir: _r, fit: true);
   l.text(0.03, 0.58, 0.94, 0.14, 'بعد الأكل', field: 'notes', dir: _r, scale: 0.9);
   l.hLine(0.75);
-  l.text(0.4, 0.78, 0.57, 0.18, 'التاريخ: 2026-12-18', field: r'$today', format: 'prefix:التاريخ: ', dir: _r, scale: 0.8);
+  l.text(0.4, 0.78, 0.57, 0.18, 'التاريخ: 2026-12-18', field: r'$today', format: 'prefix:التاريخ: ', dir: _r, scale: 0.8, fit: true);
   l.text(0.03, 0.78, 0.36, 0.18, 'الصيدلي', field: 'pharmacist', dir: _r, scale: 0.8);
 }
 
 void _gShelf(RelativeLayout l) {
-  l.text(0.42, 0, 0.58, 0.48, 'اسم المنتج', field: 'name_ar', bold: true, dir: _r);
+  l.text(0.42, 0, 0.58, 0.48, 'اسم المنتج', field: 'name_ar', bold: true, dir: _r, fit: true);
   l.text(0.42, 0.5, 0.58, 0.2, 'SKU-1001', field: 'sku', dir: _r, scale: 0.85);
   l.barcode(0.42, 0.72, 0.58, 0.28, showText: false);
   l.box(0, 0, 0.4, 1);
-  l.text(0.02, 0.1, 0.36, 0.55, '0.00', field: 'price', format: 'price:2', bold: true, align: _c);
+  l.text(0.02, 0.1, 0.36, 0.55, '0.00', field: 'price', format: 'price:2', bold: true, align: _c, fit: true);
   l.text(0.02, 0.68, 0.36, 0.24, 'ر.س', align: _c, dir: _r, scale: 0.8);
 }
 
@@ -70,11 +70,11 @@ void _gAsset(RelativeLayout l) {
 
 void _gScale(RelativeLayout l) {
   l.text(0, 0, 1, 0.17, 'اسم الصنف', field: 'name_ar', bold: true, dir: _r);
-  l.text(0.52, 0.19, 0.48, 0.13, 'الوزن: 1.250 كجم', field: 'weight', format: 'prefix:الوزن: |suffix: كجم', dir: _r, scale: 0.9);
-  l.text(0.52, 0.33, 0.48, 0.13, 'سعر الكيلو: 39.99', field: 'unit_price', format: 'prefix:سعر الكيلو: ', dir: _r, scale: 0.9);
-  l.text(0.52, 0.47, 0.48, 0.12, 'الانتهاء: 2026-12-25', field: 'expiry', format: 'prefix:الانتهاء: ', dir: _r, scale: 0.85);
+  l.text(0.52, 0.19, 0.48, 0.13, 'الوزن: 1.250 كجم', field: 'weight', format: 'prefix:الوزن: |suffix: كجم', dir: _r, scale: 0.9, fit: true);
+  l.text(0.52, 0.33, 0.48, 0.13, 'سعر الكيلو: 39.99', field: 'unit_price', format: 'prefix:سعر الكيلو: ', dir: _r, scale: 0.9, fit: true);
+  l.text(0.52, 0.47, 0.48, 0.12, 'الانتهاء: 2026-12-25', field: 'expiry', format: 'prefix:الانتهاء: ', dir: _r, scale: 0.85, fit: true);
   l.text(0, 0.19, 0.5, 0.18, 'المبلغ', align: _c, dir: _r, scale: 0.8);
-  l.text(0, 0.36, 0.5, 0.24, '49.99 ر.س', field: 'total', bold: true, align: _c, dir: _r);
+  l.text(0, 0.36, 0.5, 0.24, '49.99 ر.س', field: 'total', bold: true, align: _c, dir: _r, fit: true);
   l.barcode(0.05, 0.63, 0.9, 0.37, sample: '2112345012506');
 }
 
