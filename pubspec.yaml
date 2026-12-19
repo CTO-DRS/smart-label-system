@@ -13,6 +13,7 @@ workspace:
   - packages/sls_transport_windows
   - packages/sls_transport_android
   - packages/sls_lan
+  - packages/sls_team
   - packages/sls_ocr_android
   - app
 dev_dependencies:

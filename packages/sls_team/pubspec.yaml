@@ -1,0 +1,13 @@
+name: sls_team
+description: "Optional local user roles (PBKDF2 PINs, lockout, permissions, recovery code), print approval policy, audit CSV and the sync merge engine (pure Dart)."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.9.0
+dependencies:
+  crypto: ^3.0.3
+  meta: ^1.11.0
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
