@@ -77,7 +77,8 @@ class JsonImporter implements DataImporter {
       if (v is Map && depth < 4) {
         _flatten(v.cast<String, Object?>(), key, out, depth + 1);
       } else if (v is Map || v is List) {
-        out[key] = jsonEncode(v);
+        final j = jsonEncode(v);
+        out[key] = j.length > limits.maxCellChars ? j.substring(0, limits.maxCellChars) : j;
       } else if (v is String && v.length > limits.maxCellChars) {
         out[key] = v.substring(0, limits.maxCellChars);
       } else {

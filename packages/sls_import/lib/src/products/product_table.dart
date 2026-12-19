@@ -45,7 +45,7 @@ ProductImport productsFromImport(ImportResult r, {String defaultCurrency = 'SAR'
   }
   String? v(ImportedRow row, String key) {
     final c = col[key];
-    final s = c == null ? null : '${row.values[c] ?? ''}'.trim();
+    final s = c == null ? null : unescapeCsvFormula('${row.values[c] ?? ''}'.trim());
     return s == null || s.isEmpty ? null : s;
   }
 
@@ -75,10 +75,20 @@ ProductImport productsFromImport(ImportResult r, {String defaultCurrency = 'SAR'
   return ProductImport(out, bad);
 }
 
+/// Cell starts a spreadsheet would run as a formula (OWASP CSV injection).
+const _formulaStarts = '=+-@\t\r';
+
+/// Undoes [productsToCsv]'s `'` guard on import (`'=1+1` → `=1+1`).
+String unescapeCsvFormula(String s) =>
+    s.length > 1 && s[0] == "'" && _formulaStarts.contains(s[1]) ? s.substring(1) : s;
+
 /// RFC 4180 CSV (UTF-8 with BOM so Excel shows Arabic), CRLF line ends.
+/// Cells starting with `=`, `+`, `-`, `@`, tab or CR get a leading `'` so a
+/// spreadsheet shows them as text instead of running them.
 String productsToCsv(Iterable<ProductRecord> products) {
   String q(Object? v) {
-    final s = v?.toString() ?? '';
+    var s = v?.toString() ?? '';
+    if (s.isNotEmpty && _formulaStarts.contains(s[0])) s = "'$s";
     return RegExp(r'[",\r\n]').hasMatch(s) ? '"${s.replaceAll('"', '""')}"' : s;
   }
 

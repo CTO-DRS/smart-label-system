@@ -10,7 +10,11 @@ typedef DecodedText = ({String text, TextEncodingUsed encoding});
 
 DecodedText decodeText(List<int> bytes) {
   if (bytes.length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF) {
-    return (text: utf8.decode(bytes.sublist(3)), encoding: TextEncodingUsed.utf8Bom);
+    // A BOM followed by damaged bytes still decodes (U+FFFD for bad bytes).
+    return (
+      text: utf8.decode(bytes.sublist(3), allowMalformed: true),
+      encoding: TextEncodingUsed.utf8Bom,
+    );
   }
   if (bytes.length >= 2 && bytes[0] == 0xFF && bytes[1] == 0xFE) {
     return (text: _utf16(bytes, 2, little: true), encoding: TextEncodingUsed.utf16le);
