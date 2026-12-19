@@ -38,6 +38,13 @@ void main() {
       expect(FormatPipeline.parse('currency:USD').apply('3'), '3.00 USD');
       expect(FormatPipeline.parse('prefix:SKU-').apply('12'), 'SKU-12');
       expect(FormatPipeline.parse('prefix:x').apply(''), '');
+      // Spaces inside text arguments are kept, also at the end of the spec.
+      expect(
+        FormatPipeline.parse('gtin14|prefix:GTIN ').apply('6281007031233'),
+        'GTIN 06281007031233',
+      );
+      expect(FormatPipeline.parse('prefix:الوزن: |suffix: كجم').apply('1.250'), 'الوزن: 1.250 كجم');
+      expect(FormatPipeline.parse(' maxlen: 3 ').apply('abcdef'), 'abc');
       expect(FormatPipeline.parse('suffix: كجم').apply('2'), '2 كجم');
       expect(FormatPipeline.parse('maxlen:3').apply('abcdef'), 'abc');
       expect(FormatPipeline.parse('price:2|digits:arabic').apply('12.5'), '١٢٫٥٠');

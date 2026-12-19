@@ -31,9 +31,11 @@ class FormatPipeline {
     final steps = <FormatStep>[];
     String? def;
     for (final raw in spec.split('|')) {
-      final parts = raw.trim().split(':');
-      final name = parts.first.toLowerCase();
-      final args = parts.sublist(1);
+      final parts = raw.trimLeft().split(':');
+      final name = parts.first.trim().toLowerCase();
+      // Text arguments keep their spaces ('prefix:LOT ', 'suffix: كجم').
+      final text = name == 'prefix' || name == 'suffix' || name == 'default';
+      final args = [for (final a in parts.sublist(1)) text ? a : a.trim()];
       if (name == 'default') {
         def = args.join(':');
         continue;
