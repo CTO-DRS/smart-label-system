@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sls_team/sls_team.dart';
 
+import '../features/crash/crash_reports_page.dart';
 import '../features/expiry/expiry_page.dart';
 import '../features/gs1/gs1_page.dart';
 import '../features/gs1/scale_page.dart';
@@ -54,6 +55,7 @@ abstract final class Routes {
   static const users = '/team/users';
   static const audit = '/team/audit';
   static const sync = '/settings/sync';
+  static const crashes = '/settings/crashes';
   static String editor(String id) => '/editor/$id';
   static String batch(String id) => '/batch/$id';
   static String dataSource(String id) => '/data/$id';
@@ -99,6 +101,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: Routes.users, builder: (_, _) => const UsersPage()),
           GoRoute(path: Routes.audit, builder: (_, _) => const AuditPage()),
           GoRoute(path: Routes.sync, builder: (_, _) => const SyncPage()),
+          GoRoute(path: Routes.crashes, builder: (_, _) => const CrashReportsPage()),
           GoRoute(
             path: '/data/:id',
             builder: (_, state) => DataSourcePage(sourceId: state.pathParameters['id']!),

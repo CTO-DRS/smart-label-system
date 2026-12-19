@@ -1732,5 +1732,76 @@
   "fileErrNoData": "لم نجد بيانات في الملف.",
   "fileErrTooManyColumns": "عدد الأعمدة أكبر من المسموح (200).",
   "fileErrNewer": "الملف من إصدار أحدث من التطبيق. حدّث التطبيق أولاً.",
-  "fileErrChecksum": "فشل التحقق من الملف: ربما تغيّر أو تلف أثناء النسخ."
+  "fileErrChecksum": "فشل التحقق من الملف: ربما تغيّر أو تلف أثناء النسخ.",
+  "crashTitle": "تقارير الأعطال",
+  "crashIntro": "عند حدوث خطأ غير متوقع يحفظ التطبيق تقريراً على هذا الجهاز فقط (آخر 20 تقريراً)، بعد حذف محتوى الملصقات والمسارات وعناوين IP. لا يُرسل شيء عبر الإنترنت؛ يمكنك حفظ تقرير في ملف أو نسخه لإرساله للدعم إن أردت.",
+  "crashNone": "لا توجد تقارير أعطال.",
+  "crashSave": "حفظ في ملف",
+  "crashCopy": "نسخ للمشاركة",
+  "crashCopied": "نُسخ التقرير. الصقه في رسالة للدعم.",
+  "crashClear": "حذف كل التقارير",
+  "crashClearConfirm": "حذف كل تقارير الأعطال من هذا الجهاز؟",
+  "crashEnabled": "حفظ تقارير الأعطال محلياً",
+  "crashEnabledHelp": "بلا إنترنت وبلا بيانات شخصية. أوقفه إن لم ترغب بذلك.",
+  "crashOpen": "عرض التقارير ({count})",
+  "@crashOpen": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsSection": "التشخيص",
+  "a11ySection": "إمكانية الوصول",
+  "a11yHighContrast": "تباين عالٍ",
+  "a11yHighContrastHelp": "ألوان أقوى وحدود أوضح وخط أعرض.",
+  "a11yTextSize": "حجم النص",
+  "a11yTextSystem": "النظام",
+  "a11yTextHelp": "«النظام» يتبع حجم خط الجهاز حتى 200%.",
+  "a11yReaderHelp": "الأزرار وعناصر الملصق وطابور الطباعة لها أسماء عربية لقارئ الشاشة (TalkBack وNarrator).",
+  "a11yPreview": "معاينة: ملصق سعر 58×40",
+  "semCanvas": "لوحة الملصق، {count} عناصر",
+  "@semCanvas": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "semElement": "{kind}: {content}",
+  "@semElement": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "content": {
+        "type": "String"
+      }
+    }
+  },
+  "semElementSelected": "محدد",
+  "semQueueJob": "مهمة طباعة {title}، {status}، {done} من {total}",
+  "@semQueueJob": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "semElemText": "نص",
+  "semElemBarcode": "باركود",
+  "semElemQr": "رمز QR",
+  "semElemImage": "صورة",
+  "semElemShape": "شكل",
+  "semElemLine": "خط",
+  "semElemOther": "عنصر"
 }

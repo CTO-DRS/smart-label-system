@@ -4946,6 +4946,192 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'فشل التحقق من الملف: ربما تغيّر أو تلف أثناء النسخ.'**
   String get fileErrChecksum;
+
+  /// No description provided for @crashTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقارير الأعطال'**
+  String get crashTitle;
+
+  /// No description provided for @crashIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند حدوث خطأ غير متوقع يحفظ التطبيق تقريراً على هذا الجهاز فقط (آخر 20 تقريراً)، بعد حذف محتوى الملصقات والمسارات وعناوين IP. لا يُرسل شيء عبر الإنترنت؛ يمكنك حفظ تقرير في ملف أو نسخه لإرساله للدعم إن أردت.'**
+  String get crashIntro;
+
+  /// No description provided for @crashNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تقارير أعطال.'**
+  String get crashNone;
+
+  /// No description provided for @crashSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ في ملف'**
+  String get crashSave;
+
+  /// No description provided for @crashCopy.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ للمشاركة'**
+  String get crashCopy;
+
+  /// No description provided for @crashCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'نُسخ التقرير. الصقه في رسالة للدعم.'**
+  String get crashCopied;
+
+  /// No description provided for @crashClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف كل التقارير'**
+  String get crashClear;
+
+  /// No description provided for @crashClearConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف كل تقارير الأعطال من هذا الجهاز؟'**
+  String get crashClearConfirm;
+
+  /// No description provided for @crashEnabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ تقارير الأعطال محلياً'**
+  String get crashEnabled;
+
+  /// No description provided for @crashEnabledHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا إنترنت وبلا بيانات شخصية. أوقفه إن لم ترغب بذلك.'**
+  String get crashEnabledHelp;
+
+  /// No description provided for @crashOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض التقارير ({count})'**
+  String crashOpen(String count);
+
+  /// No description provided for @diagnosticsSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'التشخيص'**
+  String get diagnosticsSection;
+
+  /// No description provided for @a11ySection.
+  ///
+  /// In ar, this message translates to:
+  /// **'إمكانية الوصول'**
+  String get a11ySection;
+
+  /// No description provided for @a11yHighContrast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تباين عالٍ'**
+  String get a11yHighContrast;
+
+  /// No description provided for @a11yHighContrastHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألوان أقوى وحدود أوضح وخط أعرض.'**
+  String get a11yHighContrastHelp;
+
+  /// No description provided for @a11yTextSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم النص'**
+  String get a11yTextSize;
+
+  /// No description provided for @a11yTextSystem.
+  ///
+  /// In ar, this message translates to:
+  /// **'النظام'**
+  String get a11yTextSystem;
+
+  /// No description provided for @a11yTextHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'«النظام» يتبع حجم خط الجهاز حتى 200%.'**
+  String get a11yTextHelp;
+
+  /// No description provided for @a11yReaderHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأزرار وعناصر الملصق وطابور الطباعة لها أسماء عربية لقارئ الشاشة (TalkBack وNarrator).'**
+  String get a11yReaderHelp;
+
+  /// No description provided for @a11yPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة: ملصق سعر 58×40'**
+  String get a11yPreview;
+
+  /// No description provided for @semCanvas.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة الملصق، {count} عناصر'**
+  String semCanvas(String count);
+
+  /// No description provided for @semElement.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind}: {content}'**
+  String semElement(String kind, String content);
+
+  /// No description provided for @semElementSelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'محدد'**
+  String get semElementSelected;
+
+  /// No description provided for @semQueueJob.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة طباعة {title}، {status}، {done} من {total}'**
+  String semQueueJob(String title, String status, String done, String total);
+
+  /// No description provided for @semElemText.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص'**
+  String get semElemText;
+
+  /// No description provided for @semElemBarcode.
+  ///
+  /// In ar, this message translates to:
+  /// **'باركود'**
+  String get semElemBarcode;
+
+  /// No description provided for @semElemQr.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز QR'**
+  String get semElemQr;
+
+  /// No description provided for @semElemImage.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة'**
+  String get semElemImage;
+
+  /// No description provided for @semElemShape.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكل'**
+  String get semElemShape;
+
+  /// No description provided for @semElemLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'خط'**
+  String get semElemLine;
+
+  /// No description provided for @semElemOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنصر'**
+  String get semElemOther;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

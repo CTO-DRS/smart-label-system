@@ -2737,4 +2737,107 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fileErrChecksum =>
       'The file failed its integrity check: it may have changed or been damaged while copying.';
+
+  @override
+  String get crashTitle => 'Crash reports';
+
+  @override
+  String get crashIntro =>
+      'When an unexpected error happens the app keeps a report on this device only (the last 20), with label contents, paths and IP addresses removed. Nothing is sent over the internet; you can save a report to a file or copy it for support if you choose.';
+
+  @override
+  String get crashNone => 'No crash reports.';
+
+  @override
+  String get crashSave => 'Save to file';
+
+  @override
+  String get crashCopy => 'Copy to share';
+
+  @override
+  String get crashCopied => 'Report copied. Paste it into a message to support.';
+
+  @override
+  String get crashClear => 'Delete all reports';
+
+  @override
+  String get crashClearConfirm => 'Delete all crash reports from this device?';
+
+  @override
+  String get crashEnabled => 'Keep crash reports on this device';
+
+  @override
+  String get crashEnabledHelp => 'No internet, no personal data. Turn off if you prefer.';
+
+  @override
+  String crashOpen(String count) {
+    return 'View reports ($count)';
+  }
+
+  @override
+  String get diagnosticsSection => 'Diagnostics';
+
+  @override
+  String get a11ySection => 'Accessibility';
+
+  @override
+  String get a11yHighContrast => 'High contrast';
+
+  @override
+  String get a11yHighContrastHelp => 'Stronger colours, clearer borders and bolder text.';
+
+  @override
+  String get a11yTextSize => 'Text size';
+
+  @override
+  String get a11yTextSystem => 'System';
+
+  @override
+  String get a11yTextHelp => '“System” follows the device text size up to 200%.';
+
+  @override
+  String get a11yReaderHelp =>
+      'Buttons, label elements and the print queue have names for screen readers (TalkBack, Narrator).';
+
+  @override
+  String get a11yPreview => 'Preview: 58×40 price label';
+
+  @override
+  String semCanvas(String count) {
+    return 'Label canvas, $count elements';
+  }
+
+  @override
+  String semElement(String kind, String content) {
+    return '$kind: $content';
+  }
+
+  @override
+  String get semElementSelected => 'selected';
+
+  @override
+  String semQueueJob(String title, String status, String done, String total) {
+    return 'Print job $title, $status, $done of $total';
+  }
+
+  @override
+  String get semElemText => 'Text';
+
+  @override
+  String get semElemBarcode => 'Barcode';
+
+  @override
+  String get semElemQr => 'QR code';
+
+  @override
+  String get semElemImage => 'Image';
+
+  @override
+  String get semElemShape => 'Shape';
+
+  @override
+  String get semElemLine => 'Line';
+
+  @override
+  String get semElemOther => 'Element';
 }

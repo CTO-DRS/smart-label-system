@@ -17,6 +17,8 @@ import '../data/repositories/settings_repository.dart';
 import '../features/designs/design_service.dart';
 import '../features/expiry/expiry_providers.dart';
 import '../features/queue/application/queue_providers.dart';
+import '../shared/crash/crash_reporter.dart';
+import '../shared/crash/crash_store.dart';
 import '../shared/logging/app_logger.dart';
 import '../features/team/application/team_controller.dart';
 import 'app.dart';
@@ -45,16 +47,34 @@ Future<String?> openLaunchFile(AppDatabase db, List<String> args) async {
 }
 
 /// Opens the local database and file store, reads settings, starts the app.
-Future<void> bootstrap([List<String> args = const []]) async {
+/// Everything runs in a guarded zone so uncaught async errors reach the
+/// local crash log (ADR 0019).
+Future<void> bootstrap([List<String> args = const []]) {
+  CrashReporter? reporter;
+  final started = Completer<void>();
+  runZonedGuarded(
+    () async {
+      reporter = await _start(args);
+      if (!started.isCompleted) started.complete();
+    },
+    (e, st) {
+      AppLogger.instance.error('uncaught (zone)', e, st);
+      reporter?.record(e, st, source: 'zone');
+      if (!started.isCompleted) started.complete();
+    },
+  );
+  return started.future;
+}
+
+Future<CrashReporter> _start(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
-  FlutterError.onError = (d) {
-    AppLogger.instance.error('flutter error', d.exception, d.stack);
-    FlutterError.presentError(d);
-  };
   final docs = await getApplicationDocumentsDirectory();
   final root = Directory(p.join(docs.path, 'SmartLabel'));
   await root.create(recursive: true);
+  final crash = CrashReporter(FileCrashStore(File(p.join(root.path, 'crash_reports.json'))))
+    ..install();
   final db = AppDatabase(NativeDatabase.createInBackground(File(p.join(root.path, 'sls.sqlite'))));
+  crash.enabled = await SettingsRepository(db).readBool(CrashReporter.settingsKey) ?? true;
   final settings = await loadAppSettings(SettingsRepository(db));
   final team = InitialTeam(
     directory: await SettingsRepository(db).read(TeamKeys.directory),
@@ -71,6 +91,7 @@ Future<void> bootstrap([List<String> args = const []]) async {
           JsonFileQueueStore(File(p.join(root.path, 'print_queue.json'))),
         ),
         initialSettingsProvider.overrideWithValue(settings),
+        crashReporterProvider.overrideWithValue(crash),
         initialTeamProvider.overrideWithValue(team),
         if (opened != null) initialLocationProvider.overrideWithValue(Routes.editor(opened)),
       ],
@@ -79,4 +100,5 @@ Future<void> bootstrap([List<String> args = const []]) async {
   );
   // Expiry alerts: checked once per launch (no background scheduling).
   unawaited(launchExpiryCheck(db, settings.locale));
+  return crash;
 }

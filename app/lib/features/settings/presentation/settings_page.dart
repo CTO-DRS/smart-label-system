@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../crash/crash_reports_page.dart';
 import '../../update/update_section.dart';
 import '../../lan/application/lan_providers.dart';
 import '../../lan/presentation/lan_host_section.dart';
@@ -153,6 +154,9 @@ class SettingsPage extends ConsumerWidget {
                           const SizedBox(height: SlsSpace.sm),
                           SelectableText(l.backupFolder(root), style: t.bodySmall),
                         ],
+                      ]),
+                      group(Icons.monitor_heart_outlined, l.diagnosticsSection, [
+                        const CrashSettings(),
                       ]),
                       group(Icons.system_update_alt_rounded, l.updateSection, [
                         const UpdateSection(),

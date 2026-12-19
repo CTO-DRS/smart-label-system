@@ -2746,4 +2746,107 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fileErrChecksum => 'فشل التحقق من الملف: ربما تغيّر أو تلف أثناء النسخ.';
+
+  @override
+  String get crashTitle => 'تقارير الأعطال';
+
+  @override
+  String get crashIntro =>
+      'عند حدوث خطأ غير متوقع يحفظ التطبيق تقريراً على هذا الجهاز فقط (آخر 20 تقريراً)، بعد حذف محتوى الملصقات والمسارات وعناوين IP. لا يُرسل شيء عبر الإنترنت؛ يمكنك حفظ تقرير في ملف أو نسخه لإرساله للدعم إن أردت.';
+
+  @override
+  String get crashNone => 'لا توجد تقارير أعطال.';
+
+  @override
+  String get crashSave => 'حفظ في ملف';
+
+  @override
+  String get crashCopy => 'نسخ للمشاركة';
+
+  @override
+  String get crashCopied => 'نُسخ التقرير. الصقه في رسالة للدعم.';
+
+  @override
+  String get crashClear => 'حذف كل التقارير';
+
+  @override
+  String get crashClearConfirm => 'حذف كل تقارير الأعطال من هذا الجهاز؟';
+
+  @override
+  String get crashEnabled => 'حفظ تقارير الأعطال محلياً';
+
+  @override
+  String get crashEnabledHelp => 'بلا إنترنت وبلا بيانات شخصية. أوقفه إن لم ترغب بذلك.';
+
+  @override
+  String crashOpen(String count) {
+    return 'عرض التقارير ($count)';
+  }
+
+  @override
+  String get diagnosticsSection => 'التشخيص';
+
+  @override
+  String get a11ySection => 'إمكانية الوصول';
+
+  @override
+  String get a11yHighContrast => 'تباين عالٍ';
+
+  @override
+  String get a11yHighContrastHelp => 'ألوان أقوى وحدود أوضح وخط أعرض.';
+
+  @override
+  String get a11yTextSize => 'حجم النص';
+
+  @override
+  String get a11yTextSystem => 'النظام';
+
+  @override
+  String get a11yTextHelp => '«النظام» يتبع حجم خط الجهاز حتى 200%.';
+
+  @override
+  String get a11yReaderHelp =>
+      'الأزرار وعناصر الملصق وطابور الطباعة لها أسماء عربية لقارئ الشاشة (TalkBack وNarrator).';
+
+  @override
+  String get a11yPreview => 'معاينة: ملصق سعر 58×40';
+
+  @override
+  String semCanvas(String count) {
+    return 'لوحة الملصق، $count عناصر';
+  }
+
+  @override
+  String semElement(String kind, String content) {
+    return '$kind: $content';
+  }
+
+  @override
+  String get semElementSelected => 'محدد';
+
+  @override
+  String semQueueJob(String title, String status, String done, String total) {
+    return 'مهمة طباعة $title، $status، $done من $total';
+  }
+
+  @override
+  String get semElemText => 'نص';
+
+  @override
+  String get semElemBarcode => 'باركود';
+
+  @override
+  String get semElemQr => 'رمز QR';
+
+  @override
+  String get semElemImage => 'صورة';
+
+  @override
+  String get semElemShape => 'شكل';
+
+  @override
+  String get semElemLine => 'خط';
+
+  @override
+  String get semElemOther => 'عنصر';
 }
