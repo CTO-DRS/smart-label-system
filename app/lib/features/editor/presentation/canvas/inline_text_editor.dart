@@ -22,8 +22,7 @@ class InlineEditTarget extends Notifier<String?> {
   /// tap on the same element within the double-tap timeout.
   bool isSecondTap(String? id, Duration now) {
     final last = _lastTap;
-    final second =
-        id != null && last != null && last.id == id && now - last.at < kDoubleTapTimeout;
+    final second = id != null && last != null && last.id == id && now - last.at < kDoubleTapTimeout;
     _lastTap = id == null || second ? null : (at: now, id: id);
     return second;
   }

@@ -17,6 +17,8 @@ class SettingsRepository {
   static const recovery = 'editor.recovery'; // {designId, name, json, at}
   static const lanHost = 'lan.host_enabled'; // bool, default off
   static const lanPort = 'lan.host_port'; // int, default 8787
+  static const highContrast = 'a11y.high_contrast'; // bool, default off
+  static const textScale = 'a11y.text_scale'; // 0 = system, else 1.0..2.0
 
   Future<Object?> read(String key) async {
     final row = await (_db.select(_db.settings)..where((s) => s.key.equals(key))).getSingleOrNull();

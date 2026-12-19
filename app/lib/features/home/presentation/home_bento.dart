@@ -128,15 +128,18 @@ class _Tile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: c.primary.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(SlsRadius.sm),
+              // At large text sizes the tile keeps its size and drops the
+              // decorative icon so the words fit (accessibility, ADR 0019).
+              if (MediaQuery.textScalerOf(context).scale(10) <= 15)
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: c.primary.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(SlsRadius.sm),
+                  ),
+                  child: Icon(icon, color: c.primary, size: 22),
                 ),
-                child: Icon(icon, color: c.primary, size: 22),
-              ),
               const Spacer(),
               Text(title, style: t.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
               Text(subtitle, style: t.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -192,26 +195,32 @@ class _PrinterTile extends StatelessWidget {
                 ],
               ),
             ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: SlsSpace.sm, vertical: SlsSpace.xs),
-              decoration: BoxDecoration(
-                color: dot.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(SlsRadius.pill),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
-                  ),
-                  const SizedBox(width: SlsSpace.xs),
-                  Text(
-                    ok ? l.printerUnverified : l.printersNone,
-                    style: t.labelSmall?.copyWith(color: c.onSurface),
-                  ),
-                ],
+            Flexible(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: SlsSpace.sm, vertical: SlsSpace.xs),
+                decoration: BoxDecoration(
+                  color: dot.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(SlsRadius.pill),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+                    ),
+                    const SizedBox(width: SlsSpace.xs),
+                    Flexible(
+                      child: Text(
+                        ok ? l.printerUnverified : l.printersNone,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: t.labelSmall?.copyWith(color: c.onSurface),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

@@ -13,6 +13,7 @@ import '../../../designsystem/surfaces.dart';
 import '../../../designsystem/tokens.dart';
 import '../../../shared/l10n/gen/app_localizations.dart';
 import '../application/backup_actions.dart';
+import 'a11y_settings.dart';
 import 'input_settings.dart';
 import '../../smart/presentation/guidance_settings.dart';
 import '../../smart/presentation/help_button.dart';
@@ -89,6 +90,7 @@ class SettingsPage extends ConsumerWidget {
                           onSelectionChanged: (s) => ctrl.setThemeMode(s.first),
                         ),
                       ]),
+                      group(Icons.accessibility_new_rounded, l.a11ySection, [const A11ySettings()]),
                       group(Icons.translate_rounded, l.language, [
                         SegmentedButton<String>(
                           key: const Key('language'),

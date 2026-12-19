@@ -26,7 +26,11 @@ class BluetoothScan {
   BluetoothScan merge(BluetoothScan other) {
     final seen = {for (final p in printers) p.address};
     return BluetoothScan(
-      [...printers, for (final p in other.printers) if (seen.add(p.address)) p],
+      [
+        ...printers,
+        for (final p in other.printers)
+          if (seen.add(p.address)) p,
+      ],
       problem: other.problem ?? problem,
       bleOnlySkipped: bleOnlySkipped + other.bleOnlySkipped,
       detail: other.detail ?? detail,
@@ -64,13 +68,10 @@ class PlatformBluetoothScanner implements BluetoothScanner {
       if (!st.supported) return const BluetoothScan.problem(BluetoothProblem.unsupported);
       if (!st.enabled) return const BluetoothScan.problem(BluetoothProblem.off);
       final devices = await list();
-      return BluetoothScan(
-        [
-          for (final d in devices)
-            if (!d.bleOnly) bluetoothPrinter(d.address, name: d.name),
-        ],
-        bleOnlySkipped: devices.where((d) => d.bleOnly).length,
-      );
+      return BluetoothScan([
+        for (final d in devices)
+          if (!d.bleOnly) bluetoothPrinter(d.address, name: d.name),
+      ], bleOnlySkipped: devices.where((d) => d.bleOnly).length);
     } on TransportException catch (e) {
       final denied = e.message.contains('denied') || e.message.contains('no_permission');
       return BluetoothScan.problem(

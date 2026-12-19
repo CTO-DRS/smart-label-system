@@ -24,7 +24,11 @@ class DataSourcePage extends ConsumerWidget {
     final rows = ref.watch(dataRowsProvider(sourceId));
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(icon: const BackButtonIcon(), onPressed: () => context.go(Routes.data)),
+        leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: const BackButtonIcon(),
+          onPressed: () => context.go(Routes.data),
+        ),
         title: Text(s?.name ?? l.dataSource),
         actions: [
           const HelpButton(screen: 'data'),

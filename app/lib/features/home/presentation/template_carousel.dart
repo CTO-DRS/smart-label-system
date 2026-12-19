@@ -68,9 +68,16 @@ class TemplateCarousel extends StatelessWidget {
                             style: t.titleSmall,
                           ),
                         ),
-                        Text(
-                          tpl.sizeLabel.replaceFirst(' mm', ' ${AppLocalizations.of(context).mm}'),
-                          style: t.labelSmall,
+                        Flexible(
+                          child: Text(
+                            tpl.sizeLabel.replaceFirst(
+                              ' mm',
+                              ' ${AppLocalizations.of(context).mm}',
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: t.labelSmall,
+                          ),
                         ),
                       ],
                     ),

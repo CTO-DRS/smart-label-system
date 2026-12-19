@@ -2849,4 +2849,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get semElemOther => 'عنصر';
+
+  @override
+  String get semCopiesLess => 'نسخة أقل';
+
+  @override
+  String get semCopiesMore => 'نسخة أكثر';
 }

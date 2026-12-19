@@ -99,6 +99,7 @@ class _Gs1PageState extends ConsumerState<Gs1Page> {
       appBar: AppBar(
         title: Text(l.gs1Title),
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const BackButtonIcon(),
           onPressed: () => context.canPop() ? context.pop() : context.go(Routes.library),
         ),

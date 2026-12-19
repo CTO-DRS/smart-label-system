@@ -93,22 +93,35 @@ class _TourState extends ConsumerState<_Tour> {
     void done() => ref.read(guidanceMemoryProvider.notifier).tourSeen();
     return SlsCard(
       key: const Key('tour-card'),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Icon(Icons.waving_hand_rounded),
-          const SizedBox(width: SlsSpace.md),
-          Expanded(child: Text(widget.pages[_i].of(lang), key: Key('tour-page-$_i'))),
-          Text('${_i + 1}/${widget.pages.length}'),
-          TextButton(
-            key: const Key('tour-next'),
-            onPressed: last ? done : () => setState(() => _i++),
-            child: Text(last ? l.tourDone : l.coachNext),
+          Row(
+            children: [
+              const ExcludeSemantics(child: Icon(Icons.waving_hand_rounded)),
+              const SizedBox(width: SlsSpace.md),
+              Expanded(child: Text(widget.pages[_i].of(lang), key: Key('tour-page-$_i'))),
+              IconButton(
+                key: const Key('tour-close'),
+                tooltip: l.dismissTip,
+                icon: const Icon(Icons.close_rounded, size: 18),
+                onPressed: done,
+              ),
+            ],
           ),
-          IconButton(
-            key: const Key('tour-close'),
-            tooltip: l.dismissTip,
-            icon: const Icon(Icons.close_rounded, size: 18),
-            onPressed: done,
+          // Counter and "next" on their own line so large text never overflows.
+          Wrap(
+            alignment: WrapAlignment.end,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: SlsSpace.md,
+            children: [
+              Text('${_i + 1}/${widget.pages.length}'),
+              TextButton(
+                key: const Key('tour-next'),
+                onPressed: last ? done : () => setState(() => _i++),
+                child: Text(last ? l.tourDone : l.coachNext),
+              ),
+            ],
           ),
         ],
       ),

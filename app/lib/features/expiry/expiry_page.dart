@@ -33,6 +33,7 @@ class ExpiryPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l.expiryTitle),
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const BackButtonIcon(),
           onPressed: () => context.canPop() ? context.pop() : context.go(Routes.library),
         ),

@@ -1803,5 +1803,7 @@
   "semElemImage": "صورة",
   "semElemShape": "شكل",
   "semElemLine": "خط",
-  "semElemOther": "عنصر"
+  "semElemOther": "عنصر",
+  "semCopiesLess": "نسخة أقل",
+  "semCopiesMore": "نسخة أكثر"
 }

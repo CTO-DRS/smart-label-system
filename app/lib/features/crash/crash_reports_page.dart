@@ -47,7 +47,10 @@ class CrashReportsPage extends ConsumerWidget {
                     content: Text(l.crashClearConfirm),
                     actions: [
                       TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.cancel)),
-                      FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.crashClear)),
+                      FilledButton(
+                        onPressed: () => Navigator.pop(c, true),
+                        child: Text(l.crashClear),
+                      ),
                     ],
                   ),
                 );

@@ -90,7 +90,11 @@ class _OcrPageState extends ConsumerState<OcrPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.ocrTitle),
-        leading: IconButton(icon: const BackButtonIcon(), onPressed: () => context.go('/')),
+        leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: const BackButtonIcon(),
+          onPressed: () => context.go('/'),
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(SlsSpace.xl),

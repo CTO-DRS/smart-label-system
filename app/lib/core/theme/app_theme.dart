@@ -9,7 +9,11 @@ abstract final class SlsTheme {
   static ThemeData light() => _build(SlsPalette.light);
   static ThemeData dark() => _build(SlsPalette.dark);
 
-  static ThemeData _build(ColorScheme c) {
+  /// High-contrast variants (accessibility setting, or the OS switch).
+  static ThemeData highContrastLight() => _build(SlsPalette.highContrastLight, hc: true);
+  static ThemeData highContrastDark() => _build(SlsPalette.highContrastDark, hc: true);
+
+  static ThemeData _build(ColorScheme c, {bool hc = false}) {
     final text = SlsType.textTheme(c.onSurface, c.onSurfaceVariant);
     RoundedRectangleBorder r(double v) =>
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(v));
@@ -34,7 +38,12 @@ abstract final class SlsTheme {
       cardTheme: CardThemeData(
         elevation: 0,
         color: c.surfaceContainerLow,
-        shape: r(SlsRadius.lg),
+        shape: hc
+            ? RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(SlsRadius.lg),
+                side: BorderSide(color: c.outline, width: 1.5),
+              )
+            : r(SlsRadius.lg),
         margin: EdgeInsets.zero,
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -61,7 +70,7 @@ abstract final class SlsTheme {
         style: OutlinedButton.styleFrom(
           minimumSize: minSize,
           shape: r(SlsRadius.md),
-          side: BorderSide(color: c.outlineVariant),
+          side: BorderSide(color: hc ? c.outline : c.outlineVariant, width: hc ? 1.5 : 1),
         ),
       ),
       textButtonTheme: TextButtonThemeData(

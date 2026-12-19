@@ -45,6 +45,7 @@ class AuditPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l.auditTitle),
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const BackButtonIcon(),
           onPressed: () => context.canPop() ? context.pop() : context.go('/settings'),
         ),

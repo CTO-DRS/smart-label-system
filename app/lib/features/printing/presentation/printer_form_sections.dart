@@ -71,7 +71,9 @@ class ConnectionFields extends StatelessWidget {
             field(TransportParams.baud, l.baudRate, validator: num),
           ],
           TransportKind.system => <Widget>[],
-          TransportKind.bluetooth => [field(TransportParams.btAddress, l.btAddress, validator: req)],
+          TransportKind.bluetooth => [
+            field(TransportParams.btAddress, l.btAddress, validator: req),
+          ],
         },
         if (transport == TransportKind.winspool ||
             transport == TransportKind.usb ||

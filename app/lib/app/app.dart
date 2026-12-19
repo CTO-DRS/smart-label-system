@@ -19,8 +19,11 @@ class SlsApp extends ConsumerWidget {
     return MaterialApp.router(
       onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: SlsTheme.light(),
-      darkTheme: SlsTheme.dark(),
+      theme: settings.highContrast ? SlsTheme.highContrastLight() : SlsTheme.light(),
+      darkTheme: settings.highContrast ? SlsTheme.highContrastDark() : SlsTheme.dark(),
+      // Used when the OS high-contrast switch is on (Windows, iOS/macOS).
+      highContrastTheme: SlsTheme.highContrastLight(),
+      highContrastDarkTheme: SlsTheme.highContrastDark(),
       themeMode: settings.themeMode,
       locale: settings.locale,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -31,10 +34,33 @@ class SlsApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
-      builder: (context, child) => GlobalShortcuts(
-        router: router,
-        child: CoachLayer(router: router, child: child ?? const SizedBox()),
+      builder: (context, child) => _A11yScope(
+        settings: settings,
+        child: GlobalShortcuts(
+          router: router,
+          child: CoachLayer(router: router, child: child ?? const SizedBox()),
+        ),
       ),
+    );
+  }
+}
+
+/// Text scale: the user's fixed choice, else the system's capped at 200%
+/// (the layouts are tested up to there). High contrast also asks for bold.
+class _A11yScope extends StatelessWidget {
+  const _A11yScope({required this.settings, required this.child});
+  final AppSettings settings;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final scaler = settings.textScale > 0
+        ? TextScaler.linear(settings.textScale)
+        : mq.textScaler.clamp(maxScaleFactor: AppSettings.maxTextScale);
+    return MediaQuery(
+      data: mq.copyWith(textScaler: scaler, boldText: mq.boldText || settings.highContrast),
+      child: child,
     );
   }
 }

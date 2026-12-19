@@ -239,12 +239,18 @@ class _CoachCard extends StatelessWidget {
                   ),
                 ),
                 Text('${index + 1}/$count', style: t.labelSmall?.copyWith(color: Colors.white70)),
-                IconButton(
-                  key: const Key('coach-close'),
-                  // No tooltip: this layer sits above the Navigator's Overlay.
-                  color: Colors.white70,
-                  icon: const Icon(Icons.close_rounded, size: 18),
-                  onPressed: onClose,
+                // No tooltip (this layer sits above the Navigator's Overlay),
+                // so the screen-reader name comes from Semantics.
+                MergeSemantics(
+                  child: Semantics(
+                    label: AppLocalizations.of(context).dismissTip,
+                    child: IconButton(
+                      key: const Key('coach-close'),
+                      color: Colors.white70,
+                      icon: const Icon(Icons.close_rounded, size: 18),
+                      onPressed: onClose,
+                    ),
+                  ),
                 ),
               ],
             ),

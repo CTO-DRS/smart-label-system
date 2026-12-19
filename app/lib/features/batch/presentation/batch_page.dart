@@ -119,6 +119,7 @@ class _BatchPageState extends ConsumerState<BatchPage> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const BackButtonIcon(),
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
         ),

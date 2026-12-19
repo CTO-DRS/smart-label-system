@@ -120,7 +120,9 @@ class _PrinterFormPageState extends ConsumerState<PrinterFormPage> {
       },
       TransportKind.usb => {TransportParams.usbDevice: v(TransportParams.usbDevice)},
       TransportKind.system => const {},
-      TransportKind.bluetooth => {TransportParams.btAddress: v(TransportParams.btAddress).toUpperCase()},
+      TransportKind.bluetooth => {
+        TransportParams.btAddress: v(TransportParams.btAddress).toUpperCase(),
+      },
     };
   }
 

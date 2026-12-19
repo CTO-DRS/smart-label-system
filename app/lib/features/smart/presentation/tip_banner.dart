@@ -93,7 +93,6 @@ class TipTile extends ConsumerWidget {
               IconButton(
                 key: Key('tip-dismiss-${tip.id}'),
                 tooltip: l.dismissTip,
-                visualDensity: VisualDensity.compact,
                 icon: const Icon(Icons.close_rounded, size: 18),
                 onPressed: () => ref.read(guidanceMemoryProvider.notifier).dismiss(tip.id),
               ),

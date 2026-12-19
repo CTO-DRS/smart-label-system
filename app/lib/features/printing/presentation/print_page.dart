@@ -125,6 +125,7 @@ class _PrintPageState extends ConsumerState<PrintPage> {
       appBar: AppBar(
         title: Text(l.printPreview),
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const BackButtonIcon(),
           onPressed: () => context.go('/editor/${widget.designId}'),
         ),
@@ -155,28 +156,37 @@ class _PrintPageState extends ConsumerState<PrintPage> {
                   runSpacing: SlsSpace.md,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    DropdownButton<String>(
-                      key: const Key('print-printer'),
-                      value: _printer?.info.id,
-                      items: [
-                        for (final s in printers)
-                          DropdownMenuItem(value: s.info.id, child: Text(s.info.displayName)),
-                      ],
-                      onChanged: (id) {
-                        setState(() => _printer = printers.firstWhere((s) => s.info.id == id));
-                        _prepare();
-                      },
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 360),
+                      child: DropdownButton<String>(
+                        key: const Key('print-printer'),
+                        isExpanded: true,
+                        value: _printer?.info.id,
+                        items: [
+                          for (final s in printers)
+                            DropdownMenuItem(
+                              value: s.info.id,
+                              child: Text(s.info.displayName, overflow: TextOverflow.ellipsis),
+                            ),
+                        ],
+                        onChanged: (id) {
+                          setState(() => _printer = printers.firstWhere((s) => s.info.id == id));
+                          _prepare();
+                        },
+                      ),
                     ),
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(l.copies),
+                        Flexible(child: Text(l.copies)),
                         IconButton(
+                          tooltip: l.semCopiesLess,
                           icon: const Icon(Icons.remove),
                           onPressed: _copies > 1 ? () => setState(() => _copies--) : null,
                         ),
                         Text('$_copies', key: const Key('copies')),
                         IconButton(
+                          tooltip: l.semCopiesMore,
                           icon: const Icon(Icons.add),
                           onPressed: _copies < 999 ? () => setState(() => _copies++) : null,
                         ),

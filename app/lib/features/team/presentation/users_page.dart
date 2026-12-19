@@ -34,7 +34,11 @@ class UsersPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.teamUsersTitle),
-        leading: IconButton(icon: const BackButtonIcon(), onPressed: () => context.go('/settings')),
+        leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: const BackButtonIcon(),
+          onPressed: () => context.go('/settings'),
+        ),
         actions: [
           if (team.on)
             IconButton(

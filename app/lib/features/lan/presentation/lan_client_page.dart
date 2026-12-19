@@ -156,6 +156,7 @@ class _LanClientPageState extends ConsumerState<LanClientPage> {
       appBar: AppBar(
         title: Text(l.lanPrintViaPc),
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const BackButtonIcon(),
           onPressed: () => context.go('/print/${widget.designId}'),
         ),
@@ -207,11 +208,13 @@ class _LanClientPageState extends ConsumerState<LanClientPage> {
               children: [
                 Text(l.copies),
                 IconButton(
+                  tooltip: AppLocalizations.of(context).semCopiesLess,
                   icon: const Icon(Icons.remove),
                   onPressed: _copies > 1 ? () => setState(() => _copies--) : null,
                 ),
                 Text('$_copies', key: const Key('lan-copies')),
                 IconButton(
+                  tooltip: AppLocalizations.of(context).semCopiesMore,
                   icon: const Icon(Icons.add),
                   onPressed: _copies < lanMaxCopies ? () => setState(() => _copies++) : null,
                 ),

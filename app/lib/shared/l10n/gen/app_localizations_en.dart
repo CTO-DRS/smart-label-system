@@ -2840,4 +2840,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get semElemOther => 'Element';
+
+  @override
+  String get semCopiesLess => 'One copy fewer';
+
+  @override
+  String get semCopiesMore => 'One copy more';
 }

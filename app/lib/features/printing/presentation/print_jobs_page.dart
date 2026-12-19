@@ -35,7 +35,11 @@ class PrintJobsPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.printJobs),
-        leading: IconButton(icon: const BackButtonIcon(), onPressed: () => context.go('/printers')),
+        leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: const BackButtonIcon(),
+          onPressed: () => context.go('/printers'),
+        ),
         actions: const [HelpButton(screen: 'printers')],
       ),
       body: ref

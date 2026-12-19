@@ -71,4 +71,45 @@ abstract final class SlsPalette {
     shadow: Colors.black,
     scrim: Colors.black,
   );
+
+  /// Maximum-contrast light scheme: near-black text and outlines on white,
+  /// darker accents (all text pairs ≥ 7:1, WCAG AAA; see contrast_test).
+  static final ColorScheme highContrastLight = light.copyWith(
+    primary: const Color(0xFF004D45),
+    onPrimary: Colors.white,
+    primaryContainer: const Color(0xFF004D45),
+    onPrimaryContainer: Colors.white,
+    secondary: const Color(0xFF2E4400),
+    tertiary: const Color(0xFF5C3700),
+    error: const Color(0xFF8C0009),
+    surface: Colors.white,
+    onSurface: Colors.black,
+    onSurfaceVariant: const Color(0xFF1D2229),
+    surfaceContainerLow: Colors.white,
+    surfaceContainer: const Color(0xFFF4F4F4),
+    surfaceContainerHigh: const Color(0xFFEDEDED),
+    surfaceContainerHighest: const Color(0xFFE4E4E4),
+    outline: Colors.black,
+    outlineVariant: const Color(0xFF3D434B),
+  );
+
+  /// Maximum-contrast dark scheme: white text and light outlines on black.
+  static final ColorScheme highContrastDark = dark.copyWith(
+    primary: const Color(0xFF7FFFEA),
+    onPrimary: Colors.black,
+    primaryContainer: const Color(0xFF7FFFEA),
+    onPrimaryContainer: Colors.black,
+    secondary: const Color(0xFFD8FF8A),
+    tertiary: const Color(0xFFFFD28A),
+    error: const Color(0xFFFFB4AB),
+    surface: Colors.black,
+    onSurface: Colors.white,
+    onSurfaceVariant: const Color(0xFFE6EAF0),
+    surfaceContainerLow: Colors.black,
+    surfaceContainer: const Color(0xFF0D0D0D),
+    surfaceContainerHigh: const Color(0xFF161616),
+    surfaceContainerHighest: const Color(0xFF202020),
+    outline: Colors.white,
+    outlineVariant: const Color(0xFFB8C0CA),
+  );
 }

@@ -15,6 +15,8 @@ class AppSettings {
     this.locale = const Locale('ar'),
     this.unit = LengthUnit.mm,
     this.offLookup = false,
+    this.highContrast = false,
+    this.textScale = 0,
   });
   final ThemeMode themeMode;
   final Locale locale;
@@ -23,16 +25,38 @@ class AppSettings {
   /// Open Food Facts name lookup after a scan. Off by default (privacy).
   final bool offLookup;
 
-  AppSettings copyWith({ThemeMode? themeMode, Locale? locale, LengthUnit? unit, bool? offLookup}) =>
-      AppSettings(
-        themeMode: themeMode ?? this.themeMode,
-        locale: locale ?? this.locale,
-        unit: unit ?? this.unit,
-        offLookup: offLookup ?? this.offLookup,
-      );
+  /// Accessibility (ADR 0019): high-contrast theme, and a fixed text scale
+  /// (`0` = follow the system, capped at [maxTextScale]).
+  final bool highContrast;
+  final double textScale;
 
-  static AppSettings fromStored(String? theme, String? locale, {String? unit, bool? offLookup}) =>
-      AppSettings(
+  static const maxTextScale = 2.0;
+  static const textScales = [0.0, 1.0, 1.3, 1.6, 2.0];
+
+  AppSettings copyWith({
+    ThemeMode? themeMode,
+    Locale? locale,
+    LengthUnit? unit,
+    bool? offLookup,
+    bool? highContrast,
+    double? textScale,
+  }) => AppSettings(
+    themeMode: themeMode ?? this.themeMode,
+    locale: locale ?? this.locale,
+    unit: unit ?? this.unit,
+    offLookup: offLookup ?? this.offLookup,
+    highContrast: highContrast ?? this.highContrast,
+    textScale: textScale ?? this.textScale,
+  );
+
+  static AppSettings fromStored(
+    String? theme,
+    String? locale, {
+    String? unit,
+    bool? offLookup,
+    bool? highContrast,
+    num? textScale,
+  }) => AppSettings(
         themeMode: ThemeMode.values.firstWhere(
           (m) => m.name == theme,
           orElse: () => ThemeMode.system,
@@ -40,6 +64,8 @@ class AppSettings {
         locale: Locale(locale == 'en' ? 'en' : 'ar'),
         unit: unit == 'inch' ? LengthUnit.inch : LengthUnit.mm,
         offLookup: offLookup ?? false,
+        highContrast: highContrast ?? false,
+        textScale: textScale == null ? 0 : textScale.toDouble().clamp(0, maxTextScale),
       );
 }
 
@@ -80,6 +106,16 @@ class AppSettingsController extends Notifier<AppSettings> {
     await _repo.write(SettingsRepository.units, unit.name);
   }
 
+  Future<void> setHighContrast(bool on) async {
+    state = state.copyWith(highContrast: on);
+    await _repo.write(SettingsRepository.highContrast, on);
+  }
+
+  Future<void> setTextScale(double scale) async {
+    state = state.copyWith(textScale: scale);
+    await _repo.write(SettingsRepository.textScale, scale);
+  }
+
   Future<void> setOffLookup(bool on) async {
     state = state.copyWith(offLookup: on);
     await _repo.write(SettingsRepository.offLookup, on);
@@ -96,4 +132,9 @@ Future<AppSettings> loadAppSettings(SettingsRepository repo) async => AppSetting
   await repo.readString(SettingsRepository.locale),
   unit: await repo.readString(SettingsRepository.units),
   offLookup: await repo.readBool(SettingsRepository.offLookup),
+  highContrast: await repo.readBool(SettingsRepository.highContrast),
+  textScale: switch (await repo.read(SettingsRepository.textScale)) {
+    final num n => n,
+    _ => null,
+  },
 );

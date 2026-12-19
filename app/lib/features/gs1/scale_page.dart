@@ -123,6 +123,7 @@ class _ScalePageState extends ConsumerState<ScalePage> {
       appBar: AppBar(
         title: Text(l.scaleTitle),
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const BackButtonIcon(),
           onPressed: () => context.canPop() ? context.pop() : context.go(Routes.library),
         ),

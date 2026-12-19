@@ -158,7 +158,11 @@ class _SyncPageState extends ConsumerState<SyncPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.syncTitle),
-        leading: IconButton(icon: const BackButtonIcon(), onPressed: () => context.go('/settings')),
+        leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: const BackButtonIcon(),
+          onPressed: () => context.go('/settings'),
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(SlsSpace.lg, SlsSpace.lg, SlsSpace.lg, 120),

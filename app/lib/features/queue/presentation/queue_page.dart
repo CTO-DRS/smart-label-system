@@ -32,7 +32,11 @@ class QueuePage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.queueTitle),
-        leading: IconButton(icon: const BackButtonIcon(), onPressed: () => context.go('/printers')),
+        leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: const BackButtonIcon(),
+          onPressed: () => context.go('/printers'),
+        ),
         actions: [
           if (jobs.any((j) => j.state.finished))
             TextButton(
@@ -91,109 +95,125 @@ class _JobCard extends ConsumerWidget {
       QueueJobState.awaitingApproval => t.colorScheme.tertiary,
       _ => t.colorScheme.onSurfaceVariant,
     };
-    return Card(
-      key: Key('queue-job-${job.id}'),
-      margin: const EdgeInsets.only(bottom: SlsSpace.sm),
-      child: Padding(
-        padding: const EdgeInsets.all(SlsSpace.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    isolateSizes(job.title),
-                    style: t.textTheme.titleMedium,
-                    overflow: TextOverflow.ellipsis,
+    // Screen readers hear one summary per job, then its buttons (ADR 0019).
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: l.semQueueJob(
+        isolateSizes(job.title),
+        stateText(l, s),
+        '${job.sentUnits}',
+        '${job.totalUnits}',
+      ),
+      child: Card(
+        key: Key('queue-job-${job.id}'),
+        margin: const EdgeInsets.only(bottom: SlsSpace.sm),
+        child: Padding(
+          padding: const EdgeInsets.all(SlsSpace.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      isolateSizes(job.title),
+                      style: t.textTheme.titleMedium,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ),
-                Text(
-                  stateText(l, s),
-                  key: const Key('queue-state'),
-                  style: t.textTheme.labelLarge?.copyWith(color: color),
-                ),
-              ],
-            ),
-            const SizedBox(height: SlsSpace.sm),
-            LinearProgressIndicator(value: job.fraction),
-            const SizedBox(height: SlsSpace.xs),
-            Text(
-              l.queueProgress('${job.sentUnits}', '${job.totalUnits}', '${job.sentLabels}'),
-              key: const Key('queue-progress'),
-            ),
-            if (s == QueueJobState.printing && eta != null)
-              Text(
-                l.queueEta(_eta(l, eta)),
-                key: const Key('queue-eta'),
-                style: t.textTheme.bodySmall,
-              ),
-            if (job.skippedUnits > 0)
-              Text(l.queueSkipped('${job.skippedUnits}'), style: t.textTheme.bodySmall),
-            if (req != null) Text(req == QueueJobState.paused ? l.queuePausing : l.queueCancelling),
-            if (job.error != null && s == QueueJobState.failed)
-              Text(
-                l.queueLastError(
-                  job.error == 'app.stopped' ? l.queueAppStopped : '\u2068${job.error}\u2069',
-                ),
-                style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.error),
-              ),
-            if (job.requestedBy != null)
-              Text(
-                job.approvedBy == null
-                    ? l.queueRequestedBy(job.requestedBy!)
-                    : l.queueRequestedApproved(job.requestedBy!, job.approvedBy!),
-                style: t.textTheme.bodySmall,
-              ),
-            if (job.uncertain != null) UncertainCard(job: job),
-            Wrap(
-              spacing: SlsSpace.sm,
-              children: [
-                if (s == QueueJobState.awaitingApproval) ...[
-                  FilledButton.icon(
-                    key: const Key('queue-approve'),
-                    onPressed: () => decideApproval(context, ref, job, approve: true),
-                    icon: const Icon(Icons.verified_rounded),
-                    label: Text(l.approvalApprove),
-                  ),
-                  OutlinedButton(
-                    key: const Key('queue-reject'),
-                    onPressed: () => decideApproval(context, ref, job, approve: false),
-                    child: Text(l.approvalReject),
+                  Text(
+                    stateText(l, s),
+                    key: const Key('queue-state'),
+                    style: t.textTheme.labelLarge?.copyWith(color: color),
                   ),
                 ],
-                if (s == QueueJobState.pending || s == QueueJobState.printing)
-                  OutlinedButton.icon(
-                    key: const Key('queue-pause'),
-                    onPressed: req != null ? null : () => act((q) => q.pause(job.id)),
-                    icon: const Icon(Icons.pause_rounded),
-                    label: Text(l.queuePause),
+              ),
+              const SizedBox(height: SlsSpace.sm),
+              LinearProgressIndicator(
+                value: job.fraction,
+                semanticsLabel: stateText(l, s),
+                semanticsValue: '${(job.fraction * 100).round()}%',
+              ),
+              const SizedBox(height: SlsSpace.xs),
+              Text(
+                l.queueProgress('${job.sentUnits}', '${job.totalUnits}', '${job.sentLabels}'),
+                key: const Key('queue-progress'),
+              ),
+              if (s == QueueJobState.printing && eta != null)
+                Text(
+                  l.queueEta(_eta(l, eta)),
+                  key: const Key('queue-eta'),
+                  style: t.textTheme.bodySmall,
+                ),
+              if (job.skippedUnits > 0)
+                Text(l.queueSkipped('${job.skippedUnits}'), style: t.textTheme.bodySmall),
+              if (req != null)
+                Text(req == QueueJobState.paused ? l.queuePausing : l.queueCancelling),
+              if (job.error != null && s == QueueJobState.failed)
+                Text(
+                  l.queueLastError(
+                    job.error == 'app.stopped' ? l.queueAppStopped : '\u2068${job.error}\u2069',
                   ),
-                if (s == QueueJobState.paused && job.uncertain == null)
-                  FilledButton.icon(
-                    key: const Key('queue-resume'),
-                    onPressed: () => act((q) => q.resume(job.id)),
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text(l.queueResume),
-                  ),
-                if (s == QueueJobState.failed && job.uncertain == null)
-                  FilledButton.icon(
-                    key: const Key('queue-retry'),
-                    onPressed: () => act((q) => q.retry(job.id)),
-                    icon: const Icon(Icons.replay_rounded),
-                    label: Text(l.queueRetryFrom('${rowOf(job, job.sentUnits)}')),
-                  ),
-                if (!s.finished && s != QueueJobState.awaitingApproval)
-                  TextButton(
-                    key: const Key('queue-cancel'),
-                    onPressed: req == QueueJobState.cancelled
-                        ? null
-                        : () => act((q) => q.cancel(job.id)),
-                    child: Text(l.queueCancel),
-                  ),
-              ],
-            ),
-          ],
+                  style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.error),
+                ),
+              if (job.requestedBy != null)
+                Text(
+                  job.approvedBy == null
+                      ? l.queueRequestedBy(job.requestedBy!)
+                      : l.queueRequestedApproved(job.requestedBy!, job.approvedBy!),
+                  style: t.textTheme.bodySmall,
+                ),
+              if (job.uncertain != null) UncertainCard(job: job),
+              Wrap(
+                spacing: SlsSpace.sm,
+                children: [
+                  if (s == QueueJobState.awaitingApproval) ...[
+                    FilledButton.icon(
+                      key: const Key('queue-approve'),
+                      onPressed: () => decideApproval(context, ref, job, approve: true),
+                      icon: const Icon(Icons.verified_rounded),
+                      label: Text(l.approvalApprove),
+                    ),
+                    OutlinedButton(
+                      key: const Key('queue-reject'),
+                      onPressed: () => decideApproval(context, ref, job, approve: false),
+                      child: Text(l.approvalReject),
+                    ),
+                  ],
+                  if (s == QueueJobState.pending || s == QueueJobState.printing)
+                    OutlinedButton.icon(
+                      key: const Key('queue-pause'),
+                      onPressed: req != null ? null : () => act((q) => q.pause(job.id)),
+                      icon: const Icon(Icons.pause_rounded),
+                      label: Text(l.queuePause),
+                    ),
+                  if (s == QueueJobState.paused && job.uncertain == null)
+                    FilledButton.icon(
+                      key: const Key('queue-resume'),
+                      onPressed: () => act((q) => q.resume(job.id)),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(l.queueResume),
+                    ),
+                  if (s == QueueJobState.failed && job.uncertain == null)
+                    FilledButton.icon(
+                      key: const Key('queue-retry'),
+                      onPressed: () => act((q) => q.retry(job.id)),
+                      icon: const Icon(Icons.replay_rounded),
+                      label: Text(l.queueRetryFrom('${rowOf(job, job.sentUnits)}')),
+                    ),
+                  if (!s.finished && s != QueueJobState.awaitingApproval)
+                    TextButton(
+                      key: const Key('queue-cancel'),
+                      onPressed: req == QueueJobState.cancelled
+                          ? null
+                          : () => act((q) => q.cancel(job.id)),
+                      child: Text(l.queueCancel),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

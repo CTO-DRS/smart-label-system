@@ -5132,6 +5132,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'عنصر'**
   String get semElemOther;
+
+  /// No description provided for @semCopiesLess.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة أقل'**
+  String get semCopiesLess;
+
+  /// No description provided for @semCopiesMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة أكثر'**
+  String get semCopiesMore;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

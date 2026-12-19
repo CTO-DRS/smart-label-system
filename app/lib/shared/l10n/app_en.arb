@@ -839,5 +839,7 @@
   "semElemImage": "Image",
   "semElemShape": "Shape",
   "semElemLine": "Line",
-  "semElemOther": "Element"
+  "semElemOther": "Element",
+  "semCopiesLess": "One copy fewer",
+  "semCopiesMore": "One copy more"
 }

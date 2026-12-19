@@ -14,6 +14,7 @@ import '../panels/inspector_kinds.dart' show elementError;
 import 'asset_images.dart';
 import 'canvas_view_controller.dart';
 import 'inline_text_editor.dart';
+import 'canvas_semantics.dart';
 import 'label_painter.dart';
 import 'selection_overlay.dart';
 import 'view_transform.dart';
@@ -138,7 +139,9 @@ class _EditorCanvasState extends ConsumerState<EditorCanvas> {
     final (x, y) = v.toDoc(d.localPosition);
     final hit = _ctrl.selectAt(x, y, additive: _additive, tolerance: 6 / v.scale);
     final edit = ref.read(inlineEditProvider(widget.designId).notifier);
-    if (edit.isSecondTap(hit?.id, SchedulerBinding.instance.currentSystemFrameTimeStamp) && hit is TextElement && !hit.locked) {
+    if (edit.isSecondTap(hit?.id, SchedulerBinding.instance.currentSystemFrameTimeStamp) &&
+        hit is TextElement &&
+        !hit.locked) {
       edit.start(hit.id);
     }
   }
@@ -210,6 +213,14 @@ class _EditorCanvasState extends ConsumerState<EditorCanvas> {
                       ),
                     ),
                   ),
+                ),
+              ),
+              Positioned.fill(
+                child: CanvasSemantics(
+                  document: doc,
+                  view: v,
+                  selectedIds: {for (final e in selected) e.id},
+                  onSelect: (id) => _ctrl.select([id]),
                 ),
               ),
               Positioned.fill(
