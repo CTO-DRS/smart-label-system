@@ -82,7 +82,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                     icon: const Icon(Icons.manage_search_rounded),
                     onPressed: palette,
                   ),
-                  const UserButton(),
+                  // Wide screens show it in the rail.
+                  if (MediaQuery.sizeOf(context).width < SlsBreakpoints.wide) const UserButton(),
                   const HelpButton(screen: 'home'),
                   IconButton(
                     key: const Key('home-settings'),
