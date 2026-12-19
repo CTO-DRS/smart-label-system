@@ -5052,7 +5052,7 @@ abstract class AppLocalizations {
   /// No description provided for @a11yTextHelp.
   ///
   /// In ar, this message translates to:
-  /// **'«النظام» يتبع حجم خط الجهاز حتى 200%.'**
+  /// **'«النظام» يتبع حجم خط الجهاز حتى ‎200%‎.'**
   String get a11yTextHelp;
 
   /// No description provided for @a11yReaderHelp.

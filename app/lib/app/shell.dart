@@ -98,38 +98,43 @@ class AppShell extends ConsumerWidget {
       body: child,
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(SlsSpace.lg, 0, SlsSpace.lg, SlsSpace.md),
-        child: SizedBox(
-          height: 76,
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.bottomCenter,
-            children: [
-              GlassSurface(
-                radius: SlsRadius.xl,
-                padding: const EdgeInsets.symmetric(horizontal: SlsSpace.xs),
-                child: SizedBox(
-                  height: 64,
-                  child: Row(
-                    children: [
-                      for (var i = 0; i < 2; i++)
-                        _NavItem(item: bar[i], selected: _index == i, onTap: () => go(i)),
-                      const SizedBox(width: 72),
-                      for (var i = 2; i < 4; i++)
-                        _NavItem(
-                          item: bar[i],
-                          selected: _index == i,
-                          onTap: () => go(i),
-                          queueBadge: i == 3,
-                        ),
-                    ],
+        // Fixed-height bar: its labels grow to 130% at most (the screens
+        // above follow the full 200%; ADR 0019).
+        child: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.3,
+          child: SizedBox(
+            height: 76,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.bottomCenter,
+              children: [
+                GlassSurface(
+                  radius: SlsRadius.xl,
+                  padding: const EdgeInsets.symmetric(horizontal: SlsSpace.xs),
+                  child: SizedBox(
+                    height: 64,
+                    child: Row(
+                      children: [
+                        for (var i = 0; i < 2; i++)
+                          _NavItem(item: bar[i], selected: _index == i, onTap: () => go(i)),
+                        const SizedBox(width: 72),
+                        for (var i = 2; i < 4; i++)
+                          _NavItem(
+                            item: bar[i],
+                            selected: _index == i,
+                            onTap: () => go(i),
+                            queueBadge: i == 3,
+                          ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              Positioned(
-                top: -10,
-                child: CreateButton(onPressed: () => showCreateSheet(context, ref), large: true),
-              ),
-            ],
+                Positioned(
+                  top: -10,
+                  child: CreateButton(onPressed: () => showCreateSheet(context, ref), large: true),
+                ),
+              ],
+            ),
           ),
         ),
       ),

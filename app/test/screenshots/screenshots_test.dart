@@ -59,6 +59,7 @@ Future<void> shoot(
   Future<void> Function()? before,
   List<Override> overrides = const [],
   Future<void> Function(AppDatabase db)? seedMore,
+  AppSettings? settings,
 }) async {
   t.view.physicalSize = size * 2;
   t.view.devicePixelRatio = 2;
@@ -69,7 +70,7 @@ Future<void> shoot(
     ProviderScope(
       overrides: [
         databaseProvider.overrideWithValue(db),
-        initialSettingsProvider.overrideWithValue(AppSettings(themeMode: mode)),
+        initialSettingsProvider.overrideWithValue(settings ?? AppSettings(themeMode: mode)),
         ...overrides,
       ],
       child: const SlsApp(),

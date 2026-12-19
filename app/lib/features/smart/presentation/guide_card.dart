@@ -91,40 +91,55 @@ class _TourState extends ConsumerState<_Tour> {
     final lang = Localizations.localeOf(context).languageCode;
     final last = _i >= widget.pages.length - 1;
     void done() => ref.read(guidanceMemoryProvider.notifier).tourSeen();
+    final counter = Text('${_i + 1}/${widget.pages.length}');
+    final next = TextButton(
+      key: const Key('tour-next'),
+      onPressed: last ? done : () => setState(() => _i++),
+      child: Text(last ? l.tourDone : l.coachNext),
+    );
+    final close = IconButton(
+      key: const Key('tour-close'),
+      tooltip: l.dismissTip,
+      icon: const Icon(Icons.close_rounded, size: 18),
+      onPressed: done,
+    );
+    final text = Expanded(child: Text(widget.pages[_i].of(lang), key: Key('tour-page-$_i')));
+    const icon = ExcludeSemantics(child: Icon(Icons.waving_hand_rounded));
+    // One row normally; above 130% text the counter and "next" move to a
+    // second line so nothing overflows (ADR 0019).
+    final large = MediaQuery.textScalerOf(context).scale(10) > 13;
     return SlsCard(
       key: const Key('tour-card'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              const ExcludeSemantics(child: Icon(Icons.waving_hand_rounded)),
-              const SizedBox(width: SlsSpace.md),
-              Expanded(child: Text(widget.pages[_i].of(lang), key: Key('tour-page-$_i'))),
-              IconButton(
-                key: const Key('tour-close'),
-                tooltip: l.dismissTip,
-                icon: const Icon(Icons.close_rounded, size: 18),
-                onPressed: done,
-              ),
-            ],
-          ),
-          // Counter and "next" on their own line so large text never overflows.
-          Wrap(
-            alignment: WrapAlignment.end,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: SlsSpace.md,
-            children: [
-              Text('${_i + 1}/${widget.pages.length}'),
-              TextButton(
-                key: const Key('tour-next'),
-                onPressed: last ? done : () => setState(() => _i++),
-                child: Text(last ? l.tourDone : l.coachNext),
-              ),
-            ],
-          ),
-        ],
-      ),
+      child: large
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    icon,
+                    const SizedBox(width: SlsSpace.md),
+                    text,
+                    close,
+                  ],
+                ),
+                Wrap(
+                  alignment: WrapAlignment.end,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: SlsSpace.md,
+                  children: [counter, next],
+                ),
+              ],
+            )
+          : Row(
+              children: [
+                icon,
+                const SizedBox(width: SlsSpace.md),
+                text,
+                counter,
+                next,
+                close,
+              ],
+            ),
     );
   }
 }

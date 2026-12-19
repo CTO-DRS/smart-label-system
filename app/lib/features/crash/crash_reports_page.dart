@@ -90,7 +90,7 @@ class CrashReportsPage extends ConsumerWidget {
                         child: SelectableText(
                           r.toText(),
                           textDirection: TextDirection.ltr,
-                          style: t.bodySmall?.copyWith(fontFamily: 'monospace'),
+                          style: t.bodySmall,
                         ),
                       ),
                     ),

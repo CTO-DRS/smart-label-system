@@ -2802,7 +2802,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get a11yTextSystem => 'النظام';
 
   @override
-  String get a11yTextHelp => '«النظام» يتبع حجم خط الجهاز حتى 200%.';
+  String get a11yTextHelp => '«النظام» يتبع حجم خط الجهاز حتى ‎200%‎.';
 
   @override
   String get a11yReaderHelp =>
