@@ -115,17 +115,19 @@ void _gGs1Logistics(RelativeLayout l) {
   l.text(0.35, 0, 0.65, 0.16, 'اسم المنتج', field: 'name_ar', bold: true, dir: _r);
   l.text(0.35, 0.17, 0.65, 0.12, 'التشغيلة: L2401', field: 'batch', format: 'prefix:التشغيلة: ', dir: _r, scale: 0.9);
   l.text(0, 0, 0.33, 0.14, 'الانتهاء', align: _c, dir: _r, scale: 0.8);
-  l.text(0, 0.14, 0.33, 0.15, '2027-12-31', field: 'expiry', bold: true, align: _c);
+  l.text(0, 0.14, 0.33, 0.15, '2027-12-31', field: 'expiry', bold: true, align: _c, fit: true);
   l.barcode(0.02, 0.33, 0.96, 0.67, symbology: BarcodeSymbology.gs1128, sample: _gs1Sample, field: 'gs1');
 }
 
 void _gGs1Pharma(RelativeLayout l) {
-  l.qr(0, 0.05, 0.42, sample: '(01)06281007031233(17)271231(10)L2401(21)S1001', field: 'gs1', symbology: MatrixSymbology.gs1DataMatrix);
-  l.text(0.45, 0, 0.55, 0.22, 'اسم الدواء', field: 'name_ar', bold: true, dir: _r);
-  l.text(0.45, 0.24, 0.55, 0.17, 'GTIN 06281007031233', field: 'barcode', format: 'gtin14|prefix:GTIN ', scale: 0.8);
-  l.text(0.45, 0.42, 0.55, 0.17, 'EXP 2027-12-31', field: 'expiry', format: 'prefix:EXP ', scale: 0.85);
-  l.text(0.45, 0.6, 0.55, 0.17, 'LOT L2401', field: 'batch', format: 'prefix:LOT ', scale: 0.85);
-  l.text(0.45, 0.78, 0.55, 0.17, 'SN S1001', field: 'serial', format: 'prefix:SN ', scale: 0.85);
+  // Codes are fitted to the column width (fit: true) so GTIN-14 and the
+  // expiry date always print whole, never cut with «…».
+  l.qr(0, 0.05, 0.38, sample: '(01)06281007031233(17)271231(10)L2401(21)S1001', field: 'gs1', symbology: MatrixSymbology.gs1DataMatrix);
+  l.text(0.41, 0, 0.59, 0.22, 'اسم الدواء', field: 'name_ar', bold: true, dir: _r);
+  l.text(0.41, 0.24, 0.59, 0.17, 'GTIN 06281007031233', field: 'barcode', format: 'gtin14|prefix:GTIN ', scale: 0.8, fit: true);
+  l.text(0.41, 0.42, 0.59, 0.17, 'EXP 2027-12-31', field: 'expiry', format: 'prefix:EXP ', scale: 0.85, fit: true);
+  l.text(0.41, 0.6, 0.59, 0.17, 'LOT L2401', field: 'batch', format: 'prefix:LOT ', scale: 0.85, fit: true);
+  l.text(0.41, 0.78, 0.59, 0.17, 'SN S1001', field: 'serial', format: 'prefix:SN ', scale: 0.85, fit: true);
 }
 
 void _gBakery(RelativeLayout l) {

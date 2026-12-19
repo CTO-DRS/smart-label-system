@@ -104,7 +104,15 @@ class _Gs1PageState extends ConsumerState<Gs1Page> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(SlsSpace.lg, SlsSpace.md, SlsSpace.lg, 120),
+        // The shell's bar is drawn over the body (extendBody), which puts its
+        // height and the safe area in padding.bottom; the centre + button
+        // rises above the bar, so clear that too.
+        padding: EdgeInsets.fromLTRB(
+          SlsSpace.lg,
+          SlsSpace.md,
+          SlsSpace.lg,
+          MediaQuery.paddingOf(context).bottom + SlsSpace.xxxl,
+        ),
         children: [
           OutlinedButton.icon(
             key: const Key('gs1-product'),

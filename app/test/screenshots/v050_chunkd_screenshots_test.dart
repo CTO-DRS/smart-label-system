@@ -48,6 +48,9 @@ void main() {
         await settle(t, 4);
         FocusManager.instance.primaryFocus?.unfocus();
         await settle(t, 4);
+        // Scroll to the end: «أنشئ ملصقاً» must sit clear of the bar's + button.
+        await t.drag(find.byType(ListView).first, const Offset(0, -600));
+        await settle(t, 4);
       },
     ),
     skip: skip,

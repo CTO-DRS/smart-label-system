@@ -30,6 +30,16 @@ class RelativeLayout {
     return pt.clamp(4, 120).roundToDouble();
   }
 
+  /// Largest whole font size (pt, at least 4) at which [sample] fits on one
+  /// line of a box [wHmm] wide, so a fixed-length code (GTIN-14, a date)
+  /// is never cut with «…». Uses a conservative 0.62 em per character
+  /// (digits and Latin capitals of the bundled fonts are about 0.55-0.6 em).
+  static double fitWidthPt(String sample, int wHmm) {
+    if (sample.isEmpty) return 120;
+    final pt = (wHmm / 100) / (sample.length * 0.62 * 0.3528);
+    return pt.floorToDouble().clamp(4, 120);
+  }
+
   ElementCommon _c(Frame f, {DataBinding? binding, ElementStyle? style, String? name}) =>
       ElementCommon(
         id: 'e${++_n}',
@@ -52,15 +62,18 @@ class RelativeLayout {
     TextAlignment align = TextAlignment.start,
     double scale = 1,
     TextDir dir = TextDir.auto,
+    bool fit = false,
   }) {
     final f = frame(x, y, w, h);
+    var pt = (fontFor(f.height) * scale).clamp(4, 120).roundToDouble();
+    if (fit) pt = pt.clamp(4, fitWidthPt(sample, f.width)).toDouble();
     _els.add(
       TextElement(
         _c(
           f,
           binding: field == null ? null : DataBinding(field: field, format: format),
           style: ElementStyle(
-            fontSizePt: (fontFor(f.height) * scale).clamp(4, 120).roundToDouble(),
+            fontSizePt: pt,
             bold: bold,
             align: align,
             direction: dir,
