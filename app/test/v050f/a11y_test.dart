@@ -64,7 +64,9 @@ void main() {
     expect(find.bySemanticsLabel(RegExp(r'^لوحة الملصق، \d+ عناصر$')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp(r'^(نص|باركود|رمز QR): ')), findsWidgets);
     final q = await t.runAsync(
-      () => ProviderScope.containerOf(t.element(find.byType(SlsApp))).read(queueEngineProvider.future),
+      () => ProviderScope.containerOf(
+        t.element(find.byType(SlsApp)),
+      ).read(queueEngineProvider.future),
     );
     await t.runAsync(
       () => q!.enqueue(
@@ -77,7 +79,10 @@ void main() {
       ),
     );
     await r.go('/printers/queue');
-    expect(find.bySemanticsLabel(RegExp(r'^مهمة طباعة .*ملصق منتج.*، .+، 0 من 10$')), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp(r'^مهمة طباعة .*ملصق منتج.*، .+، 0 من 10$')),
+      findsOneWidget,
+    );
     h.dispose();
   });
 
@@ -97,17 +102,25 @@ void main() {
     }
   });
 
-  testWidgets('accessibility section switches high contrast and text size, and persists', (t) async {
+  testWidgets('accessibility section switches high contrast and text size, and persists', (
+    t,
+  ) async {
     final (db, _) = (await t.runAsync(seed))!;
     await pumpApp(t, db: db, size: const Size(1280, 900));
     final r = GoRouterLike(t);
     await r.go('/settings');
     await t.tap(find.byKey(const Key('a11y-high-contrast')));
     await settle(t);
-    expect(Theme.of(t.element(find.byKey(const Key('a11y-preview')))).colorScheme.surface, anyOf(Colors.white, Colors.black));
+    expect(
+      Theme.of(t.element(find.byKey(const Key('a11y-preview')))).colorScheme.surface,
+      anyOf(Colors.white, Colors.black),
+    );
     await t.tap(find.byKey(const Key('a11y-text-160')));
     await settle(t);
-    expect(MediaQuery.textScalerOf(t.element(find.byKey(const Key('a11y-preview')))).scale(10), closeTo(16, 0.01));
+    expect(
+      MediaQuery.textScalerOf(t.element(find.byKey(const Key('a11y-preview')))).scale(10),
+      closeTo(16, 0.01),
+    );
     final repo = SettingsRepository(db);
     expect(await t.runAsync(() => repo.readBool(SettingsRepository.highContrast)), isTrue);
     expect(await t.runAsync(() => repo.read(SettingsRepository.textScale)), 1.6);

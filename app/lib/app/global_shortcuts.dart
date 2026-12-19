@@ -96,7 +96,7 @@ class _GlobalShortcutsState extends ConsumerState<GlobalShortcuts> {
   @override
   Widget build(BuildContext context) {
     final keys = widget.child;
-    if (!(widget.dropEnabled ?? Platform.isWindows)) return keys;
+    if (!(widget.dropEnabled ?? (Platform.isWindows || Platform.isMacOS))) return keys;
     return DropTarget(
       onDragEntered: (_) => setState(() => _dragging = true),
       onDragExited: (_) => setState(() => _dragging = false),

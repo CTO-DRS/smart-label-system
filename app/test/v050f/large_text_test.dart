@@ -30,7 +30,9 @@ void main() {
           size: size,
           settings: AppSettings(textScale: 2.0, highContrast: hc),
         );
-        final router = ProviderScope.containerOf(t.element(find.byType(SlsApp))).read(routerProvider);
+        final router = ProviderScope.containerOf(
+          t.element(find.byType(SlsApp)),
+        ).read(routerProvider);
         final problems = <String>[];
         for (final e in screens.entries) {
           router.go(e.value);
@@ -65,8 +67,15 @@ void main() {
     final ctx = t.element(find.byType(Navigator).first);
     expect(MediaQuery.textScalerOf(ctx).scale(10), 20);
     await disposeApp(t, db);
-    final db2 = await pumpApp(t, size: const Size(412, 915), settings: const AppSettings(textScale: 1.3));
-    expect(MediaQuery.textScalerOf(t.element(find.byType(Navigator).first)).scale(10), closeTo(13, 0.01));
+    final db2 = await pumpApp(
+      t,
+      size: const Size(412, 915),
+      settings: const AppSettings(textScale: 1.3),
+    );
+    expect(
+      MediaQuery.textScalerOf(t.element(find.byType(Navigator).first)).scale(10),
+      closeTo(13, 0.01),
+    );
     await disposeApp(t, db2);
   });
 }

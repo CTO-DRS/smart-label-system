@@ -151,6 +151,34 @@ jobs:
           path: app/build/windows/x64/runner/Release/
           retention-days: 14
 
+  build-macos:
+    name: Build macOS (unsigned)
+    needs: analyze-test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build macOS app (release; ad-hoc signature only, not notarised — ADR 0020)
+        working-directory: app
+        run: flutter build macos --release
+      - name: Zip the .app and checksum
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/dist/macos"
+          cd app/build/macos/Build/Products/Release
+          ditto -c -k --sequesterRsrc --keepParent SmartLabel.app "$GITHUB_WORKSPACE/dist/macos/SmartLabel-macOS-unsigned.zip"
+          cd "$GITHUB_WORKSPACE/dist/macos"
+          shasum -a 256 SmartLabel-macOS-unsigned.zip | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sls-macos-unsigned
+          path: dist/macos/
+          retention-days: 14
+
   installer-smoke:
     name: Windows installer smoke test
     needs: build-windows

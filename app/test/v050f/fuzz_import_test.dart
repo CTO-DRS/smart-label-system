@@ -62,7 +62,10 @@ void main() {
     ];
     for (var i = 0; i < 200; i++) {
       final name = names[i % names.length];
-      final b = [...heads[i % heads.length], ...List.generate(r.nextInt(1500), (_) => r.nextInt(256))];
+      final b = [
+        ...heads[i % heads.length],
+        ...List.generate(r.nextInt(1500), (_) => r.nextInt(256)),
+      ];
       final sw = Stopwatch()..start();
       try {
         DataImportService.parse(name, b);

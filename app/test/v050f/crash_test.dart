@@ -27,8 +27,18 @@ void main() {
           'سعر الرف /storage/emulated/0/Download/p.xlsx';
       final s = scrubCrashText(raw);
       for (final leaked in [
-        'حليب', 'سعر', 'Ahmed', 'sara', '192.168', 'fe80', 'ali@', '6281007031233',
-        '/data/user', 'example.com', 'emulated', 'Download',
+        'حليب',
+        'سعر',
+        'Ahmed',
+        'sara',
+        '192.168',
+        'fe80',
+        'ali@',
+        '6281007031233',
+        '/data/user',
+        'example.com',
+        'emulated',
+        'Download',
       ]) {
         expect(s, isNot(contains(leaked)), reason: s);
       }
@@ -38,7 +48,8 @@ void main() {
     });
 
     test('keeps code locations useful', () {
-      const st = '#0      Foo.bar (package:sls_app/features/x/y.dart:123:45)\n'
+      const st =
+          '#0      Foo.bar (package:sls_app/features/x/y.dart:123:45)\n'
           '#1      _rootRun (dart:async/zone.dart:1525:13)';
       expect(scrubCrashText(st), st);
     });
@@ -87,8 +98,13 @@ void main() {
   group('reporter', () {
     test('scrubs, caps the stack and respects the opt-out', () {
       final rep = CrashReporter(MemoryCrashStore(), platform: 'test');
-      final st = StackTrace.fromString(List.generate(100, (i) => '#$i x (package:a/b.dart:$i:1)').join('\n'));
-      expect(rep.record(StateError('price "١٢٫٥ ريال" for 6281007031233'), st, source: 'zone'), isTrue);
+      final st = StackTrace.fromString(
+        List.generate(100, (i) => '#$i x (package:a/b.dart:$i:1)').join('\n'),
+      );
+      expect(
+        rep.record(StateError('price "١٢٫٥ ريال" for 6281007031233'), st, source: 'zone'),
+        isTrue,
+      );
       final c = rep.store.load().single;
       expect(c.type, 'StateError');
       expect(c.message, isNot(contains('ريال')));
@@ -110,7 +126,9 @@ void main() {
       final seen = <FlutterErrorDetails>[];
       FlutterError.onError = seen.add;
       final rep = CrashReporter(MemoryCrashStore(), platform: 'test')..install();
-      FlutterError.onError!(FlutterErrorDetails(exception: StateError('a'), stack: StackTrace.current));
+      FlutterError.onError!(
+        FlutterErrorDetails(exception: StateError('a'), stack: StackTrace.current),
+      );
       FlutterError.onError!(FlutterErrorDetails(exception: StateError('quiet'), silent: true));
       expect(PlatformDispatcher.instance.onError!(ArgumentError('b'), StackTrace.current), isTrue);
       FlutterError.onError = oldFlutter;
@@ -160,13 +178,19 @@ void main() {
 
       router.go(Routes.settings);
       await settle(t);
-      await t.scrollUntilVisible(find.byKey(const Key('crash-enabled')), 300,
-          scrollable: find.byType(Scrollable).first);
+      await t.scrollUntilVisible(
+        find.byKey(const Key('crash-enabled')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       // The switch may sit under the bottom navigation bar on a phone.
       t.widget<SwitchListTile>(find.byKey(const Key('crash-enabled'))).onChanged!(false);
       await settle(t);
       expect(rep.enabled, isFalse);
-      expect(await t.runAsync(() => SettingsRepository(db).readBool(CrashReporter.settingsKey)), isFalse);
+      expect(
+        await t.runAsync(() => SettingsRepository(db).readBool(CrashReporter.settingsKey)),
+        isFalse,
+      );
       await disposeApp(t, db);
     });
   });
