@@ -53,6 +53,20 @@ class LanClient {
     await _call('POST', '/v1/jobs', body: job.toJson(), timeout: const Duration(seconds: 90));
   }
 
+  /// Sends this device's sync records; returns the records the PC has that
+  /// this device lacks (`sls_team` `SyncRecord` JSON).
+  Future<List<Map<String, Object?>>> sync(List<Map<String, Object?>> records) async {
+    final j = await _call(
+      'POST',
+      '/v1/sync',
+      body: {'records': records},
+      timeout: const Duration(seconds: 60),
+    );
+    final list = j['records'];
+    if (list is! List) throw const LanException('bad_response');
+    return [for (final r in list) (r as Map).cast<String, Object?>()];
+  }
+
   void close() => _http.close(force: true);
 
   Future<Map<String, Object?>> _call(

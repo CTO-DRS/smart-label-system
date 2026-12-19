@@ -72,6 +72,8 @@ class QueueEngine {
     required int totalUnits,
     Map<String, Object?> spec = const {},
     int chunkUnits = 50,
+    bool needsApproval = false,
+    String? requestedBy,
   }) async {
     if (totalUnits < 1) throw RangeError.value(totalUnits, 'totalUnits');
     if (chunkUnits < 1) throw RangeError.value(chunkUnits, 'chunkUnits');
@@ -85,12 +87,35 @@ class QueueEngine {
       spec: Map.unmodifiable(spec),
       createdAt: t,
       updatedAt: t,
+      state: needsApproval ? QueueJobState.awaitingApproval : QueueJobState.pending,
+      requestedBy: requestedBy,
     );
     _jobs.add(j);
     await _save();
     _kick();
     return j;
   }
+
+  /// Releases a job held for approval; [by] is recorded on the job. The app
+  /// checks the approver's PIN and role before calling this.
+  Future<bool> approve(String id, String by) async {
+    if (job(id)?.state != QueueJobState.awaitingApproval) return false;
+    await _change(id, (j) => j.copyWith(state: QueueJobState.pending, approvedBy: by));
+    return true;
+  }
+
+  /// Rejects a job held for approval: it ends cancelled, nothing printed.
+  Future<bool> reject(String id, String by) async {
+    if (job(id)?.state != QueueJobState.awaitingApproval) return false;
+    await _change(
+      id,
+      (j) => j.copyWith(state: QueueJobState.cancelled, approvedBy: by, error: () => 'rejected'),
+    );
+    return true;
+  }
+
+  /// Jobs held for approval (badge, approver's list).
+  int get awaitingCount => _jobs.where((j) => j.state == QueueJobState.awaitingApproval).length;
 
   /// Pending jobs pause at once; a printing job after its current chunk.
   Future<void> pause(String id) => _change(id, (j) {

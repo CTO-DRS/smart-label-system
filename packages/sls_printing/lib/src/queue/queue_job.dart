@@ -17,8 +17,12 @@ enum QueueJobState {
   /// A chunk failed; [QueueEngine.retry] continues from the first unsent unit.
   failed,
 
-  /// Stopped for good by the user.
-  cancelled;
+  /// Stopped for good by the user (or rejected by an approver).
+  cancelled,
+
+  /// Held until a supervisor or admin approves it ([QueueEngine.approve]);
+  /// never sent before that (ADR 0018).
+  awaitingApproval;
 
   bool get finished => this == done || this == cancelled;
   bool get active => this == pending || this == printing;
@@ -92,6 +96,8 @@ class QueueJob {
     this.error,
     this.spec = const {},
     this.updatedAt,
+    this.requestedBy,
+    this.approvedBy,
   });
 
   final String id;
@@ -120,6 +126,9 @@ class QueueJob {
   final DateTime createdAt;
   final DateTime? updatedAt;
 
+  /// User who queued the job (roles on), and who approved or rejected it.
+  final String? requestedBy, approvedBy;
+
   int get remainingUnits => totalUnits - sentUnits;
   double get fraction => totalUnits == 0 ? 1 : sentUnits / totalUnits;
 
@@ -131,6 +140,7 @@ class QueueJob {
     UncertainRange? Function()? uncertain,
     String? Function()? error,
     DateTime? updatedAt,
+    String? approvedBy,
   }) => QueueJob(
     id: id,
     printerId: printerId,
@@ -146,6 +156,8 @@ class QueueJob {
     uncertain: uncertain == null ? this.uncertain : uncertain(),
     error: error == null ? this.error : error(),
     updatedAt: updatedAt ?? this.updatedAt,
+    requestedBy: requestedBy,
+    approvedBy: approvedBy ?? this.approvedBy,
   );
 
   Map<String, Object?> toJson() => {
@@ -163,6 +175,8 @@ class QueueJob {
     'spec': spec,
     'createdAt': createdAt.toUtc().toIso8601String(),
     'updatedAt': updatedAt?.toUtc().toIso8601String(),
+    if (requestedBy != null) 'requestedBy': requestedBy,
+    if (approvedBy != null) 'approvedBy': approvedBy,
   };
 
   static QueueJob fromJson(Map<String, Object?> j) => QueueJob(
@@ -180,5 +194,7 @@ class QueueJob {
     spec: Map<String, Object?>.unmodifiable((j['spec'] as Map?)?.cast<String, Object?>() ?? {}),
     createdAt: DateTime.parse(j['createdAt']! as String),
     updatedAt: j['updatedAt'] == null ? null : DateTime.parse(j['updatedAt']! as String),
+    requestedBy: j['requestedBy'] as String?,
+    approvedBy: j['approvedBy'] as String?,
   );
 }

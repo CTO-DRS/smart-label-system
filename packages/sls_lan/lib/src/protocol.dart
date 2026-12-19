@@ -27,6 +27,10 @@ abstract final class LanError {
   static const tooLarge = 'too_large';
   static const notFound = 'not_found';
 
+  /// The PC has not allowed sync from trusted devices.
+  static const syncOff = 'sync_off';
+  static const syncFailed = 'sync_failed';
+
   /// The phone speaks an older protocol (v0.4.0 bearer tokens).
   static const oldClient = 'old_client';
 }

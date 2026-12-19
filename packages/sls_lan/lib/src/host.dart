@@ -17,12 +17,21 @@ abstract class LanHostDelegate {
   Future<void> print(LanJob job);
 }
 
+/// Library/template/settings sync with a trusted device (ADR 0018). The
+/// records are the JSON of `sls_team`'s `SyncRecord`; the delegate merges
+/// [records] from [device] and returns what the device lacks.
+abstract class LanSyncDelegate {
+  Future<List<Map<String, Object?>>> exchange(String device, List<Map<String, Object?>> records);
+}
+
 /// The «مضيف طباعة» server. Off until [start]. Endpoints (JSON):
 ///
 /// - `GET  /v1/info` → `{app, protocol, name}` (no token)
 /// - `POST /v1/pair` `{pin, device}` → `{deviceId, secret, name}`
 /// - `GET  /v1/printers` (signed) → `{printers: [...]}`
 /// - `POST /v1/jobs` (signed) [LanJob] → `{status: "done"}`
+/// - `POST /v1/sync` (signed) `{records}` → `{records}` when [sync] is set
+///   (the PC allowed sync), else 403 `sync_off`. Same protocol version 2.
 ///
 /// Signed = the [LanAuthHeader] headers with an HMAC of the request made
 /// with the device secret ([signRequest]); the secret is sent once, in the
@@ -38,6 +47,7 @@ class LanHost {
     PinGuard? pinGuard,
     DeviceRegistry? registry,
     DateTime Function()? clock,
+    this.sync,
   }) : pin = pin ?? generatePin(),
        _clock = clock ?? DateTime.now,
        _guard = pinGuard ?? PinGuard(clock: clock),
@@ -49,6 +59,9 @@ class LanHost {
        );
 
   final LanHostDelegate delegate;
+
+  /// Sync from trusted devices; `null` = not allowed (default).
+  LanSyncDelegate? sync;
 
   /// Shown to the phone after pairing (the PC name).
   final String name;
@@ -137,6 +150,8 @@ class LanHost {
           });
         case 'POST /v1/jobs':
           return await _job(req);
+        case 'POST /v1/sync':
+          return await _sync(req);
         default:
           return await _send(res, 404, {'error': LanError.notFound});
       }
@@ -193,6 +208,28 @@ class LanHost {
       return _send(req.response, 500, {'error': LanError.printFailed, 'detail': error});
     }
     return _send(req.response, 200, {'status': 'done'});
+  }
+
+  Future<void> _sync(HttpRequest req) async {
+    final body = await _body(req);
+    final id = _device(req, body);
+    if (id == null) return _send(req.response, 401, {'error': _authError(req)});
+    final s = sync;
+    if (s == null) return _send(req.response, 403, {'error': LanError.syncOff});
+    final j = _decode(body);
+    final recs = j is Map ? j['records'] : null;
+    if (recs is! List || recs.any((r) => r is! Map)) {
+      throw const LanException(LanError.badJob, 'records');
+    }
+    final device = registry.device(id)?.name ?? id;
+    final List<Map<String, Object?>> back;
+    try {
+      back = await s.exchange(device, [for (final r in recs) (r as Map).cast<String, Object?>()]);
+    } on Object catch (e) {
+      return _send(req.response, 500, {'error': LanError.syncFailed, 'detail': '$e'});
+    }
+    _changes.add(null);
+    return _send(req.response, 200, {'records': back});
   }
 
   /// Adds a line to the job log (newest first, at most 50).
